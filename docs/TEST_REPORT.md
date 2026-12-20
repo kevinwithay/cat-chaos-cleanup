@@ -187,6 +187,16 @@ Kevyn's feedback: the game is fun and the art looks good, but the UI still feels
   - No `SCRIPT ERROR` / `FATAL EXCEPTION` in logcat.
 - **New files:** `docs/design/UI_3D_RESEARCH.md`; `docs/releases/v0.3.0-m0.md`; screenshots `screenshots/story_theme_01_back_alley.png`, `_03_kitchen`, `_05_rain`, `_07_garden`, `_10_forever_home`; `docs/design/notch_layout/notch_{splash,menu,map,sand,win,settings,howto}.png`; `docs/design/tall_layout/tall_splash.png`; `docs/design/android/17…23_*.png`.
 
+### Camera-cutout emulation check on the published v0.3.0-m0 APK (20 Dec 2026, post-release QA)
+- **Setup:** Android 16 Pixel 5 AVD, host GPU (`-gpu host`, GLES 3.0 / ANGLE Metal). Enabled Developer options → Display cutout → **Tall cutout** with `adb shell cmd overlay enable-exclusive --category com.android.internal.display.cutout.emulation.tall`; `dumpsys window` reported `mDisplayCutout=DisplayCutout{insets=Rect(0, 136 - 0, 0) …}`. Installed the exact published v0.3.0-m0 APK (versionCode 5) over the existing save.
+- **Measured behaviour (no code change needed):**
+  - Runtime diagnostic on the same emulator: Godot's `DisplayServer.get_display_safe_area()` returned `(0,136) 1080×2204` (top inset 136 px) and `get_display_cutouts()` returned one rect `(0,0,136,136)`; `UI.safe_top` resolved to 136 logical px.
+  - **Map:** the header back button/logo now starts at y ≈ 184 (its authored y 46 + 138 shift), below the 136 px cutout strip; no buttons or title text sit in the cutout area — `docs/design/android/24_v0.3.0_cutout_map_android.png`.
+  - **Gameplay (Fridge Fiesta):** pause button top edge starts at y ≈ 170 and the timer bar at y ≈ 324, both below the cutout; board and trays sit normally below — `docs/design/android/25_v0.3.0_cutout_level_android.png`.
+  - Save kept (**2 / 300 ★ · Story 1 / 100 pages**), no `SCRIPT ERROR` / `FATAL EXCEPTION` in logcat.
+  - With the cutout overlay cleared after reboot, the same screen layout reports the same top inset on this AVD; Godot's Android safe area already included the 136 px top region. No v0.3.1 patch was needed or published; a temporary `get_display_cutouts()` hardening branch was tested and reverted to keep the tagged v0.3.0 code unchanged.
+- **Still not physically verified:** no physical phone was connected (`adb devices` shows only the AVD). Real hardware camera cutouts, gesture-nav corners and GPU frame pacing on a low-end phone remain the final device checks. On the host-GPU AVD the menu, 3D diorama, map and gameplay all responded with no script errors; an `adb screenrecord` FPS sample was inconclusive (screenrecord captured only changed frames), so no FPS figure is claimed.
+
 ### Known notes after v0.3.0-m0
 - **Update download timeout on very slow links:** the 180 s `HTTPRequest.timeout` in `updater.gd` is unchanged from v0.1/v0.2. The emulator's throttled link could not finish 31.1 MiB in 180 s; a physical phone on Wi-Fi/4G/5G should, and the error state lets the player retry. A future release can raise/extend the timeout if slow-network reports appear.
 - **Physical notched phone pass still recommended:** the emulator has no cutout (notch handling verified by the desktop `--safe-top`/`--safe-bottom` simulation) and uses a virtualised GPU; real-device cutout insets and 3D frame time are the last checks. The 2D hero fallback is a one-node swap in `main_menu.gd`.
