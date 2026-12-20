@@ -96,7 +96,7 @@ func _build_below_stage() -> void:
 	icon.size = Vector2(100, 100)
 	icon.z_index = 5
 	add_child(icon)
-	var coach := UI.label(str(level.get("coach", "Rub the dirt away with your finger!")), 32, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	var coach := UI.label(str(level.get("coach", "Rub the dirt away with your finger!")), 31, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, true)
 	coach.position = Vector2(200, top + 14)
 	coach.size = Vector2(786, 136)
 	coach.z_index = 5
@@ -118,7 +118,7 @@ func _build_below_stage() -> void:
 		ti.size = Vector2(70, 70)
 		ti.z_index = 5
 		add_child(ti)
-		var tl := UI.label(str(tips[i][1]), 32, UI.INK, 700, "Pixel")
+		var tl := UI.label(str(tips[i][1]), 28, UI.INK, 600, "Display")
 		tl.position = Vector2(tc.position.x + 6.0, float(ty) + 96.0)
 		tl.size = Vector2(cw - 12.0, 54)
 		tl.z_index = 5

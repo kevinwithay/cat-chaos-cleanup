@@ -124,7 +124,7 @@ func _build_tips() -> void:
 	icon.size = Vector2(100, 100)
 	icon.z_index = 4
 	add_child(icon)
-	var coach := UI.label(str(level.get("coach", "Tap two items to swap. Match 3 to tidy!")), 32, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	var coach := UI.label(str(level.get("coach", "Tap two items to swap. Match 3 to tidy!")), 31, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, true)
 	coach.position = Vector2(200, top + 14)
 	coach.size = Vector2(786, 132)
 	coach.z_index = 4
@@ -146,7 +146,7 @@ func _build_tips() -> void:
 		ti.size = Vector2(72, 72)
 		ti.z_index = 4
 		add_child(ti)
-		var tl := UI.label(str(tips[i][1]), 32, UI.INK, 700, "Pixel")
+		var tl := UI.label(str(tips[i][1]), 28, UI.INK, 600, "Display")
 		tl.position = Vector2(tc.position.x + 8.0, ty + 98.0)
 		tl.size = Vector2(cw - 16.0, 56)
 		tl.z_index = 4

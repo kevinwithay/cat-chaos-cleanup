@@ -46,13 +46,7 @@ func _ready() -> void:
 	_has_story = (not _is_daily) and bool(result.get("new_story", false))
 	var stars := int(result.get("stars", 1))
 
-	# pixel window panel
-	var sh := ColorRect.new()
-	sh.color = Color(0, 0, 0, 0.35)
-	sh.position = Vector2(54, 112)
-	sh.size = Vector2(992, 1712)
-	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(sh)
+	# rounded storybook panel
 	var panel := UI.card(UI.CREAM)
 	panel.position = Vector2(44, 100)
 	panel.size = Vector2(992, 1712)
@@ -86,7 +80,7 @@ func _ready() -> void:
 	add_child(ribbon)
 	var mode := str(level.get("mode", "tidy"))
 	var word := str(WIN_WORDS.get(mode, "Hooray!"))
-	var title := UI.label(word, 52, UI.INK, 700, "Pixel")
+	var title := UI.label(word, 52, UI.INK, 600, "Display")
 	title.position = Vector2(260, 534)
 	title.size = Vector2(560, 70)
 	title.z_index = 4
@@ -113,7 +107,7 @@ func _ready() -> void:
 	var sub_txt := "%s  ·  %s" % [full_title, UI.fmt_time(elapsed)]
 	if bool(result.get("debug_skip", false)):
 		sub_txt += "  ·  debug skip"
-	var sub := UI.label(sub_txt, 32, UI.INK, 700, "Pixel")
+	var sub := UI.label(sub_txt, 31, UI.INK, 700, "Body")
 	sub.position = Vector2(120, 764)
 	sub.size = Vector2(840, 42)
 	add_child(sub)
@@ -126,7 +120,7 @@ func _ready() -> void:
 	add_child(slider)
 
 	# info + unlock line
-	_unlock_label = UI.label("", 32, UI.TEAL, 700, "Pixel")
+	_unlock_label = UI.label("", 31, UI.TEAL, 600, "Display")
 	_unlock_label.position = Vector2(120, 1390)
 	_unlock_label.size = Vector2(840, 44)
 	add_child(_unlock_label)
@@ -140,7 +134,7 @@ func _ready() -> void:
 		primary_text = "Story Page"
 		primary_icon = "ui_story"
 		primary_col = UI.GOLD
-	_primary_btn = UI.button(primary_text, primary_icon, primary_col, Vector2(860, 152), 50, 84)
+	_primary_btn = UI.button(primary_text, primary_icon, primary_col, Vector2(860, 152), 48, 82)
 	_primary_btn.position = Vector2(110, 1448)
 	_primary_btn.pressed.connect(_on_primary)
 	add_child(_primary_btn)
@@ -162,6 +156,18 @@ func _ready() -> void:
 	)
 	add_child(sec2)
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
+	UI.fit_safe(self)
+	UI.pop_in(panel, 0.0, 0.9, 0.46)
+	UI.pop_in(head, 0.08, 0.9, 0.42)
+	UI.pop_in(art, 0.1, 0.9, 0.42)
+	UI.pop_in(ribbon, 0.22, 0.6, 0.42)
+	UI.fade_in(title, 0.24, 0.3)
+	UI.fade_in(sub, 0.3, 0.3)
+	UI.fade_in(slider, 0.3, 0.32)
+	UI.fade_in(_unlock_label, 0.38, 0.3)
+	UI.pop_in(_primary_btn, 0.34, 0.9, 0.42)
+	UI.pop_in(replay, 0.4, 0.9, 0.4)
+	UI.pop_in(sec2, 0.46, 0.9, 0.4)
 
 func _compute_info(stars: int) -> void:
 	var new_best := bool(result.get("debug_skip", false))
@@ -216,9 +222,13 @@ func _animate() -> void:
 			var c := st.position + st.size * 0.5
 			UI.burst(c, UI.GOLD, 18, "sparkle", 1.1)
 			UI.burst(c, UI.VANILLA, 8, "circle", 0.8)
+			st.rotation = -0.22
 			var tw := st.create_tween()
-			tw.tween_property(st, "scale", Vector2(1.32, 1.32), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tw.tween_property(st, "scale", Vector2(1.0, 1.0), 0.12).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			tw.set_parallel(true)
+			tw.tween_property(st, "scale", Vector2(1.36, 1.36), 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(st, "rotation", 0.0, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.set_parallel(false)
+			tw.tween_property(st, "scale", Vector2(1.0, 1.0), 0.14).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 			Audio.play("star%d" % (i + 1), 1.0, -3.0)
 			UI.haptic(15)
 			await get_tree().create_timer(0.26, true, false, true).timeout

@@ -1,12 +1,13 @@
-# Cat Chaos Cleanup — The Adventures of a Street Cat (v0.2.0-m0)
+# Cat Chaos Cleanup — The Adventures of a Street Cat (v0.3.0-m0)
 
-A cosy hi-bit pixel-art tidy-up **story adventure** for Nora. Three street cats — **Kairi** (blonde British Shorthair), **Flash** (black tortoiseshell chaos agent) and **Yoongi** (grey tortoiseshell sleepyhead) — are looking for a home. Nora tidies the house with one thumb; every puzzle she helps them with moves their story forward.
+A cosy hi-bit pixel-art tidy-up **story adventure** for Nora. Three street cats — **Kairi** (blonde British Shorthair, the tidy one), **Flash** (black tortoiseshell chaos agent) and **Yoongi** (grey tortoiseshell sleepyhead) — are looking for a home. **All three cats are girls** (she/her everywhere in the story). Nora tidies the house with one thumb; every puzzle she helps them with moves their story forward.
 
 - **Platform:** Android (portrait), Godot 4.8 stable + GDScript, GL Compatibility renderer.
-- **Current APK (v0.2.0-m0 — 100 levels + Story):** [`release/CatChaosCleanup-M0.apk`](release/CatChaosCleanup-M0.apk) (32,566,062 bytes / ~32.6 MB, arm64-v8a, signed for sideload testing).
-- **Screenshots:** [`screenshots/`](screenshots) — 29 numbered 1080×1920 captures (desktop 1080×1920 logical + tall 1080×2340 layout in `docs/design/tall_layout/`; Android emulator captures in `docs/design/android/`).
-- **GitHub:** <https://github.com/kevinwithay/cat-chaos-cleanup> (public) — releases `v0.2.0-m0` (current), `v0.1.1-m0`, `v0.1.0-m0`.
-- **Playtest status:** Full 100-level story version + art pass ready for Nora. Existing `v0.1.0-m0` / `v0.1.1-m0` installs update in-app.
+- **Current APK (v0.3.0-m0 — Storybook UI + 3D Menu):** [`release/CatChaosCleanup-M0.apk`](release/CatChaosCleanup-M0.apk) (32,619,642 bytes / ~32.6 MB, arm64-v8a, versionCode 5, signed with the same debug key so older installs update in place). SHA-256 `bdc17c3af84af60fde39a8bde78e7cead32735670b26319736b5997f95c25da9`.
+- **What's new in v0.3.0-m0:** storybook UI redesign — Fredoka + Nunito typography, dimensional rounded cards/buttons, springy short animations, animated ambient backdrops, a live **3D hero diorama** on the main menu, 10 chapter scrapbook themes for the Story Book, stronger reward/win staging, camera-notch **safe-area** handling, and all three cats written as girls (she/her) across all 100 story pages. Release notes: [`docs/releases/v0.3.0-m0.md`](docs/releases/v0.3.0-m0.md); research notes: [`docs/design/UI_3D_RESEARCH.md`](docs/design/UI_3D_RESEARCH.md).
+- **Screenshots:** [`screenshots/`](screenshots) — 29 numbered 1080×1920 captures, 5 `story_theme_*` scrapbook captures, tall 1080×2340 layout in `docs/design/tall_layout/`, simulated camera-notch captures in `docs/design/notch_layout/`, and Android emulator captures in `docs/design/android/`.
+- **GitHub:** <https://github.com/kevinwithay/cat-chaos-cleanup> (public) — releases `v0.3.0-m0` (current), `v0.2.0-m0`, `v0.1.1-m0`, `v0.1.0-m0`.
+- **Playtest status:** Full 100-level story version + art pass + storybook UI pass (v0.3.0-m0) ready for Nora. Existing v0.2.0-m0 / v0.1.x installs update in-app and keep stars, story pages, collectibles and settings.
 
 ---
 
@@ -57,7 +58,7 @@ One thumb, a countdown on every challenge, no energy, no paywalls, no forced ads
 
 ---
 
-## 2. What is in v0.2.0
+## 2. What is in v0.3.0
 
 | Mode | Levels | Features |
 |---|---|---|
@@ -69,7 +70,9 @@ One thumb, a countdown on every challenge, no energy, no paywalls, no forced ads
 
 **Total: 100 levels, 10 chapters (story beats) × 10 nodes, 300 stars, 100 story pages + 100 collectibles.** All 100 levels are reachable and finishable from a fresh save in real order; every mode is reachable from the map. Every level and Daily Tidy runs on a countdown (`time_limit`) with a faster 3★ par target (`par_time`): Tidy Sort 34–116s (par 24–84s), Sand Block 45–114s (par 32–82s), Shelf Sort 48–65s (par 34–48s), Clean Swipe 42–54s (par 30–39s), Merge Room 120–146s (par 85–104s), Daily Tidy 50s (par 35s).
 
-**Flow:** Splash → Main Menu → House Map (10 story-beat chapter cards, 10 level nodes each) → Play → Win overlay (celebration, star pops, before/after slider) → **Story Page reward** on first clear (illustration, 2–4 sentence page, collectible) → Next Level / Story Book / Map → save/load → settings → daily → debug.
+**v0.3.0 UI polish:** soft rounded storybook UI over the hi-bit art (Fredoka + Nunito, glossy cards/buttons, pill toggles, springy short animations, animated ambient backdrops), a live 3D hero diorama on the main menu, 10 chapter scrapbook themes for the Story Book, camera-notch safe areas, foil confetti and staged win/reward reveals. All three cats are girls; story copy uses she/her throughout.
+
+**Flow:** Splash → Main Menu (live 3D hero diorama you can drag to tilt) → House Map (10 themed scrapbook chapter cards, 10 level nodes each) → Play → Win overlay (celebration, star pops, foil confetti, before/after slider) → **Story Page reward** on first clear (chapter-themed scrapbook page, illustration, prose, collectible keepsake) → Next Level / Story Book / Map → save/load → settings → daily → debug.
 
 **Save data:** `user://cat_chaos_save.json` (local only, with `.backup.json` fallback). Contains `stars`, `settings`, `daily`, `story_pages`, `collectibles`, `intro_seen`. Writes on every change and on pause/close. No account, chat, analytics, ads, or tracking. The only network use is the GitHub update check/download described below.
 
@@ -77,7 +80,11 @@ One thumb, a countdown on every challenge, no energy, no paywalls, no forced ads
 
 ## 3. Art direction + asset status
 
-Hi-bit 16-bit pixel art: crisp visible pixels, rich 32-colour palette, stepped deep-plum outlines, chamfered pixel windows, banded dithered backdrops, pixel fonts (Pixelify Sans + Press Start 2P). Full rules: [`docs/design/STYLE_GUIDE.md`](docs/design/STYLE_GUIDE.md).
+Hi-bit 16-bit pixel art for the game world: crisp visible pixels, rich 32-colour palette, stepped deep-plum outlines, warm lamplit rooms. **UI layer (UI polish pass):** soft rounded storybook design — **Fredoka** display type + **Nunito** body type, cream cards and buttons with gloss, lip and soft shadows, pill toggles, animated backdrops (drifting bokeh, sparkles, floating paws), springy 0.2–0.4 s animations, and a 960×640 **SubViewport 3D diorama** on the main menu (parallax art planes + lit 3D yarn ball, extruded stars and glossy hearts; drag to tilt). Pixel fonts Pixelify Sans + Press Start 2P remain bundled as archive only. Full rules: [`docs/design/STYLE_GUIDE.md`](docs/design/STYLE_GUIDE.md); research and 3D feasibility: [`docs/design/UI_3D_RESEARCH.md`](docs/design/UI_3D_RESEARCH.md).
+
+**Story Book variety:** each of the 10 chapters has its own theme in `data/story.json` — paper tint, accent, deep/soft colours, corner motif (paws, stars, moons, raindrops, hearts, leaves, confetti, dots), sticker disc and kicker. The Story Book adds washi tape, a polaroid-style art frame, a paper text card, a keepsake collectible card, a 10-dot chapter strip + overall book progress bar and a page-turn settle animation. The map chapter cards reuse the same theme.
+
+**Camera-notch safe areas:** on Android/iOS the UI reads `DisplayServer.get_display_safe_area()` and shifts HUD, titles, cards and overlays below the camera cutout / status bar (`UI.safe_top`, `UI.fit_safe()`, `UI.v_extra()` uses only the usable height between insets). Full-screen dims and backdrops stay edge-to-edge. Desktop QA simulates a cutout with `--safe-top=110 --safe-bottom=48`.
 
 **Gemini full art pass (generated in Kevyn's Chrome via gemini.google.com, then cropped/chroma-keyed, 32-colour quantised and pixel-grid down/upscaled by `tools/process_art_v2.py`):**
 
@@ -108,7 +115,7 @@ Hi-bit 16-bit pixel art: crisp visible pixels, rich 32-colour palette, stepped d
 The app checks the public GitHub Releases feed (`kevinwithay/cat-chaos-cleanup`) shortly after launch when **Auto-update check** is on (default ON) and also from **Settings → Check**.
 
 1. `Updater` (autoload) GETs the releases feed, picks the newest non-draft release that has a `.apk` asset, and compares its version with the installed `application/config/version`.
-2. If newer, the **Update available!** pixel prompt appears over the menu/map with the release notes.
+2. If newer, the **Update available!** rounded prompt appears over the menu/map with the release notes.
 3. **Update now** downloads the APK into `user://updates/` inside the app with a visible progress bar, then calls `OS.shell_open(absolute_apk_path)`. Android's package installer asks to update the app.
 4. **Later** closes the prompt for this launch. Settings → **Check** asks again on demand.
 5. Download URLs are restricted to `https://github.com/kevinwithay/cat-chaos-cleanup/releases/download/...`. No other network requests exist.
@@ -139,6 +146,8 @@ Cat Chaos Cleanup/
 │  │            settings_overlay.gd debug_overlay.gd confirm_overlay.gd howto_overlay.gd update_overlay.gd
 │  │            time_up_overlay.gd story_overlay.gd
 │  └─ ui/ card.gd effects_layer.gd ba_slider.gd toggle_switch.gd level_node.gd
+│         cozy_backdrop.gd          # animated ambient backdrops (bokeh, sparkles, paws)
+│         hero_diorama.gd            # 960x640 SubViewport 3D menu diorama (stage, cats, yarn, stars, hearts)
 ├─ data/levels.json                  # 100 levels, 10 chapters, daily pools, star rules (data-driven)
 ├─ data/story.json                   # "The Adventures of a Street Cat": 10 chapters, 100 pages, 100 collectibles
 ├─ assets/
@@ -149,9 +158,11 @@ Cat Chaos Cleanup/
 ├─ tools/                            # build_data.py, build_campaign.py, build_story.py, gen_placeholders.py,
 │                                    # gen_audio.py, process_gemini.py, process_art_v2.py, gemini_run.py,
 │                                    # apply_assets.py, build_prompts.py, build_contact_sheet.py, vector_art.py
-├─ docs/design/                      # STYLE_GUIDE.md, contact_sheet_M0.png, ASSET_MANIFEST.md, tall_layout/, android/
-├─ docs/releases/v0.2.0-m0.md        # release notes
-├─ screenshots/                      # 01–29 numbered captures
+├─ docs/design/                      # STYLE_GUIDE.md, UI_3D_RESEARCH.md, contact_sheet_M0.png, ASSET_MANIFEST.md,
+│                                    # tall_layout/, notch_layout/, android/
+├─ docs/releases/v0.2.0-m0.md        # previous release notes
+├─ docs/releases/v0.3.0-m0.md        # v0.3.0 release notes (UI polish + 3D menu)
+├─ screenshots/                      # 01–29 numbered captures + story_theme_* scrapbook captures
 └─ release/CatChaosCleanup-M0.apk
 ```
 
@@ -161,9 +172,10 @@ Cat Chaos Cleanup/
 
 ## 6. Verification
 
-- **Headless self-test** — `godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke` → **1306 checks passed, 0 failed, 0 script errors** (see `docs/TEST_REPORT.md`): locked Story Book state + back close; all 100 levels played in real order with real mode logic under the countdown; each first clear opens the Win overlay with **Story Page**, opens the illustrated reward card with the right page/collectible, blocks paging past the newest unlocked page, closes the Story Book back to the reward, and continues to the next level; all 10 chapter story beats reached; 300 stars, 100 story pages + 100 collectibles saved and reloaded; Story Book paging at page 100; Daily Tidy + streak; hint + undo (2★); star matrix; pause lets the clock run; timeout while paused never removes stars; restart confirm; Android back debounce; quit-to-map; settings persistence; left-hand layout; debug actions; updater semver + release picker.
-- **Screenshot run** — `godot --path . --resolution 540x960 -- --fresh-save --test-save --no-update-check --autoplay=screens` captured 29 states including `28_story_reward.png` and `29_story_book.png`; layout also captured at 1080×2340 logical (`--resolution 432x936 --autoplay=tall`).
-- **Android emulator (Pixel 5 AVD, Android 16 / API 36, arm64-v8a, 1080×2340):** real in-app update flows verified end-to-end: v0.1.0-m0 → v0.1.1-m0 and v0.1.1-m0 → v0.2.0-m0 (download → Android update prompt → InstallSuccess → `versionCode=4`, `0.2.0-m0`). After updating, the old save migrated to 2 / 300 ★ and Story 1 / 100; the 100-level chapter map and Story Book page 1 rendered on device (`docs/design/android/12…16_v0.2.0_*.png`), with no script errors or fatals in logcat.
+- **Headless self-test** — `godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke` → **1314 checks passed, 0 failed, 0 script errors** (see `docs/TEST_REPORT.md`): locked Story Book state + back close; all 100 levels played in real order with real mode logic under the countdown; each first clear opens the Win overlay with **Story Page**, opens the illustrated reward card with the right page/collectible, blocks paging past the newest unlocked page, closes the Story Book back to the reward, and continues to the next level; all 10 chapter story beats reached; 300 stars, 100 story pages + 100 collectibles saved and reloaded; Story Book paging at page 100; Daily Tidy + streak; hint + undo (2★); star matrix; pause lets the clock run; timeout while paused never removes stars; restart confirm; Android back debounce; quit-to-map; settings persistence; left-hand layout; debug actions; updater semver + release picker. **New in the UI pass:** 3D hero diorama nodes (own 960×640 SubViewport world, camera, yarn ball, ≥6 3D tokens) and drag-to-tilt exist on the menu; notch-safe helper shifts content but not full-screen dims; stacked overlays keep their z-order (Settings → Debug); all 10 story chapters carry distinct theme blocks; 0 he/him/his pronouns across all 100 story pages.
+- **Screenshot run** — `godot --path . --resolution 540x960 -- --fresh-save --test-save --no-update-check --autoplay=screens` captured 29 states including `28_story_reward.png` and `29_story_book.png`; story theme run `--autoplay=storys` captured 5 pages across chapters 1, 3, 5, 7, 10 and checked Prev paging; tall-phone layout captured at 1080×2340 logical (`--resolution 540x1170 --autoplay=tall`), plus a simulated camera-notch run (`--safe-top=110 --safe-bottom=48`) saved in `docs/design/notch_layout/`. GL Compatibility windowed run reports `OpenGL API 4.1 Metal … Compatibility`, zero script errors; the 3D menu diorama renders in the captures.
+- **Release APK (v0.3.0-m0):** `release/CatChaosCleanup-M0.apk` — 32,619,642 bytes, SHA-256 `bdc17c3a…`, versionCode 5, versionName `0.3.0-m0`; built with the existing Android export preset and published on GitHub Releases with the same asset digest.
+- **Android emulator (Pixel 5 AVD, Android 16 / API 36, arm64-v8a, 1080×2340):** real in-app update flows verified end-to-end: v0.1.0-m0 → v0.1.1-m0 and v0.1.1-m0 → v0.2.0-m0 (download → Android update prompt → InstallSuccess → `versionCode=4`, `0.2.0-m0`). After updating, the old save migrated to 2 / 300 ★ and Story 1 / 100; the 100-level chapter map and Story Book page 1 rendered on device (`docs/design/android/12…16_v0.2.0_*.png`), with no script errors or fatals in logcat. **UI polish build:** installed on the same AVD over the existing save — the live 3D menu diorama, new map and chapter-themed Story Book rendered with GLES 3.1 / GL Compatibility and no script errors (`docs/design/android/17_ui_polish_splash_android.png`, `18_ui_polish_menu_android.png`, `19_ui_polish_story_android.png`; details in `docs/TEST_REPORT.md` §9).
 - **Art pass:** 223 / 239 manifest entries active from Gemini-derived art (see §3); all 100 levels solved in the smoke run with those assets active.
 
 Known notes: APK uses the debug signing key; update install requires the “install unknown apps” confirmation on first use; no iOS/desktop packaging (Android only per brief). The 15 earlier Merge stage previews and one shelf icon stay on intentional hi-bit vector fallbacks.
@@ -195,7 +207,7 @@ Android toolchain on this Mac: SDK at `/opt/homebrew/share/android-commandlineto
 
 - Game design/code/level design/story/direction: built for Kevyn (`kevinwithay`) with OpenCode, 20 Dec 2026.
 - Gemini art: generated in Kevyn's Chrome via gemini.google.com (Nano Banana 3), using the approved cat sprites as references for the story illustrations; prompts and raw outputs archived in `assets/prompts.md` and `assets/gemini/raw/`.
-- Fonts: **Pixelify Sans** and **Press Start 2P**, SIL Open Font License (licence texts in `assets/fonts/OFL-*.txt`).
+- Fonts (active UI): **Fredoka** (display) and **Nunito** (body/caps), SIL Open Font License. **Pixelify Sans** and **Press Start 2P** remain bundled as archive; licences in `assets/fonts/OFL-*.txt`.
 - All SFX + the looping music bed are synthesised locally by `tools/gen_audio.py` (no third-party samples).
 - Names Kairi (blonde British Shorthair), Flash (black tortoiseshell) and Yoongi (grey tortoiseshell) are the project's own character names.
 
@@ -204,3 +216,5 @@ Android toolchain on this Mac: SDK at `/opt/homebrew/share/android-commandlineto
 1. Tune any timers / difficulty from her first 100-level runs (all timers are plain data in `data/levels.json`).
 2. Replace the 15 earlier Merge makeover stage previews and `ui_mode_shelf` if desired.
 3. Collect her feedback for the next story arc / extra chapters, outfits and room decoration rewards.
+4. Physical-phone pass for v0.3.0: check the 3D menu diorama frame time and real camera-cutout insets on a notched Android phone. Fallback to the 2D hero image is a one-node swap if a low-end GPU struggles.
+5. Optional 3D follow-ups using the same SubViewport pattern: 3D Merge Room makeover, rotatable 3D collectible shelf in the Story Book, 3D win-screen standees/tokens. Notes in `docs/design/UI_3D_RESEARCH.md`.

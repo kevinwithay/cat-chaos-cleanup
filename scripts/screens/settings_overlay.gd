@@ -28,7 +28,7 @@ func _ready() -> void:
 	panel.position = Vector2(64, 190)
 	panel.size = Vector2(952, 1450)
 	add_child(panel)
-	var title := UI.label("Settings", 64, UI.INK, 700, "Pixel")
+	var title := UI.label("Settings", 64, UI.INK, 600, "Display")
 	title.position = Vector2(104, 208)
 	title.size = Vector2(500, 84)
 	add_child(title)
@@ -37,6 +37,7 @@ func _ready() -> void:
 	close_btn.pressed.connect(func(): closed.emit())
 	add_child(close_btn)
 
+	var pop_nodes: Array = []
 	for i in ROWS.size():
 		var row: Array = ROWS[i]
 		var key := str(row[0])
@@ -52,14 +53,14 @@ func _ready() -> void:
 		icon.size = Vector2(78, 78)
 		icon.z_index = 2
 		add_child(icon)
-		var tl := UI.label(str(row[2]), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		var tl := UI.label(str(row[2]), 38, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
 		tl.position = Vector2(216, ry + 14)
 		tl.size = Vector2(600, 48)
 		tl.z_index = 2
 		add_child(tl)
-		var sl := UI.label(str(row[3]), 26, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-		sl.position = Vector2(218, ry + 64)
-		sl.size = Vector2(600, 40)
+		var sl := UI.label(str(row[3]), 25, UI.DUSTY, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
+		sl.position = Vector2(218, ry + 62)
+		sl.size = Vector2(560, 40)
 		sl.z_index = 2
 		add_child(sl)
 		if key == "timed_info":
@@ -68,11 +69,12 @@ func _ready() -> void:
 			badge_card.size = Vector2(104, 88)
 			badge_card.z_index = 3
 			add_child(badge_card)
-			var badge_lbl := UI.label("ON", 36, UI.INK, 700, "Pixel")
+			var badge_lbl := UI.label("ON", 32, UI.INK, 600, "Display")
 			badge_lbl.position = Vector2(838, ry + 16)
 			badge_lbl.size = Vector2(104, 82)
 			badge_lbl.z_index = 4
 			add_child(badge_lbl)
+			pop_nodes.append(badge_card)
 		else:
 			var sw := ToggleSwitch.new()
 			sw.position = Vector2(826, ry + 24)
@@ -81,6 +83,7 @@ func _ready() -> void:
 			sw.set_on(bool(Game.settings.get(key, true)), false)
 			sw.toggled.connect(_on_toggle.bind(key))
 			add_child(sw)
+			pop_nodes.append(sw)
 
 	# progress summary + manual check
 	var stat_card := UI.card(Color("#D6F6E3"))
@@ -93,7 +96,7 @@ func _ready() -> void:
 	star.size = Vector2(64, 64)
 	star.z_index = 2
 	add_child(star)
-	var stat_label := UI.label(_stats_text(), 33, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var stat_label := UI.label(_stats_text(), 31, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
 	stat_label.position = Vector2(204, 1122)
 	stat_label.size = Vector2(580, 58)
 	stat_label.z_index = 2
@@ -113,20 +116,30 @@ func _ready() -> void:
 	debug_btn.pressed.connect(_on_debug)
 	add_child(debug_btn)
 
-	var f1 := UI.label("Cat Chaos Cleanup  ·  v%s  ·  100 levels" % [Updater.current_version()], 27, UI.INK, 600, "Pixel")
+	var f1 := UI.label("Cat Chaos Cleanup  ·  v%s  ·  100 levels" % [Updater.current_version()], 25, UI.INK, 700, "Body")
 	f1.position = Vector2(104, 1480)
 	f1.size = Vector2(872, 36)
-	f1.modulate = Color(1, 1, 1, 0.8)
+	f1.modulate = Color(1, 1, 1, 0.78)
 	add_child(f1)
-	var f2 := UI.label("No accounts, no ads, no analytics. Progress saves on this device only.", 26, UI.DUSTY, 600, "Pixel")
+	var f2 := UI.label("No accounts, no ads, no analytics. Progress saves on this device only.", 24, UI.DUSTY, 700, "Body")
 	f2.position = Vector2(104, 1518)
 	f2.size = Vector2(872, 36)
 	add_child(f2)
-	var f3 := UI.label("The only network use is the auto-update check and download.", 26, UI.DUSTY, 600, "Pixel")
+	var f3 := UI.label("The only network use is the auto-update check and download.", 24, UI.DUSTY, 700, "Body")
 	f3.position = Vector2(104, 1554)
 	f3.size = Vector2(872, 36)
 	add_child(f3)
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
+	UI.fit_safe(self)
+	UI.pop_in(panel, 0.0, 0.9, 0.42)
+	UI.fade_in(title, 0.08, 0.28)
+	UI.pop_in(close_btn, 0.1, 0.7, 0.35)
+	for k in pop_nodes.size():
+		UI.pop_in(pop_nodes[k], 0.12 + float(k) * 0.035, 0.84, 0.34)
+	UI.pop_in(stat_card, 0.26, 0.9, 0.34)
+	UI.pop_in(check_btn, 0.3, 0.86, 0.34)
+	UI.pop_in(reset_btn, 0.34, 0.9, 0.36)
+	UI.pop_in(debug_btn, 0.38, 0.9, 0.36)
 
 func _stats_text() -> String:
 	var streak := int(Game.daily.get("streak", 0))

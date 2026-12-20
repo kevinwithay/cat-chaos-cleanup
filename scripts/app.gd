@@ -236,6 +236,7 @@ func open_story_book() -> void:
 	var ov = load(SCR_STORY).new()
 	ov.mode = "book"
 	ov.page_index = 0
+	ov.z_index = 60  # always above a reward card (and its child z-indexes) when stacked
 	_push_overlay(ov)
 	_story_overlay = ov
 	ov.closed.connect(func(): _close_overlay(ov))
@@ -248,6 +249,10 @@ func _close_story_overlay() -> void:
 # ---------------------------------------------------------------- overlay stack
 func _push_overlay(ov: Control) -> void:
 	add_child(ov)
+	# Each stacked overlay must sit above the previous overlay's highest child z-index
+	# (cards, badges and icons inside overlays use relative z 1-6). Applied after add_child
+	# because each overlay's _ready() sets its own base z_index.
+	ov.z_index = maxi(int(ov.z_index), 40 + overlays.size() * 20)
 	overlays.append(ov)
 	_sync_mode_pause()
 
@@ -348,6 +353,7 @@ func _open_confirm(message: String, confirm_text: String, color: Color, callback
 	ov.confirm_color = color
 	ov._callback = callback
 	add_child(ov)
+	ov.z_index = maxi(int(ov.z_index), 40 + overlays.size() * 20)
 	overlays.append(ov)
 	ov.closed.connect(func(): _close_overlay(ov))
 	_sync_mode_pause()
@@ -466,13 +472,13 @@ func show_toast(text: String, icon_id: String = "") -> void:
 	if _toast != null and is_instance_valid(_toast):
 		_toast.queue_free()
 		_toast = null
-	var f := UI.font(32, 700, "Pixel")
+	var f := UI.font(32, 700, "Body")
 	var tw := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x
 	var has_icon := icon_id != ""
 	var w: float = min(1020.0, tw + (176.0 if has_icon else 88.0))
 	var h := 86.0
 	var holder := Control.new()
-	holder.position = Vector2((UI.W - w) * 0.5, 256)
+	holder.position = Vector2((UI.W - w) * 0.5, 256 + UI.safe_top)
 	holder.size = Vector2(w, h)
 	holder.z_index = 95
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -489,18 +495,18 @@ func show_toast(text: String, icon_id: String = "") -> void:
 		ic.z_index = 2
 		holder.add_child(ic)
 		text_x = 88.0
-	var lbl := UI.label(text, 32, UI.VANILLA, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var lbl := UI.label(text, 30, UI.VANILLA, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
 	lbl.position = Vector2(text_x, 0)
-	lbl.size = Vector2(w - text_x - 20.0, h - 6.0)
+	lbl.size = Vector2(w - text_x - 20.0, h - 8.0)
 	lbl.z_index = 2
 	holder.add_child(lbl)
 	_toast = holder
 	holder.modulate = Color(1, 1, 1, 0)
-	holder.position.y = 236.0
+	holder.position.y = 236.0 + UI.safe_top
 	var tw1 := holder.create_tween()
 	tw1.set_parallel(true)
 	tw1.tween_property(holder, "modulate", Color(1, 1, 1, 1), 0.14)
-	tw1.tween_property(holder, "position:y", 256.0, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw1.tween_property(holder, "position:y", 256.0 + UI.safe_top, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw1.set_parallel(false)
 	tw1.tween_interval(1.9)
 	tw1.tween_property(holder, "modulate", Color(1, 1, 1, 0), 0.25)

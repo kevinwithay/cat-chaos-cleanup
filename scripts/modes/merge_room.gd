@@ -404,13 +404,13 @@ func _refresh_goals() -> void:
 		if not done and not active:
 			icon.modulate = Color(1, 1, 1, 0.62)
 		chip.add_child(icon)
-		var title := UI.label(str(g["label"]), 29, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		var title := UI.label(str(g["label"]), 29, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
 		title.position = Vector2(94, 14)
 		title.size = Vector2(cw - 154.0, 44)
 		title.clip_text = true
 		chip.add_child(title)
 		var status := "Done!" if done else ("Next up" if active else "To do")
-		var sub := UI.label(status, 24, UI.DUSTY if not (done or active) else UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		var sub := UI.label(status, 23, UI.DUSTY if not (done or active) else UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
 		sub.position = Vector2(94, 58)
 		sub.size = Vector2(cw - 150.0, 36)
 		chip.add_child(sub)

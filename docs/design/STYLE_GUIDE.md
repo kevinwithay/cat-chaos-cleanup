@@ -1,10 +1,14 @@
-# Cat Chaos Cleanup — Style Guide (Milestone 0) — HI-BIT PIXEL ART
+# Cat Chaos Cleanup — Style Guide (v0.2.0 + UI polish pass) — HI-BIT ART, SOFT STORYBOOK UI
 
-**Art direction locked after Kevyn's feedback:** hi-bit 16-bit pixel art. Rich colour, crisp visible pixels, 3-tone shading, selective dithering, chunky pixel UI, pixel fonts. Not flat vector, not chibi clip-art, not low-bit 8-bit blocks.
+**Art direction locked after Kevyn's feedback:** hi-bit 16-bit pixel art for everything in the game world (rooms, items, cats, story illustrations). Rich colour, crisp visible pixels, 3-tone shading, selective dithering. Not flat vector, not chibi clip-art, not low-bit 8-bit blocks.
 **Approved cat designs must never be regenerated without Kevyn's explicit approval.**
 
+**UI direction (UI polish pass, 20 Dec 2026):** the interface layer is now a warm rounded **storybook UI** sitting over the hi-bit art — Fredoka + Nunito type, cream cards with gloss, coloured lips and soft shadows, pill toggles, animated ambient backdrops, springy short animations, and one live 3D diorama on the main menu. The old "chunky pixel windows + pixel fonts everywhere" UI rule is retired because it read as cheap; the pixel-art assets and the cat designs did not change. See `docs/design/UI_3D_RESEARCH.md`.
+
+**Canon:** Kairi, Flash and Yoongi are **all girls**. Every story line and UI string refers to each of them as she/her. Flash is the black tortoiseshell chaos agent; Yoongi is the grey tortoiseshell sleepyhead; Kairi is the blonde British Shorthair tidy one. Nora is their human.
+
 ## 1. Look in one line
-A 16-bit-era console tidy-up game with a modern hi-bit palette: hand-built pixel sprites at 2×–3× pixel scale, deep plum stepped outlines, warm lamplit rooms, dithered pastel gradients, and chunky pixel-window UI.
+A 16-bit-era console tidy-up game with a modern hi-bit palette: hand-built pixel sprites at 2×–3× pixel scale, deep plum stepped outlines, warm lamplit rooms and pastel dithered backdrops — wrapped in a soft rounded storybook UI with a live 3D diorama on the main menu.
 
 ## 2. Reference feel (mood only, never copy)
 16-bit console RPG interiors and menu windows, modern hi-bit pixel indies: saturated jewel-and-pastel palette, detailed rooms, shaded sprites, tight limited palette, windows with stepped corners, bevels and hard shadows.
@@ -57,43 +61,59 @@ A 16-bit-era console tidy-up game with a modern hi-bit palette: hand-built pixel
 - **Characters:** stay on-model with the locked descriptions below. Pixel sprites keep big expressive eyes (4–5 low-res pixels wide), round cheeks, clean stepped silhouette, collar + tag always visible.
 - **No smooth gradients** in sprites; lamplight may use a small 2-step glow halo with dithering.
 
-## 5. Typography (pixel fonts, OFL)
-- Display / buttons / numbers: **Pixelify Sans** Bold (`assets/fonts/PixelifySans.ttf`). Big sizes (46–96 px), tight shadow offset 4 px down in Aubergine, optional 3 px highlight.
-- Micro-labels / badges / tags: **Press Start 2P** (`assets/fonts/PressStart2P.ttf`) at 22–30 px, all caps short words only.
-- Body / hints: **Pixelify Sans** SemiBold at 34–38 px. Minimum readable 30 px.
-- Never use smooth rounded fonts (Fredoka/Nunito are retired from the UI).
+## 5. Typography (rounded storybook type, OFL)
+- **Display / titles / buttons / numbers:** **Fredoka** variable (`assets/fonts/Fredoka.ttf`), weight 600 mostly, 700 for emphasis. Titles 40–66 px, buttons 38–64 px, big counters 31–46 px.
+- **Body / subtitles / hints / story prose:** **Nunito** variable (`assets/fonts/Nunito.ttf`), weight 700 for body and subtitles, 800–900 for tiny labels. Body 23–31 px; story prose 32 px with 16% extra line spacing. Minimum readable 22 px for secondary micro-copy.
+- **Caps micro-labels** (`UI.caps`, family `"Caps"`): Nunito 800–900, all-caps short tags only, +2 px glyph tracking.
+- In code, `UI.font(size, weight, "Display" | "Body" | "Caps")` is the explicit API. Legacy `"Pixel"` maps to Fredoka and `"Press"` maps to Caps so older calls keep working.
+- **Pixelify Sans** and **Press Start 2P** stay in `assets/fonts/` with their OFL licences as archive only; they are no longer used by the UI.
+- Never set body copy in a display face or caps micro-labels in sentence case.
 
-## 6. UI language (hi-bit pixel windows)
-- Cards and buttons: stepped/chamfered corners (4–8 px pixel steps), 8 px plum outline, 4 px inner bevel (top-left highlight, bottom-right shadow), hard offset shadow 8 px down at 25% Aubergine.
-- Buttons have a raised face with a 2-step lip; pressed state moves the face down 4 px and darkens it.
-- Backgrounds use 16-bit style ordered-dither gradients between two or three palette colours.
-- Icons are pixel sprites at 128 px (2× of 64 px source) with 2-tone shading; stars are chunky gold pixels with a highlight.
-- No smooth CSS-style gradients, glassmorphism, soft blurry shadows or thin hairlines.
+## 6. UI language (soft rounded storybook windows over hi-bit art)
+- **Cards and buttons:** 23–25 px corner radius, 3.4 px plum outline, vertical face gradient (light top, base middle, slightly darker bottom), white top gloss rim and oval glint, 5–7 px darker lip, soft offset shadow. Normal / hover / pressed / disabled states are generated per colour by `UI.panel_style(color, mode, kind)`.
+- **Buttons:** raised face on a lip; pressed state drops onto the lip and darkens; hover lifts 2.5% with a light sweep; touch press squashes to ~0.92–0.95 and springs back. Icon buttons use the same face with a centred icon that bounces on release.
+- **Backgrounds:** smooth three-stop gradient with warm radial glows, a subtle dot grid, drifting bokeh, twinkling four-point sparkles, and motif accents (floating paw prints on the menu, gold stars on the splash, sparkles everywhere else). No harsh banded stripes.
+- **Icons** stay hi-bit pixel sprites at 112–128 px; UI symbols (star, timer, locks, toggles) are rounded and glossy.
+- **Shadows** are soft and short (5–10 px), never heavy hard boxes. Avoid flat single-colour cards with a single 8 px outline.
+- **Animation budget:** entrances settle within ~0.42 s (`UI.pop_in` / `UI.fade_in` cap delay at 0.12 s and duration at 0.30 s); idle floats/sways are slow (1.5–5 s periods) and never block taps. No long blocking transitions.
+- **Scrapbook chapters:** each of the 10 story beats has its own tint, accent, deep colour, soft colour, motif and sticker. Keep new story art on-palette with that chapter's theme.
+- **Safe areas:** every screen calls `UI.fit_safe(self)` after centring. Full-screen dims/backdrops opt out with `set_meta("safe_cover", true)`; all HUD/title/card content shifts below camera cutouts/status bar. Test with `--safe-top=110 --safe-bottom=48`.
+- **3D overlay:** the only 3D element is the live menu diorama (`scripts/ui/hero_diorama.gd`) rendered in a 960×640 SubViewport on GL Compatibility. New 3D overlays must keep to the same budget: one small viewport, no realtime shadows, no post-processing, low-poly/procedural meshes, freed with their screen. UI/menu 3D must reuse palette colours and sit inside a rounded storybook frame.
 
 ## 7. The three cats — LOCKED DESCRIPTIONS
 
-### Kairi — the tidy one
+### Kairi — the tidy one (she/her)
 - **Coat:** chubby blonde British Shorthair, cream-gold (`#F2C777`) with highlight `#FFE3A8`, shadow `#C9924A`, pale muzzle/chest `#FFF0CE`.
 - **Face:** very round head, chubby cheeks, small round ears with pink inner (`#FF9BAA`), big copper-amber eyes (`#B8622A`, highlight `#FFD27A`), tiny pink nose `#E87288`.
 - **Collar:** coral `#FF7A8A` with gold star tag `#FFD45C`.
 - **Hero pose:** sitting upright, one paw raised holding a gold feather duster, tail curled, happy closed-mouth smile.
 
-### Flash — the chaos agent
+### Flash — the chaos agent (she/her)
 - **Coat:** black tortoiseshell, charcoal `#3A2F47` with highlight `#57476A`, bright orange `#F28A3C` and cream `#FFE0A8` patches on face, ear, chest, tail.
 - **Face:** bright lime-gold eyes (`#B8E05A`, highlight `#F0FFA8`), mouth wide open in a loud meow (`#FF7A8A` tongue).
 - **Collar:** teal `#2F9E8F` with silver bell `#D7E1EA`.
 - **Hero pose:** pouncing after a coral yarn ball, tail up and fluffy, little motion spark.
 
-### Yoongi — the sleepy sweetheart
+### Yoongi — the sleepy sweetheart (she/her)
 - **Coat:** grey tortoiseshell, blue-grey `#8E9AB8` with highlight `#B8C4DC`, cream `#F2E0C8` and peach `#E8AE92` patches.
 - **Face:** half-lidded lavender eyes (`#6A5E92`, highlight `#B7A6F0`), tiny pink nose, tiny content smile.
 - **Collar:** lilac `#B79BFF` with crescent-moon tag `#FFE38A`.
 - **Hero pose:** curled around a plump mint cushion with seam and corner tufts, tail wrapped, floating pixel “z z z”.
 
 ## 8. Gemini prompt formula (hi-bit pixel art)
-`[Character + locked description] + [pose] + "hi-bit 16-bit pixel art, crisp visible pixels, rich 32-colour retro palette, 3-tone shading with dithering, stepped deep-plum outline, 16-bit console sprite style, clean readable silhouette at small size" + [background] + "no text, no watermark, no extra characters, no smooth vector, no 3D render"`.
+`[Character + locked description (use she/her for all three cats)] + [pose] + "hi-bit 16-bit pixel art, crisp visible pixels, rich 32-colour retro palette, 3-tone shading with dithering, stepped deep-plum outline, 16-bit console sprite style, clean readable silhouette at small size" + [background] + "no text, no watermark, no extra characters, no smooth vector, no 3D render"`.
+
+2D asset prompts still say "no 3D render" so sprites stay on-model with the pixel art. The UI's 3D diorama uses those approved sprites as textured planes; it is not a replacement art pass.
 
 ## 9. Milestone 0 status
 - Gemini image generation was unavailable at build time (free-tier quota 0/day). Every manifest entry therefore has a **hand-built hi-bit pixel fallback** rendered by `tools/gen_placeholders.py` (pixel-grid rasterised, nearest-neighbour upscaled, pixel fonts). Exact Gemini prompts and swap instructions live in `assets/prompts.md` and `docs/design/ASSET_MANIFEST.md`.
 - Replacing any fallback with Gemini output is a file swap + `python3 tools/apply_assets.py`; game code and level data do not change.
 - `docs/design/contact_sheet_M0.png` is the approval sheet. Do not generate full packs until Kevyn signs off the cat designs.
+
+
+## 10. UI polish pass (20 Dec 2026)
+- **Fonts live:** Fredoka (Display) + Nunito (Body/Caps). Pixel fonts retired from active UI.
+- **New kit files:** `scripts/ui/cozy_backdrop.gd` (animated ambient background), `scripts/ui/hero_diorama.gd` (3D menu diorama), updated `card.gd`, `toggle_switch.gd`, `level_node.gd`, `ba_slider.gd`, `effects_layer.gd`, `scripts/autoload/ui.gd`.
+- **Story variety:** 10 chapter themes in `data/story.json` (`theme`: tint / accent / soft / deep / motif / sticker / kicker), scrapbook layout in `story_overlay.gd`; map chapter cards reuse the theme.
+- **Safe areas:** `UI.safe_top` / `UI.safe_bottom` from `DisplayServer.get_display_safe_area()` on mobile; `UI.fit_safe()` on all screens and overlays.
+- **Research + 3D notes:** `docs/design/UI_3D_RESEARCH.md`.

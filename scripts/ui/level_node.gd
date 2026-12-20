@@ -1,6 +1,6 @@
 class_name LevelNode
 extends Control
-## Pixel circular level button on the house map. Tapping handles drag-cancel so scrolling never misfires.
+## Round storybook level button on the house map. Tapping handles drag-cancel so scrolling never misfires.
 
 signal node_pressed(node: LevelNode)
 
@@ -42,78 +42,73 @@ func _gui_input(event: InputEvent) -> void:
 		if event.position.distance_to(_down_pos) > 32.0:
 			_pressed = false
 
-func _pixel_circle(center: Vector2, radius: float, col: Color) -> void:
-	var step := 4.0
-	var y := -radius
-	while y < radius:
-		var half := sqrt(max(0.0, radius * radius - y * y))
-		half = floor(half / step) * step
-		if half > 0.0:
-			draw_rect(Rect2(center.x - half, center.y + y, half * 2.0, step), col)
-		y += step
-	# crisp vertical top/bottom caps for a rounder pixel silhouette
-	draw_rect(Rect2(center.x - radius * 0.55, center.y - radius, radius * 1.1, step), col)
-	draw_rect(Rect2(center.x - radius * 0.55, center.y + radius - step, radius * 1.1, step), col)
-
 func _texture_centered(tex: Texture2D, center: Vector2, sz: float, mod: Color = Color(1, 1, 1, 1)) -> void:
 	draw_texture_rect(tex, Rect2(center.x - sz * 0.5, center.y - sz * 0.5, sz, sz), false, mod)
+
+func _disc(center: Vector2, radius: float, col: Color) -> void:
+	draw_style_box(UI.flat_style(col, int(radius), 0, Color.TRANSPARENT, 0), Rect2(center.x - radius, center.y - radius, radius * 2.0, radius * 2.0))
+
+func _ring(center: Vector2, radius: float, col: Color, width: int) -> void:
+	draw_style_box(UI.flat_style(Color.TRANSPARENT, int(radius), width, col), Rect2(center.x - radius, center.y - radius, radius * 2.0, radius * 2.0))
 
 func _draw() -> void:
 	var c := size * 0.5
 	var r := 88.0
-	# hard pixel shadow
-	draw_circle(c + Vector2(0, 11), r, Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.28))
-	# ink rim
-	draw_circle(c, r, UI.INK)
-	var face := UI.VANILLA
-	var hi := Color("#FFFFFF")
-	var lo := UI.FOG
+	var ring_col := color
+	var face_hi := Color("#FFFFFF")
+	var face_lo := UI.FOG
 	if state == "done":
-		face = color
-		hi = UI.lighten(color, 0.42)
-		lo = UI.darken(color, 0.22)
+		ring_col = color
+		face_hi = UI.lighten(color, 0.55)
+		face_lo = UI.darken(color, 0.16)
 	elif state == "locked":
-		face = Color("#CFC5DB")
-		hi = UI.lighten(UI.FOG, 0.4)
-		lo = UI.darken(UI.FOG, 0.18)
-	if state == "current":
-		# gold ring for the level to play now
-		draw_circle(c, r - 10, UI.GOLD)
-		draw_circle(c, r - 19, hi)
-		draw_circle(c + Vector2(0, 4), r - 25, face)
-		draw_arc(c, r - 14, deg_to_rad(205), deg_to_rad(255), 14, UI.lighten(UI.GOLD, 0.55), 7.0)
-	else:
-		draw_circle(c, r - 11, hi)
-		draw_circle(c + Vector2(0, 5), r - 16, face)
-		# bottom shade crescent
-		draw_arc(c + Vector2(0, 2), r - 24, deg_to_rad(28), deg_to_rad(152), 22, lo, 9.0)
+		ring_col = Color("#C6BBD6")
+		face_hi = Color("#E9E3F0")
+		face_lo = Color("#CFC5DB")
+	elif state == "current":
+		ring_col = UI.GOLD
+		face_hi = Color("#FFFFFF")
+		face_lo = Color("#FFF0C2")
+	# soft warm glow under the active/finished node
+	if state != "locked":
+		UI.draw_glow(self, c + Vector2(0, 10), r * 1.25, UI.alpha(ring_col, 0.28))
+	# drop shadow
+	_disc(c + Vector2(0, 12), r, Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.20))
+	# ink outline + colour ring
+	_disc(c, r, UI.INK)
+	_disc(c + Vector2(0, -1), r - 5.0, ring_col)
+	_disc(c + Vector2(0, -3), r - 13.0, UI.darken(ring_col, 0.22))
+	# inner face with soft vertical shading
+	_disc(c + Vector2(0, -3), r - 17.0, face_lo.lerp(face_hi, 0.45))
+	_disc(c + Vector2(0, -10), r - 24.0, face_hi.lerp(face_lo, 0.28))
+	# top gloss
+	draw_arc(c + Vector2(0, -5), r - 33.0, deg_to_rad(205), deg_to_rad(325), 20, Color(1, 1, 1, 0.55 if state != "locked" else 0.3), 6.0, true)
 	# icon
 	var icon_mod := Color(1, 1, 1, 1)
 	if state == "locked":
-		icon_mod = Color(1, 1, 1, 0.5)
-	_texture_centered(Assets.tex(mode_icon), c + Vector2(0, -31), 68, icon_mod)
+		icon_mod = Color(1, 1, 1, 0.55)
+	_texture_centered(Assets.tex(mode_icon), c + Vector2(0, -36), 66, icon_mod)
 	# level number
-	var f := UI.font(42, 700, "Pixel")
+	var f := UI.font(46, 600, "Display")
 	var txt := str(number)
-	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 42).x
+	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 46).x
 	var ink := UI.INK if state != "locked" else Color("#7D6F8C")
-	draw_string(f, Vector2(c.x - tw * 0.5 + 3, c.y + 36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 42, Color(1, 1, 1, 0.5 if state != "locked" else 0.2))
-	draw_string(f, Vector2(c.x - tw * 0.5, c.y + 33), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 42, ink)
+	draw_string(f, Vector2(c.x - tw * 0.5 + 2, c.y + 38), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(1, 1, 1, 0.6 if state != "locked" else 0.25))
+	draw_string(f, Vector2(c.x - tw * 0.5, c.y + 35), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, ink)
 	# tiny stars
 	for i in 3:
 		var tex := Assets.tex("ui_star" if i < stars else "ui_star_empty")
 		var sx := c.x + float(i - 1) * 29.0 - 14.0
-		var sy := c.y + 50.0
+		var sy := c.y + 48.0
 		draw_texture_rect(tex, Rect2(sx, sy, 28, 28), false)
 	# badge (lock / check / play)
-	var bc := c + Vector2(60, -60)
-	draw_circle(bc + Vector2(0, 5), 28, Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.22))
-	draw_circle(bc, 28, UI.INK)
-	draw_circle(bc, 22, UI.CREAM if state == "locked" else UI.MINT if state == "done" else UI.GOLD)
+	var bc := c + Vector2(59, -59)
+	_disc(bc + Vector2(0, 5), 28, Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.22))
+	_disc(bc, 28, UI.INK)
+	_disc(bc + Vector2(0, -1), 22, UI.CREAM if state == "locked" else UI.MINT if state == "done" else UI.GOLD)
 	if state == "locked":
-		_texture_centered(Assets.tex("ui_lock"), bc + Vector2(0, 1), 34)
+		_texture_centered(Assets.tex("ui_lock"), bc + Vector2(0, 0), 32)
 	elif state == "done":
-		_texture_centered(Assets.tex("ui_check"), bc + Vector2(0, 1), 38)
+		_texture_centered(Assets.tex("ui_check"), bc + Vector2(0, 0), 36)
 	else:
-		# little play triangle on the current node badge
-		draw_colored_polygon(PackedVector2Array([bc + Vector2(-8, -11), bc + Vector2(12, 0), bc + Vector2(-8, 11)]), UI.INK)
+		draw_colored_polygon(PackedVector2Array([bc + Vector2(-7, -11), bc + Vector2(12, 0), bc + Vector2(-7, 11)]), UI.INK)

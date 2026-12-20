@@ -1,5 +1,5 @@
 extends Control
-## Small modal confirm with a message and two big pixel buttons.
+## Small modal confirm with a message and two big rounded buttons.
 
 signal confirmed
 signal closed
@@ -21,17 +21,12 @@ func _ready() -> void:
 	dim.size = Vector2(UI.W, UI.H)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
-	var sh := ColorRect.new()
-	sh.color = Color(0, 0, 0, 0.35)
-	sh.position = Vector2(118, 628)
-	sh.size = Vector2(860, 646)
-	add_child(sh)
 	var panel := UI.card(UI.CREAM)
 	panel.position = Vector2(110, 616)
 	panel.size = Vector2(860, 646)
 	add_child(panel)
-	var msg := UI.label(message, 42, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, true)
-	msg.position = Vector2(160, 656)
+	var msg := UI.label(message, 42, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_CENTER, true)
+	msg.position = Vector2(160, 660)
 	msg.size = Vector2(760, 184)
 	add_child(msg)
 	var ok := UI.button(confirm_text, "ui_check", confirm_color, Vector2(740, 136), 44, 72)
@@ -43,6 +38,11 @@ func _ready() -> void:
 	add_child(cancel)
 	cancel.pressed.connect(func(): closed.emit())
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
+	UI.fit_safe(self)
+	UI.pop_in(panel, 0.0, 0.88, 0.4)
+	UI.fade_in(msg, 0.08, 0.28)
+	UI.pop_in(ok, 0.1, 0.88, 0.38)
+	UI.pop_in(cancel, 0.16, 0.88, 0.38)
 
 func _on_ok() -> void:
 	if _callback.is_valid():

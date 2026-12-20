@@ -29,15 +29,16 @@ func _ready() -> void:
 	panel.size = Vector2(900, panel_h)
 	add_child(panel)
 	var top := panel.position.y
-	var title := UI.label("Debug menu", 58, UI.INK, 700, "Pixel")
+	var title := UI.label("Debug menu", 58, UI.INK, 600, "Display")
 	title.position = Vector2(130, top + 20)
 	title.size = Vector2(600, 78)
 	add_child(title)
-	var sub := UI.label("Milestone 0 playtest tools. Changes save immediately.", 28, UI.DUSTY, 600, "Pixel")
+	var sub := UI.label("Playtest tools. Changes save immediately.", 27, UI.DUSTY, 700, "Body")
 	sub.position = Vector2(132, top + 94)
 	sub.size = Vector2(760, 40)
 	add_child(sub)
 	var y := top + 150.0
+	var pop_nodes: Array = []
 	for d in defs:
 		var b := UI.button("", "", d[4], Vector2(820, 126), 36, 70)
 		b.position = Vector2(130, y)
@@ -51,15 +52,16 @@ func _ready() -> void:
 		if not enabled:
 			ic.modulate = Color(1, 1, 1, 0.45)
 		add_child(ic)
-		var t1 := UI.label(str(d[1]), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		pop_nodes.append(b)
+		var t1 := UI.label(str(d[1]), 38, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
 		t1.position = Vector2(250, y + 18)
 		t1.size = Vector2(680, 46)
 		t1.z_index = 3
 		if not enabled:
 			t1.modulate = Color(1, 1, 1, 0.5)
 		add_child(t1)
-		var t2 := UI.label(str(d[2]), 25, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-		t2.position = Vector2(252, y + 66)
+		var t2 := UI.label(str(d[2]), 24, UI.DUSTY, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
+		t2.position = Vector2(252, y + 64)
 		t2.size = Vector2(680, 46)
 		t2.z_index = 3
 		add_child(t2)
@@ -72,3 +74,10 @@ func _ready() -> void:
 	add_child(close_btn)
 	close_btn.pressed.connect(func(): closed.emit())
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
+	UI.fit_safe(self)
+	UI.pop_in(panel, 0.0, 0.9, 0.4)
+	UI.fade_in(title, 0.06, 0.26)
+	UI.fade_in(sub, 0.08, 0.26)
+	for k in pop_nodes.size():
+		UI.pop_in(pop_nodes[k], 0.1 + float(k) * 0.05, 0.9, 0.34)
+	UI.pop_in(close_btn, 0.34, 0.9, 0.36)

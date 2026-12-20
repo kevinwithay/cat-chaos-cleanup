@@ -53,11 +53,14 @@ func _ready() -> void:
 	if time_limit <= 0:
 		time_limit = 60
 	_ba_rect = _get_ba_rect()
+	UI.attach_atmosphere(self, bg_top, bg_bottom, bg_accent, "sparkles", 0.85)
 	_build_hud()
 	build_mode()
 	_refresh_progress()
 	_refresh_undo()
 	queue_redraw()
+	UI.fit_safe(self)
+	_ba_rect.position.y += UI.safe_top
 	_queue_before_capture()
 
 # ---- virtuals -------------------------------------------------------------
@@ -97,28 +100,32 @@ func _build_hud() -> void:
 	_back_btn.position = Vector2(back_x, 40)
 	_back_btn.pressed.connect(_on_pause_pressed)
 	add_child(_back_btn)
+	UI.pop_in(_back_btn, 0.03, 0.82, 0.36)
 
 	var hint_btn := UI.icon_button("ui_hint", UI.BUTTER, HUD_BTN, 0.66)
 	hint_btn.position = Vector2(util_x[0], 40)
 	hint_btn.pressed.connect(func(): Audio.play("tap", 1.0, -5.0); use_hint())
 	add_child(hint_btn)
+	UI.pop_in(hint_btn, 0.07, 0.82, 0.36)
 	_undo_btn = UI.icon_button("ui_undo", UI.SKY, HUD_BTN, 0.66)
 	_undo_btn.position = Vector2(util_x[1], 40)
 	_undo_btn.pressed.connect(func(): undo())
 	add_child(_undo_btn)
+	UI.pop_in(_undo_btn, 0.11, 0.82, 0.36)
 	var restart_btn := UI.icon_button("ui_restart", UI.LILAC, HUD_BTN, 0.66)
 	restart_btn.position = Vector2(util_x[2], 40)
 	restart_btn.pressed.connect(func(): ask_restart())
 	add_child(restart_btn)
+	UI.pop_in(restart_btn, 0.15, 0.82, 0.36)
 
 	var title_x := 176.0
 	var title_w := 452.0
 	if left_hand:
 		title_x = 444.0
 		title_w = 452.0
-	_title_label = UI.label(str(level.get("title", "")), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, false)
-	_title_label.position = Vector2(title_x, 34)
-	_title_label.size = Vector2(title_w, 78)
+	_title_label = UI.label(str(level.get("title", "")), 40, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_CENTER, false)
+	_title_label.position = Vector2(title_x, 32)
+	_title_label.size = Vector2(title_w, 70)
 	_title_label.clip_text = true
 	add_child(_title_label)
 	var is_daily := bool(level.get("is_daily", false))
@@ -127,18 +134,22 @@ func _build_hud() -> void:
 		sub_text = "Level %02d · %s" % [int(level.get("index", 0)), str(level.get("mode_name", ""))]
 	if par_time > 0:
 		sub_text += " · 3★ par %s" % UI.fmt_time(par_time)
-	var sub := UI.label(sub_text, 25, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, false)
-	sub.position = Vector2(title_x, 106)
-	sub.size = Vector2(title_w, 40)
+	var sub := UI.label(sub_text, 25, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_CENTER, false)
+	sub.position = Vector2(title_x, 102)
+	sub.size = Vector2(title_w, 42)
+	sub.modulate = Color(1, 1, 1, 0.68)
 	sub.clip_text = true
 	add_child(sub)
+	UI.fade_in(_title_label, 0.05, 0.3)
+	UI.fade_in(sub, 0.1, 0.3)
 
 	_progress_ctl = Control.new()
-	_progress_ctl.position = Vector2(36, 188)
-	_progress_ctl.size = Vector2(1008, 48)
+	_progress_ctl.position = Vector2(36, 186)
+	_progress_ctl.size = Vector2(1008, 54)
 	_progress_ctl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_progress_ctl.draw.connect(_draw_progress_bar)
 	add_child(_progress_ctl)
+	UI.fade_in(_progress_ctl, 0.12, 0.35)
 
 func _draw_progress_bar() -> void:
 	if _progress_ctl == null:
@@ -146,30 +157,36 @@ func _draw_progress_bar() -> void:
 	var c := _progress_ctl
 	var w := c.size.x
 	var h := c.size.y
-	c.draw_rect(Rect2(0, 0, w, h), UI.INK)
-	var inner := Rect2(4, 4, w - 8, h - 8)
-	c.draw_rect(inner, Color("#5B4A6B"))
-	c.draw_rect(Rect2(4, 4, w - 8, 4), UI.FOG)
-	var fw := int(round(inner.size.x * clampf(_progress_ratio, 0.0, 1.0)))
-	if fw > 0:
-		c.draw_rect(Rect2(inner.position, Vector2(fw, inner.size.y)), progress_color)
-		c.draw_rect(Rect2(inner.position, Vector2(fw, 6)), UI.lighten(progress_color, 0.38))
-		c.draw_rect(Rect2(inner.position + Vector2(0, inner.size.y - 6), Vector2(fw, 6)), UI.darken(progress_color, 0.26))
-		# chunky 16-bit progress notches
-		var nx := 18
-		while nx < fw:
-			c.draw_rect(Rect2(inner.position + Vector2(nx, 10), Vector2(3, inner.size.y - 20)), UI.darken(progress_color, 0.12))
-			nx += 18
 	var remain := int(ceil(maxf(0.0, float(time_limit) - elapsed)))
+	var urgent := remain <= 10 and not completed_flag
+	# track
+	c.draw_style_box(UI.flat_style(UI.INK, 27, 0, Color.TRANSPARENT, 8, UI.alpha(UI.INK, 0.20), Vector2(0, 5)), Rect2(0, 0, w, h))
+	c.draw_style_box(UI.flat_style(Color("#4A3A5C"), 23), Rect2(4, 4, w - 8, h - 8))
+	c.draw_style_box(UI.flat_style(Color(0, 0, 0, 0.18), 18), Rect2(9, 9, w - 18, h - 18))
+	# fill
+	var inner_x := 9.0
+	var inner_w := w - 18.0
+	var fill_w := inner_w * clampf(_progress_ratio, 0.0, 1.0)
+	if fill_w > 4.0:
+		var fw := maxf(fill_w, 44.0)
+		var fcol := UI.DEEP_CORAL if urgent else progress_color
+		c.draw_style_box(UI.flat_style(UI.darken(fcol, 0.22), 18), Rect2(inner_x, 9, fw, h - 18))
+		c.draw_style_box(UI.flat_style(fcol, 18), Rect2(inner_x, 9, fw, h - 24))
+		c.draw_style_box(UI.flat_style(Color(1, 1, 1, 0.45), 8), Rect2(inner_x + 8, 12, maxf(4.0, fw - 16.0), 8))
+		# little highlight glint rolling along the top of the fill
+		var glint_x := inner_x + 14.0 + fmod(elapsed * 70.0, maxf(20.0, fw - 34.0))
+		c.draw_style_box(UI.flat_style(Color(1, 1, 1, 0.35), 4), Rect2(glint_x, 12, 14, 8))
+	if urgent:
+		c.draw_style_box(UI.flat_style(Color.TRANSPARENT, 27, 4, UI.DEEP_CORAL), Rect2(0, 0, w, h))
+	else:
+		c.draw_style_box(UI.flat_style(Color.TRANSPARENT, 27, 3, UI.alpha(UI.CREAM, 0.35)), Rect2(1.5, 1.5, w - 3, h - 3))
+	# text over the bar
 	var txt := "%s  ·  %s" % [UI.fmt_time(remain), _progress_text]
-	var f := UI.font(30, 700, "Pixel")
-	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
-	var pos := Vector2((w - tw) * 0.5, 35)
-	var urgent := remain <= 10
-	c.draw_string_outline(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 10, UI.VANILLA)
-	c.draw_string(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.DEEP_CORAL if urgent else UI.INK)
-	if urgent and not completed_flag:
-		c.draw_rect(Rect2(0, 0, w, h), UI.DEEP_CORAL, false, 5)
+	var f := UI.font(29, 600, "Display")
+	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 29).x
+	var pos := Vector2((w - tw) * 0.5, h * 0.5 + 10.5)
+	c.draw_string_outline(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 29, 8, UI.INK)
+	c.draw_string(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#FFE3DA") if urgent else UI.VANILLA)
 
 func _set_progress(text: String, ratio: float) -> void:
 	_progress_text = text

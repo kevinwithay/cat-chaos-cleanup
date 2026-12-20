@@ -18,6 +18,7 @@ func _start() -> void:
 		"screens": await _run_screens()
 		"smoke": await _run_smoke()
 		"tall": await _run_tall()
+		"storys": await _run_storys()
 		_: print("Unknown autoplay scenario: ", scenario)
 	await get_tree().process_frame
 	get_tree().quit(1 if failures.size() > 0 else 0)
@@ -378,6 +379,29 @@ func _run_screens() -> void:
 	await _wait(0.25)
 	print("SCREENS_DONE shots written to res://screenshots/")
 
+# ---------------------------------------------------------------- story theme captures
+func _run_storys() -> void:
+	# Windowed QA run: capture one page from several chapters to check the scrapbook themes.
+	_check(await _wait_menu(8.0), "storys: menu opens")
+	for i in Game.levels.size():
+		Game.complete_level(Game.levels[i], 3, {})
+	Game.save_game()
+	app.show_menu()
+	await _wait(0.4)
+	app.open_story_book()
+	await _wait(0.65)
+	var pages := [[1, "story_theme_01_back_alley"], [22, "story_theme_03_kitchen"], [45, "story_theme_05_rain"], [66, "story_theme_07_garden"], [100, "story_theme_10_forever_home"]]
+	for item in pages:
+		app._story_overlay._show_page(int(item[0]))
+		await _wait(0.62)
+		await shot(str(item[1]))
+	app._story_overlay._on_prev()
+	await _wait(0.3)
+	_check(app._story_overlay.page_index == 99, "storys: Prev turns back one page")
+	app._handle_back()
+	await _wait(0.3)
+	print("STORY_THEMES_DONE")
+
 # ---------------------------------------------------------------- smoke scenario (headless)
 func shot_full(name: String) -> void:
 	await get_tree().process_frame
@@ -395,6 +419,8 @@ func shot_full(name: String) -> void:
 
 func _run_tall() -> void:
 	# Run with a tall window, e.g. --resolution 540x1170, to check the expanded layout.
+	await _wait(0.95)
+	await shot_full("tall_splash")
 	_check(await _wait_menu(8.0), "tall: menu opens")
 	await _wait(1.4)
 	await shot_full("tall_menu")
@@ -428,6 +454,43 @@ func _run_smoke() -> void:
 	for aid in ["cat_kairi", "cat_flash", "cat_yoongi", "logo_title", "bg_hero_room", "art_celebration"]:
 		var e: Dictionary = Assets.entry(aid)
 		_check(str(e.get("active", "")).begins_with("res://assets/gemini/") and Assets.tex(aid) != null, "Gemini key art active: " + aid)
+	# live 3D hero diorama inside the 2D menu (SubViewport with its own World3D + Camera3D)
+	var dio = app.current_screen.find_child("HeroDiorama", true, false)
+	_check(dio != null and dio is HeroDiorama3D, "menu builds the 3D hero diorama")
+	if dio != null:
+		var dsv: SubViewport = dio.get("_sv")
+		_check(dsv != null and dsv.own_world_3d and dsv.size == Vector2i(960, 640), "3D diorama renders in its own 960x640 SubViewport world")
+		_check(dsv != null and dsv.get_camera_3d() != null and dio.get("_yarn") != null and (dio.get("_spinners") as Array).size() >= 6, "3D diorama has camera, yarn ball and floating 3D stars/hearts")
+		dio._apply_drag(Vector2(-60, 8))
+		_check(float(dio.get("_drag_yaw")) > 0.05 and float(dio.get("_drag_pitch")) < 0.0, "3D diorama drag-to-tilt updates yaw and pitch")
+	# notch-safe helper: content shifts below the cutout, full-screen dims stay put
+	var test_root := Control.new()
+	var test_lbl := UI.label("safe", 30, UI.INK, 600, "Body")
+	test_lbl.position = Vector2(40, 40)
+	test_root.add_child(test_lbl)
+	var test_dim := ColorRect.new()
+	test_dim.position = Vector2.ZERO
+	test_dim.size = Vector2(UI.W, UI.H)
+	test_root.add_child(test_dim)
+	var keep_safe := UI.safe_top
+	UI.safe_top = 96.0
+	UI.fit_safe(test_root)
+	_check(is_equal_approx(test_lbl.position.y, 136.0) and is_equal_approx(test_dim.position.y, 0.0), "safe-area inset pushes content below camera notches but not full-screen dims")
+	UI.safe_top = keep_safe
+	test_root.free()
+	# stacked overlays: a later overlay must rise above the previous overlay's child z-indexes
+	app.show_map()
+	await _wait(0.2)
+	app.open_settings_overlay()
+	await _wait(0.12)
+	var stack_settings = app.overlays.back()
+	app.open_debug_overlay()
+	await _wait(0.12)
+	var stack_debug = app.overlays.back()
+	_check(stack_debug != null and stack_settings != null and int(stack_debug.z_index) > int(stack_settings.z_index) + 4, "overlay stack: Debug sits above Settings and its z-indexed children")
+	app._close_all_overlays()
+	app.show_menu()
+	await _wait(0.2)
 	# save file exists on disk
 	_check(FileAccess.file_exists(Game.save_path), "save file written locally")
 
@@ -466,6 +529,25 @@ func _run_smoke() -> void:
 	_check(count == 100, "100 test levels loaded")
 	_check(Game.story_pages.size() == 100 and Game.story_chapters.size() == 10, "story data loaded: 100 pages, 10 chapters")
 	_check(Game.max_stars() == 300, "300 stars available across 100 levels")
+	# story variety: every chapter carries its own theme (tint, accent, motif, sticker, kicker)
+	var themed := 0
+	var accents := {}
+	var tints := {}
+	for chk in Game.story_chapters:
+		var th: Dictionary = chk.get("theme", {})
+		if th.has("tint") and th.has("accent") and th.has("motif") and th.has("sticker") and th.has("kicker") and th.has("soft") and th.has("deep"):
+			themed += 1
+			accents[str(th["accent"])] = true
+			tints[str(th["tint"])] = true
+	_check(themed == 10 and accents.size() >= 8 and tints.size() >= 8, "story chapters carry distinct scrapbook themes (10 themed, varied accents/tints)")
+	# all three cats are girls: no he/him/his pronouns anywhere in the 100 story pages
+	var re_male := RegEx.new()
+	re_male.compile("(?i)\\b(he|him|his|himself)\\b")
+	var male_hits := 0
+	for spg in Game.story_pages:
+		if re_male.search(str(spg.get("text", ""))) != null:
+			male_hits += 1
+	_check(male_hits == 0, "story copy uses she/her for Kairi, Flash and Yoongi (0 male pronouns in 100 pages)")
 	var chapter_titles := {}
 	for i in count:
 		var lv: Dictionary = Game.levels[i]

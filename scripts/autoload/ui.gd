@@ -1,8 +1,15 @@
 extends Node
-## UI kit for Cat Chaos Cleanup — hi-bit pixel-art windows, buttons, icons, fonts and FX helpers.
+## Cozy storybook UI kit for Cat Chaos Cleanup.
+## Hi-bit pixel art on the game layer, soft rounded UI on top: Fredoka display type,
+## Nunito body type, dimensional panels and buttons, ambient motion and safe-area helpers.
 
 const W := 1080
 var H := 1920
+## Camera-notch / status-bar insets in logical canvas pixels (filled from DisplayServer on mobile).
+var safe_top := 0.0
+var safe_bottom := 0.0
+var safe_left := 0.0
+var safe_right := 0.0
 
 # Palette (docs/design/STYLE_GUIDE.md)
 const INK := Color("#2E2238")
@@ -31,20 +38,61 @@ var app = null
 var fx = null
 
 var _fonts: Dictionary = {}
-var _pixel_font: FontFile
+var _fredoka: FontFile
+var _nunito: FontFile
 var _press_font: FontFile
 var _panel_tex: Dictionary = {}
 var _grad_tex: Dictionary = {}
+var _flat_styles: Dictionary = {}
+var _radial_tex: Dictionary = {}
 
 func _ready() -> void:
-	var vs := get_viewport().get_visible_rect().size
-	if vs.y > 1920.0 and absf(vs.x - 1080.0) < 4.0:
-		H = int(round(vs.y))
-	_pixel_font = load("res://assets/fonts/PixelifySans.ttf")
+	_fredoka = load("res://assets/fonts/Fredoka.ttf")
+	_nunito = load("res://assets/fonts/Nunito.ttf")
 	_press_font = load("res://assets/fonts/PressStart2P.ttf")
+	refresh_layout()
+	if get_viewport() != null and not get_viewport().size_changed.is_connected(refresh_layout):
+		get_viewport().size_changed.connect(refresh_layout)
+
+# ---------------------------------------------------------------- layout + safe area
+func refresh_layout() -> void:
+	var vs := get_viewport().get_visible_rect().size if get_viewport() != null else Vector2(W, H)
+	H = 1920
+	if absf(vs.x - 1080.0) < 6.0 and vs.y > 1920.0:
+		H = int(round(vs.y))
+	_apply_safe_area()
+
+func _arg_float(prefix: String, fallback: float) -> float:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with(prefix):
+			return float(a.substr(prefix.length()))
+	return fallback
+
+func _apply_safe_area() -> void:
+	# Debug override for screenshot runs: --safe-top=96 --safe-bottom=48
+	var dbg_top := _arg_float("--safe-top=", -1.0)
+	var dbg_bottom := _arg_float("--safe-bottom=", -1.0)
+	if dbg_top >= 0.0 or dbg_bottom >= 0.0:
+		safe_top = maxf(0.0, dbg_top) if dbg_top >= 0.0 else 0.0
+		safe_bottom = maxf(0.0, dbg_bottom) if dbg_bottom >= 0.0 else 0.0
+		return
+	safe_top = 0.0
+	safe_bottom = 0.0
+	if DisplayServer.get_name() == "headless":
+		return
+	# Android/iOS: keep HUD, titles and overlay cards below camera cutouts and the status bar.
+	if OS.has_feature("mobile"):
+		var safe: Rect2i = DisplayServer.get_display_safe_area()
+		var scr: Vector2i = DisplayServer.screen_get_size()
+		if safe.size.y > 0 and scr.y > 0:
+			var ratio := float(H) / float(scr.y)
+			safe_top = clampf(float(safe.position.y) * ratio, 0.0, 260.0)
+			safe_bottom = clampf(float(scr.y - (safe.position.y + safe.size.y)) * ratio, 0.0, 180.0)
+			safe_left = clampf(float(safe.position.x) * float(W) / float(max(1, scr.x)), 0.0, 160.0)
+			safe_right = clampf(float(scr.x - (safe.position.x + safe.size.x)) * float(W) / float(max(1, scr.x)), 0.0, 160.0)
 
 func v_extra() -> float:
-	return maxf(0.0, float(H) - 1920.0)
+	return maxf(0.0, float(H) - 1920.0 - safe_top - safe_bottom)
 
 func shift_content(root: Node, dy: float, skip: Array = []) -> void:
 	if absf(dy) < 0.5:
@@ -52,8 +100,25 @@ func shift_content(root: Node, dy: float, skip: Array = []) -> void:
 	for ch in root.get_children():
 		if ch in skip:
 			continue
-		if ch is Control:
+		if ch is Control and not ch.has_meta("safe_cover"):
 			ch.position.y += dy
+
+## Call at the end of a screen/overlay _ready(). Moves every content child below the camera notch /
+## status bar while leaving full-screen dims and backdrops (meta "safe_cover" or full-screen ColorRects) alone.
+func fit_safe(root: Node) -> void:
+	if safe_top < 0.5:
+		return
+	for ch in root.get_children():
+		if not (ch is Control):
+			continue
+		if ch.has_meta("safe_cover"):
+			continue
+		if ch is ColorRect and ch.position.x <= 1.0 and ch.position.y <= 1.0 and ch.size.x >= W - 4.0 and ch.size.y >= H - 4.0:
+			continue
+		ch.position.y += safe_top
+
+func safe_y(y: float) -> float:
+	return y + safe_top
 
 # ---------------------------------------------------------------- colour helpers
 func lighten(c: Color, t: float) -> Color:
@@ -65,21 +130,35 @@ func darken(c: Color, t: float) -> Color:
 func mixc(a: Color, b: Color, t: float) -> Color:
 	return a.lerp(b, t)
 
+func alpha(c: Color, a: float) -> Color:
+	return Color(c.r, c.g, c.b, a)
+
 # ---------------------------------------------------------------- fonts
 func font(size: int = 36, weight: int = 700, family: String = "Pixel") -> Font:
-	var key := "%s:%d:%d" % [family, size, weight]
+	var fam := family
+	if fam == "Pixel" or fam == "Fredoka":
+		fam = "Display"
+	elif fam == "Nunito":
+		fam = "Body"
+	elif fam == "Press":
+		fam = "Caps"
+	var key := "%s:%d:%d" % [fam, size, weight]
 	if _fonts.has(key):
 		return _fonts[key]
-	if family == "Press":
-		var pf := FontVariation.new()
-		pf.base_font = _press_font
-		_fonts[key] = pf
-		return pf
 	var fv := FontVariation.new()
-	fv.base_font = _pixel_font
 	var vars := {}
 	var ts := TextServerManager.get_primary_interface()
-	vars[ts.name_to_tag("wght")] = float(clampi(weight, 400, 700))
+	match fam:
+		"Body":
+			fv.base_font = _nunito
+			vars[ts.name_to_tag("wght")] = float(clampi(weight, 200, 1000))
+		"Caps":
+			fv.base_font = _nunito
+			vars[ts.name_to_tag("wght")] = float(clampi(maxi(weight, 800), 200, 1000))
+			fv.spacing_glyph = 2
+		_:
+			fv.base_font = _fredoka
+			vars[ts.name_to_tag("wght")] = float(clampi(weight, 300, 700))
 	fv.variation_opentype = vars
 	_fonts[key] = fv
 	return fv
@@ -90,6 +169,8 @@ func label(text: String, size: int = 36, color: Color = INK, weight: int = 700, 
 	l.add_theme_font_override("font", font(size, weight, family))
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
+	if wrap:
+		l.add_theme_constant_override("line_spacing", maxi(3, int(size * 0.16)))
 	l.horizontal_alignment = align
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -104,128 +185,225 @@ func label_at(parent: Node, text: String, size: int, color: Color, rect: Rect2, 
 	parent.add_child(l)
 	return l
 
-func with_shadow(l: Label, offset: Vector2 = Vector2(4, 4), color: Color = AUBERGINE) -> Label:
+func with_shadow(l: Label, offset: Vector2 = Vector2(3, 4), color: Color = AUBERGINE) -> Label:
 	l.add_theme_color_override("font_shadow_color", color)
 	l.add_theme_constant_override("shadow_offset_x", int(offset.x))
 	l.add_theme_constant_override("shadow_offset_y", int(offset.y))
 	l.add_theme_constant_override("shadow_outline_size", 0)
 	return l
 
-# ---------------------------------------------------------------- pixel panel styleboxes
-func _build_panel_image(color: Color, mode: String) -> Image:
-	var N := 24
-	var body_h := 22
-	var shadow_px := 2
-	var border := 2
-	if mode == "pressed":
-		body_h = 21
-		shadow_px = 1
-	elif mode == "flat":
-		shadow_px = 0
-	var fill := color
-	var inset_steps := [3, 2, 1]
-	if mode == "hover":
-		fill = lighten(color, 0.09)
-	elif mode == "pressed":
-		fill = darken(color, 0.12)
-	elif mode == "disabled":
-		fill = FOG
+func caps(text: String, size: int = 24, color: Color = DUSTY, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	return label(text.to_upper(), size, color, 800, "Caps", align, false)
+
+# ---------------------------------------------------------------- rounded flat styles + radial glows
+func flat_style(color: Color, radius: int = 24, border_w: int = 0, border_col: Color = Color.TRANSPARENT, shadow_size: int = 0, shadow_col: Color = Color(0, 0, 0, 0), shadow_offset: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	var key := "%s:%d:%d:%s:%d:%s:%s" % [color.to_html(true), radius, border_w, border_col.to_html(true), shadow_size, shadow_col.to_html(true), shadow_offset]
+	if _flat_styles.has(key):
+		return _flat_styles[key]
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = color
+	sb.corner_radius_top_left = radius
+	sb.corner_radius_top_right = radius
+	sb.corner_radius_bottom_left = radius
+	sb.corner_radius_bottom_right = radius
+	sb.anti_aliasing = true
+	sb.anti_aliasing_size = 1.0
+	if border_w > 0:
+		sb.border_width_left = border_w
+		sb.border_width_right = border_w
+		sb.border_width_top = border_w
+		sb.border_width_bottom = border_w
+		sb.border_color = border_col
+	if shadow_size > 0:
+		sb.shadow_size = shadow_size
+		sb.shadow_color = shadow_col
+		sb.shadow_offset = shadow_offset
+	_flat_styles[key] = sb
+	return sb
+
+func radial_tex(color: Color) -> GradientTexture2D:
+	var key := color.to_html(true)
+	if _radial_tex.has(key):
+		return _radial_tex[key]
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	g.colors = PackedColorArray([Color(color.r, color.g, color.b, color.a), Color(color.r, color.g, color.b, color.a * 0.45), Color(color.r, color.g, color.b, 0.0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.width = 160
+	tex.height = 160
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	_radial_tex[key] = tex
+	return tex
+
+func draw_glow(canvas: CanvasItem, center: Vector2, radius: float, color: Color) -> void:
+	canvas.draw_texture_rect(radial_tex(color), Rect2(center.x - radius, center.y - radius, radius * 2.0, radius * 2.0), false)
+
+# ---------------------------------------------------------------- dimensional panel + button styleboxes
+func _build_panel_image(color: Color, mode: String, kind: String) -> Image:
+	var N := 96
 	var img := Image.create(N, N, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
-	for y in range(0, body_h + shadow_px):
-		for x in range(N):
+	var fill := color
+	if mode == "hover":
+		fill = lighten(color, 0.06)
+	elif mode == "pressed":
+		fill = darken(color, 0.05)
+	elif mode == "disabled":
+		fill = FOG
+	var outline := Color("#6F617E") if mode == "disabled" else INK
+	var is_btn := kind == "button"
+	var radius := 25.0 if is_btn else 23.0
+	var lip := 7.0 if is_btn else 5.0
+	var shadow_dy := 8.0 if is_btn else 7.0
+	var face_top := 2.0
+	var face_bottom := float(N) - 2.0 - lip - 2.0
+	var shift := 0.0
+	var shadow_a := 0.20
+	if mode == "pressed":
+		shift = 4.0 if is_btn else 2.0
+		lip = 3.0
+		shadow_dy = 5.0
+		shadow_a = 0.14
+		face_top += shift
+		face_bottom = float(N) - 2.0 - lip - shadow_dy
+	elif mode == "flat":
+		lip = 0.0
+		shadow_dy = 0.0
+		shadow_a = 0.0
+		face_bottom = float(N) - 2.0
+	# Face gradient colours
+	var top_c := lighten(fill, 0.30 if mode == "hover" else 0.24)
+	var bot_c := darken(fill, 0.07 if mode != "pressed" else 0.13)
+	var lip_c := darken(fill, 0.30 if mode != "disabled" else 0.14)
+	if mode == "pressed":
+		lip_c = darken(fill, 0.38)
+	elif mode == "hover":
+		lip_c = darken(fill, 0.25)
+	# Geometry (x from 2..94)
+	var face_rect := Rect2(2.0, face_top, 92.0, face_bottom - face_top)
+	var lip_bottom := face_bottom + lip
+	var lip_rect := Rect2(2.0, face_top + 2.0 + shift, 92.0, lip_bottom - (face_top + 2.0 + shift))
+	var shadow_rect := Rect2(4.5, 2.0 + shadow_dy, 87.0, float(N) - 10.0)
+	var face_in := face_rect.grow(-3.3)
+	var face_hi := face_rect.grow(-5.4)
+	var border := 3.4
+	for py in N:
+		for px in N:
+			var fx := float(px) + 0.5
+			var fy := float(py) + 0.5
 			var col := Color(0, 0, 0, 0)
-			if y < body_h:
-				var top_i: int = inset_steps[mini(y, 2)] if y < 3 else 0
-				var bot_row := body_h - 1 - y
-				var bot_i: int = inset_steps[mini(bot_row, 2)] if bot_row < 3 else 0
-				var inset: int = max(top_i, bot_i)
-				if x >= inset and x <= N - 1 - inset:
-					var edge: int = min(min(x - inset, N - 1 - inset - x), min(y, body_h - 1 - y))
-					if edge < border:
-						col = INK if mode != "disabled" else Color("#6F617E")
+			# soft drop shadow
+			if shadow_a > 0.0:
+				var ds := _sd_rrect(fx, fy, shadow_rect, radius)
+				var cs := clampf(0.5 - ds, 0.0, 1.0)
+				if cs > 0.0:
+					col = Color(INK.r, INK.g, INK.b, shadow_a * cs)
+			# lip / base
+			if lip > 0.0:
+				var dl := _sd_rrect(fx, fy, lip_rect, radius)
+				var cl := clampf(0.5 - dl, 0.0, 1.0)
+				if cl > 0.0:
+					var lcol := outline
+					if dl < -border:
+						lcol = Color(lip_c.r, lip_c.g, lip_c.b, 1.0)
+					col = _over(col, Color(lcol.r, lcol.g, lcol.b, lcol.a * cl))
+			# face
+			var df := _sd_rrect(fx, fy, face_rect, radius)
+			var cf := clampf(0.5 - df, 0.0, 1.0)
+			if cf > 0.0:
+				var fcol := outline
+				if df < -border:
+					var t := clampf((fy - face_rect.position.y) / maxf(1.0, face_rect.size.y), 0.0, 1.0)
+					if t < 0.42:
+						fcol = top_c.lerp(fill, t / 0.42)
 					else:
-						var is_top: bool = y == border
-						var is_bottom: bool = y == body_h - 1 - border
-						var is_left: bool = (x - inset) == border
-						var is_right: bool = (N - 1 - inset - x) == border
-						if mode == "disabled":
-							if is_top or is_left:
-								col = lighten(FOG, 0.3)
-							elif is_bottom or is_right:
-								col = darken(FOG, 0.14)
-							else:
-								col = FOG
-						elif mode == "pressed":
-							if is_top or is_left:
-								col = darken(fill, 0.2)
-							elif is_bottom or is_right:
-								col = lighten(fill, 0.16)
-							else:
-								col = fill
-						else:
-							if is_top or is_left:
-								col = lighten(fill, 0.36)
-							elif is_bottom or is_right:
-								col = darken(fill, 0.24)
-							else:
-								col = fill
-								# tiny ordered dither accents near the bottom for a 16-bit cloth feel
-								if mode == "normal" and edge == border + 2 and ((x + y) % 4 == 0) and y > body_h / 2:
-									col = lighten(fill, 0.08)
-			else:
-				var sy: int = y - body_h
-				var sh_inset: int = 4 + sy
-				var sh_inset_r: int = 4 + sy
-				if x >= sh_inset and x <= N - 1 - sh_inset_r:
-					var a := 0.42 if sy == 0 else 0.26
-					col = Color(INK.r, INK.g, INK.b, a)
-			img.set_pixel(x, y, col)
+						fcol = fill.lerp(bot_c, (t - 0.42) / 0.58)
+					# inner top glossy rim
+					var di := _sd_rrect(fx, fy, face_in, radius - 3.3)
+					if di > 0.0:
+						var top_weight := clampf(1.0 - (fy - face_rect.position.y) / (face_rect.size.y * 0.62), 0.0, 1.0)
+						fcol = fcol.lerp(Color.WHITE, 0.42 * top_weight * (0.55 if mode == "pressed" else 1.0))
+					# soft oval glint in the top-left of the face
+					if mode != "pressed" and mode != "disabled":
+						var egx := (fx - (face_rect.position.x + face_rect.size.x * 0.23)) / (face_rect.size.x * 0.22)
+						var egy := (fy - (face_rect.position.y + 10.5)) / 4.8
+						var eg := 1.0 - (egx * egx + egy * egy)
+						if eg > 0.0 and di > 1.0:
+							fcol = fcol.lerp(Color.WHITE, 0.17 * clampf(eg, 0.0, 1.0))
+					# bottom inner shade
+					var d_hi := _sd_rrect(fx, fy, face_hi, radius - 5.0)
+					if d_hi > 0.0:
+						var bot_weight := clampf((fy - (face_rect.end.y - 16.0)) / 16.0, 0.0, 1.0)
+						if bot_weight > 0.0:
+							fcol = fcol.lerp(darken(fill, 0.22), 0.35 * bot_weight)
+				col = _over(col, Color(fcol.r, fcol.g, fcol.b, fcol.a * cf))
+			img.set_pixel(px, py, col)
 	return img
 
-func panel_style(color: Color, mode: String = "normal") -> StyleBoxTexture:
-	var key := "%s:%s" % [color.to_html(false), mode]
+func _sd_rrect(px: float, py: float, rect: Rect2, r: float) -> float:
+	var hx := rect.size.x * 0.5 - r
+	var hy := rect.size.y * 0.5 - r
+	var cx := rect.position.x + rect.size.x * 0.5
+	var cy := rect.position.y + rect.size.y * 0.5
+	var dx := absf(px - cx) - hx
+	var dy := absf(py - cy) - hy
+	var ox := maxf(dx, 0.0)
+	var oy := maxf(dy, 0.0)
+	return sqrt(ox * ox + oy * oy) + minf(maxf(dx, dy), 0.0) - r
+
+func _over(dst: Color, src: Color) -> Color:
+	var sa := src.a
+	var out_a := sa + dst.a * (1.0 - sa)
+	if out_a <= 0.0001:
+		return Color(0, 0, 0, 0)
+	return Color(
+		(src.r * sa + dst.r * dst.a * (1.0 - sa)) / out_a,
+		(src.g * sa + dst.g * dst.a * (1.0 - sa)) / out_a,
+		(src.b * sa + dst.b * dst.a * (1.0 - sa)) / out_a,
+		out_a)
+
+func panel_style(color: Color, mode: String = "normal", kind: String = "card") -> StyleBoxTexture:
+	var key := "%s:%s:%s" % [color.to_html(false), mode, kind]
 	if _panel_tex.has(key):
 		return _panel_tex[key]
 	var sb := StyleBoxTexture.new()
-	sb.texture = _scaled_panel_image(color, mode)
-	var margin := 44
-	sb.texture_margin_left = margin
-	sb.texture_margin_right = margin
-	sb.texture_margin_top = margin
-	sb.texture_margin_bottom = margin
-	if mode == "pressed":
-		sb.content_margin_left = 28
-		sb.content_margin_right = 28
-		sb.content_margin_top = 34
-		sb.content_margin_bottom = 22
+	sb.texture = ImageTexture.create_from_image(_build_panel_image(color, mode, kind))
+	sb.texture_margin_left = 44
+	sb.texture_margin_right = 44
+	sb.texture_margin_top = 44
+	sb.texture_margin_bottom = 44
+	if kind == "button":
+		sb.content_margin_left = 30
+		sb.content_margin_right = 30
+		if mode == "pressed":
+			sb.content_margin_top = 22
+			sb.content_margin_bottom = 20
+		else:
+			sb.content_margin_top = 14
+			sb.content_margin_bottom = 28
 	else:
 		sb.content_margin_left = 28
 		sb.content_margin_right = 28
-		sb.content_margin_top = 24
-		sb.content_margin_bottom = 34
+		sb.content_margin_top = 22
+		sb.content_margin_bottom = 28
 	_panel_tex[key] = sb
 	return sb
 
-func _scaled_panel_image(color: Color, mode: String) -> ImageTexture:
-	var low := _build_panel_image(color, mode)
-	var big := low.duplicate()
-	big.resize(96, 96, Image.INTERPOLATE_NEAREST)
-	return ImageTexture.create_from_image(big)
-
 # ---------------------------------------------------------------- cards and buttons
 func card(color: Color = CREAM, radius: int = 40, border: int = 8, shadow: bool = true) -> Card:
-	# radius/border kept in the signature for call-site readability; pixel panel style is fixed.
 	var c := Card.new()
 	c.fill_color = color
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
 
 func _apply_btn_styles(b: Button, color: Color) -> void:
-	b.add_theme_stylebox_override("normal", panel_style(color, "normal"))
-	b.add_theme_stylebox_override("hover", panel_style(color, "hover"))
-	b.add_theme_stylebox_override("pressed", panel_style(color, "pressed"))
-	b.add_theme_stylebox_override("disabled", panel_style(color, "disabled"))
+	b.add_theme_stylebox_override("normal", panel_style(color, "normal", "button"))
+	b.add_theme_stylebox_override("hover", panel_style(color, "hover", "button"))
+	b.add_theme_stylebox_override("pressed", panel_style(color, "pressed", "button"))
+	b.add_theme_stylebox_override("disabled", panel_style(color, "disabled", "button"))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.add_theme_color_override("font_color", INK)
 	b.add_theme_color_override("font_hover_color", INK)
@@ -237,18 +415,73 @@ func _apply_btn_styles(b: Button, color: Color) -> void:
 	b.add_theme_color_override("icon_pressed_color", Color.WHITE)
 	b.add_theme_color_override("icon_disabled_color", Color(1, 1, 1, 0.45))
 
+func _attach_sheen(b: Button) -> void:
+	if b.has_meta("sheen"):
+		return
+	b.clip_contents = true
+	var sheen := ColorRect.new()
+	sheen.color = Color(1, 1, 1, 0.26)
+	sheen.size = Vector2(40, maxf(b.size.y, 80.0) * 2.2)
+	sheen.pivot_offset = sheen.size * 0.5
+	sheen.rotation = deg_to_rad(20)
+	sheen.position = Vector2(-110, -b.size.y * 0.7)
+	sheen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheen.modulate.a = 0.0
+	b.add_child(sheen)
+	b.set_meta("sheen", sheen)
+
+func _sweep_sheen(b: Button) -> void:
+	if not b.has_meta("sheen"):
+		return
+	var sheen: ColorRect = b.get_meta("sheen")
+	if sheen == null or not is_instance_valid(sheen):
+		return
+	var w := maxf(b.size.x, 80.0)
+	var tw := sheen.create_tween()
+	sheen.position.x = -100.0
+	sheen.modulate.a = 0.9
+	tw.set_parallel(true)
+	tw.tween_property(sheen, "position:x", w + 40.0, 0.46).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sheen, "modulate:a", 0.0, 0.46).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+func _hover_scale(b: BaseButton) -> float:
+	return 1.0 if b.disabled else 1.025
+
 func attach_pop(b: BaseButton, strength: float = 0.95) -> void:
-	b.button_down.connect(func():
-		if b.disabled: return
+	_attach_sheen(b)
+	b.pivot_offset = b.size * 0.5
+	b.mouse_entered.connect(func():
+		if b.disabled or b.button_pressed:
+			return
 		var tw := b.create_tween()
-		tw.tween_property(b, "scale", Vector2(strength, strength), 0.06)
+		tw.tween_property(b, "scale", Vector2.ONE * 1.025, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_sweep_sheen(b)
+	)
+	b.mouse_exited.connect(func():
+		var tw := b.create_tween()
+		tw.tween_property(b, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	)
+	b.button_down.connect(func():
+		if b.disabled:
+			return
+		UI.haptic(6)
+		var tw := b.create_tween()
+		tw.tween_property(b, "scale", Vector2(strength, strength), 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_sweep_sheen(b)
 	)
 	b.button_up.connect(func():
 		var tw := b.create_tween()
-		tw.tween_property(b, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(b, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if b.has_meta("icon_rect"):
+			var ic: TextureRect = b.get_meta("icon_rect")
+			if ic != null and is_instance_valid(ic):
+				ic.pivot_offset = ic.size * 0.5
+				var itw := ic.create_tween()
+				itw.tween_property(ic, "scale", Vector2(1.14, 1.14), 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				itw.tween_property(ic, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	)
 
-func button(text: String, icon_id: String = "", color: Color = CORAL, btn_size: Vector2 = Vector2(860, 148), font_size: int = 50, icon_px: int = 72, text_color: Color = INK) -> Button:
+func button(text: String, icon_id: String = "", color: Color = CORAL, btn_size: Vector2 = Vector2(860, 148), font_size: int = 48, icon_px: int = 72, text_color: Color = INK) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
@@ -257,12 +490,13 @@ func button(text: String, icon_id: String = "", color: Color = CORAL, btn_size: 
 	b.pivot_offset = btn_size * 0.5
 	b.mouse_filter = Control.MOUSE_FILTER_STOP
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_override("font", font(font_size, 700, "Pixel"))
+	b.add_theme_font_override("font", font(font_size, 600, "Display"))
 	b.add_theme_font_size_override("font_size", font_size)
 	b.add_theme_color_override("font_color", text_color)
 	b.add_theme_color_override("font_hover_color", text_color)
 	b.add_theme_color_override("font_pressed_color", text_color)
 	b.add_theme_constant_override("h_separation", 16)
+	b.add_theme_constant_override("outline_size", 0)
 	_apply_btn_styles(b, color)
 	if icon_id != "":
 		b.icon = Assets.tex(icon_id)
@@ -288,7 +522,8 @@ func icon_button(icon_id: String, color: Color = SKY, diameter: int = 128, icon_
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.size = Vector2(isz, isz)
-	icon.position = Vector2((diameter - isz) * 0.5, (diameter - isz) * 0.5)
+	icon.position = Vector2((diameter - isz) * 0.5, (diameter - isz) * 0.5 - diameter * 0.025)
+	icon.pivot_offset = icon.size * 0.5
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	b.add_child(icon)
@@ -328,26 +563,85 @@ func star_row(stars: int, total: int = 3, star_size: int = 88, gap: int = 6) -> 
 	row.size = Vector2(total * star_size + (total - 1) * gap, star_size)
 	return row
 
-# ---------------------------------------------------------------- pixel banded backdrop
+# ---------------------------------------------------------------- animation helpers
+func pop_in(ctrl: Control, delay: float = 0.0, from_scale: float = 0.92, dur: float = 0.42) -> void:
+	if ctrl == null or not is_instance_valid(ctrl):
+		return
+	# Keep entrances snappy: every element settles inside ~0.42s so screens never feel sluggish.
+	var d := clampf(delay, 0.0, 0.12)
+	var du := clampf(dur, 0.12, 0.30)
+	ctrl.pivot_offset = ctrl.size * 0.5
+	ctrl.scale = Vector2(from_scale, from_scale)
+	ctrl.modulate.a = 0.0
+	var tw := ctrl.create_tween()
+	if d > 0.0:
+		tw.tween_interval(d)
+	tw.set_parallel(true)
+	tw.tween_property(ctrl, "scale", Vector2.ONE, du).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(ctrl, "modulate:a", 1.0, du * 0.72).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func fade_in(ctrl: Control, delay: float = 0.0, dur: float = 0.28) -> void:
+	if ctrl == null or not is_instance_valid(ctrl):
+		return
+	var d := clampf(delay, 0.0, 0.12)
+	var du := clampf(dur, 0.1, 0.3)
+	ctrl.modulate.a = 0.0
+	var tw := ctrl.create_tween()
+	if d > 0.0:
+		tw.tween_interval(d)
+	tw.tween_property(ctrl, "modulate:a", 1.0, du).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func bob(node: Control, amp: float = 8.0, period: float = 1.2, phase: float = 0.0) -> Tween:
+	if node == null or not is_instance_valid(node):
+		return null
+	var base_y := node.position.y
+	var tw := node.create_tween().set_loops()
+	if phase > 0.0:
+		tw.tween_interval(phase)
+	tw.tween_property(node, "position:y", base_y - amp, period * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(node, "position:y", base_y, period * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return tw
+
+func breathe(node: Control, lo: float = 1.0, hi: float = 1.04, period: float = 1.6) -> Tween:
+	if node == null or not is_instance_valid(node):
+		return null
+	node.pivot_offset = node.size * 0.5
+	var tw := node.create_tween().set_loops()
+	tw.tween_property(node, "scale", Vector2(hi, hi), period * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(node, "scale", Vector2(lo, lo), period * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return tw
+
+func wiggle(node: Control, amount: float = 0.04, period: float = 2.4) -> Tween:
+	if node == null or not is_instance_valid(node):
+		return null
+	node.pivot_offset = node.size * 0.5
+	var tw := node.create_tween().set_loops()
+	tw.tween_property(node, "rotation", amount, period * 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(node, "rotation", -amount, period * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(node, "rotation", 0.0, period * 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return tw
+
+# ---------------------------------------------------------------- ambient backdrop
+func attach_atmosphere(screen: Control, top: Color, bottom: Color, accent: Color = Color.TRANSPARENT, motif: String = "sparkles", intensity: float = 1.0) -> CozyBackdrop:
+	var layer := CozyBackdrop.new()
+	layer.name = "Atmosphere"
+	layer.setup(top, bottom, accent, motif, intensity)
+	layer.size = Vector2(W, H)
+	layer.position = Vector2.ZERO
+	layer.set_meta("safe_cover", true)
+	layer.z_index = -1
+	screen.add_child(layer)
+	screen.move_child(layer, 0)
+	return layer
+
+# ---------------------------------------------------------------- static backdrop (used by _draw + overlays)
 func gradient_tex(top: Color, bottom: Color, bands: int = 14) -> GradientTexture2D:
 	var key := "%s:%s:%d" % [top.to_html(false), bottom.to_html(false), bands]
 	if _grad_tex.has(key):
 		return _grad_tex[key]
 	var g := Gradient.new()
-	var cols := PackedColorArray()
-	var offs := PackedFloat32Array()
-	for i in bands:
-		var t := float(i) / float(max(1, bands - 1))
-		var c := top.lerp(bottom, t)
-		# stair-step bands: two offsets per band, same colour, so interpolation stays flat inside a band
-		var a := float(i) / float(bands)
-		var b := float(i + 1) / float(bands)
-		cols.append(c)
-		offs.append(a)
-		cols.append(c)
-		offs.append(b)
-	g.colors = cols
-	g.offsets = offs
+	g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	g.colors = PackedColorArray([lighten(top, 0.06), top.lerp(bottom, 0.42), bottom])
 	var tex := GradientTexture2D.new()
 	tex.gradient = g
 	tex.width = 8
@@ -360,19 +654,49 @@ func gradient_tex(top: Color, bottom: Color, bands: int = 14) -> GradientTexture
 
 func draw_pixel_backdrop(canvas: CanvasItem, top: Color, bottom: Color, accent: Color = Color.TRANSPARENT) -> void:
 	canvas.draw_texture_rect(gradient_tex(top, bottom), Rect2(0, 0, W, H), false)
-	# 16-bit style dithered seam pixels + corner glints (drawn with opaque squares, no blur)
-	if accent.a > 0.0:
-		var c1 := accent.lerp(top, 0.55)
-		for gx in range(24, W, 96):
-			var h := 14 + int(sin(float(gx) * 0.021) * 8.0)
-			for k in range(0, h, 12):
-				canvas.draw_rect(Rect2(gx, 1230 + k, 24, 6), c1)
-			for k in range(0, h, 12):
-				canvas.draw_rect(Rect2(W - gx - 24, 1470 + k, 24, 6), c1.lerp(bottom, 0.4))
-		for gx in range(0, W, 48):
-			for gy in range(0, 140, 48):
-				if (gx / 48 + gy / 48) % 2 == 0:
-					canvas.draw_rect(Rect2(gx + 8, gy + 12, 10, 10), c1)
+	if accent.a <= 0.0:
+		accent = CORAL
+	# warm sunlight glow top-left + accent bounce bottom-right
+	draw_glow(canvas, Vector2(W * 0.14, 170), 620, Color(1.0, 0.98, 0.9, 0.30))
+	draw_glow(canvas, Vector2(W * 0.94, 660), 500, alpha(accent, 0.22))
+	draw_glow(canvas, Vector2(W * 0.08, H * 0.82), 560, alpha(lighten(bottom, 0.25), 0.35))
+	# soft dot grid
+	var dot_c := alpha(INK, 0.055)
+	var gy := 36.0
+	var row := 0
+	while gy < H:
+		var gx := 36.0 if row % 2 == 0 else 60.0
+		while gx < W:
+			canvas.draw_circle(Vector2(gx, gy), 2.2, dot_c)
+			gx += 48.0
+		gy += 48.0
+		row += 1
+	# corner sparkles (animated versions live in CozyBackdrop)
+	for s in [[56, 92, 16, alpha(CREAM, 0.85)], [1022, 146, 13, alpha(GOLD, 0.85)], [72, H - 170, 12, alpha(alpha(MINT if accent != MINT else SKY, 1.0), 0.7)], [1010, H - 250, 15, alpha(CREAM, 0.75)]]:
+		draw_sparkle(canvas, Vector2(float(s[0]), float(s[1])), float(s[2]), s[3])
+
+func draw_sparkle(canvas: CanvasItem, pos: Vector2, r: float, col: Color, rot: float = 0.0) -> void:
+	var pts := PackedVector2Array()
+	for k in 8:
+		var ang := rot + float(k) * PI / 4.0
+		var rr := r if k % 2 == 0 else r * 0.34
+		pts.append(pos + Vector2(cos(ang), sin(ang)) * rr)
+	canvas.draw_colored_polygon(pts, col)
+
+func draw_paw(canvas: CanvasItem, pos: Vector2, r: float, col: Color, rot: float = 0.0) -> void:
+	# one main pad + four toe beans, rotated by rot
+	var toes := [
+		[Vector2(0, 0.16), 0.50, 0.42],
+		[Vector2(-0.58, -0.28), 0.28, 0.36],
+		[Vector2(-0.2, -0.72), 0.28, 0.38],
+		[Vector2(0.22, -0.72), 0.28, 0.38],
+		[Vector2(0.6, -0.26), 0.28, 0.36],
+	]
+	for t in toes:
+		var p: Vector2 = (t[0] as Vector2).rotated(rot) * r
+		canvas.draw_set_transform(pos + p, rot, Vector2(float(t[1]), float(t[2])))
+		canvas.draw_circle(Vector2.ZERO, r * 0.5, col)
+	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 # ---------------------------------------------------------------- feedback helpers
 func haptic(ms: int = 20) -> void:

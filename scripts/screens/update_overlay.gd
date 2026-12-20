@@ -43,11 +43,11 @@ func _ready() -> void:
 	badge.position = Vector2(146, 438)
 	badge.size = Vector2(104, 104)
 	add_child(badge)
-	var title := UI.label("Update available!", 56, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var title := UI.label("Update available!", 54, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
 	title.position = Vector2(270, 432)
 	title.size = Vector2(660, 72)
 	add_child(title)
-	var ver := UI.label("Version v%s is ready to install" % version, 34, UI.TEAL, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var ver := UI.label("Version v%s is ready to install" % version, 30, UI.TEAL, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
 	ver.position = Vector2(272, 500)
 	ver.size = Vector2(660, 46)
 	add_child(ver)
@@ -58,7 +58,7 @@ func _ready() -> void:
 	notes_card.size = Vector2(760, 388)
 	notes_card.z_index = 1
 	add_child(notes_card)
-	var notes_head := UI.label("What's new", 32, UI.DUSTY, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var notes_head := UI.label("What's new", 26, UI.DUSTY, 800, "Caps", HORIZONTAL_ALIGNMENT_LEFT, false)
 	notes_head.position = Vector2(190, 594)
 	notes_head.size = Vector2(680, 42)
 	notes_head.z_index = 2
@@ -66,7 +66,7 @@ func _ready() -> void:
 	var notes := _clean_notes(str(release.get("notes", "")))
 	if notes == "":
 		notes = "A newer build of Cat Chaos Cleanup is available on GitHub."
-	_notes_label = UI.label(notes, 28, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	_notes_label = UI.label(notes, 28, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, true)
 	_notes_label.position = Vector2(192, 642)
 	_notes_label.size = Vector2(694, 300)
 	_notes_label.z_index = 2
@@ -74,7 +74,7 @@ func _ready() -> void:
 	_notes_label.clip_contents = true
 	add_child(_notes_label)
 
-	_status_label = UI.label("The update downloads inside the app.", 30, UI.INK, 600, "Pixel")
+	_status_label = UI.label("The update downloads inside the app.", 29, UI.INK, 700, "Body")
 	_status_label.position = Vector2(160, 978)
 	_status_label.size = Vector2(760, 42)
 	add_child(_status_label)
@@ -94,12 +94,21 @@ func _ready() -> void:
 	_later_btn.position = Vector2(160, 1254)
 	_later_btn.pressed.connect(_on_later)
 	add_child(_later_btn)
-	_hint_label = UI.label("Android will ask you to confirm the install. Your stars and streak are kept.", 24, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, true)
+	_hint_label = UI.label("Android will ask you to confirm the install. Your stars and streak are kept.", 24, UI.DUSTY, 700, "Body", HORIZONTAL_ALIGNMENT_CENTER, true)
 	_hint_label.position = Vector2(170, 1374)
 	_hint_label.size = Vector2(740, 100)
 	add_child(_hint_label)
 
 	UI.shift_content(self, UI.v_extra() * 0.5, [_dim])
+	UI.fit_safe(self)
+	UI.pop_in(panel, 0.0, 0.9, 0.42)
+	UI.pop_in(badge, 0.1, 0.5, 0.4)
+	UI.fade_in(title, 0.1, 0.28)
+	UI.fade_in(ver, 0.14, 0.28)
+	UI.pop_in(notes_card, 0.14, 0.94, 0.36)
+	UI.pop_in(_update_btn, 0.24, 0.9, 0.38)
+	UI.pop_in(_later_btn, 0.3, 0.9, 0.38)
+	UI.fade_in(_hint_label, 0.34, 0.3)
 
 	Updater.download_progress.connect(_on_progress)
 	Updater.update_ready.connect(_on_ready)
@@ -149,18 +158,18 @@ func _draw_bar() -> void:
 		return
 	var w := _bar.size.x
 	var h := _bar.size.y
-	_bar.draw_rect(Rect2(0, 0, w, h), UI.INK)
-	_bar.draw_rect(Rect2(5, 5, w - 10, h - 10), Color("#5B4A6B"))
-	var fw := int(float(w - 10) * clampf(_ratio, 0.0, 1.0))
-	if fw > 0:
-		_bar.draw_rect(Rect2(5, 5, fw, h - 10), UI.MINT)
-		_bar.draw_rect(Rect2(5, 5, fw, 6), UI.lighten(UI.MINT, 0.4))
-		_bar.draw_rect(Rect2(5, h - 11, fw, 6), UI.darken(UI.MINT, 0.22))
-	var f := UI.font(28, 700, "Pixel")
+	_bar.draw_style_box(UI.flat_style(UI.INK, 23, 0, Color.TRANSPARENT, 7, UI.alpha(UI.INK, 0.20), Vector2(0, 4)), Rect2(0, 0, w, h))
+	_bar.draw_style_box(UI.flat_style(Color("#4A3A5C"), 19), Rect2(4, 4, w - 8, h - 8))
+	var fw := (w - 16.0) * clampf(_ratio, 0.0, 1.0)
+	if fw > 4.0:
+		_bar.draw_style_box(UI.flat_style(UI.darken(UI.MINT, 0.22), 17), Rect2(8, 7, fw, h - 14))
+		_bar.draw_style_box(UI.flat_style(UI.MINT, 17), Rect2(8, 7, fw, h - 20))
+		_bar.draw_style_box(UI.flat_style(Color(1, 1, 1, 0.45), 8), Rect2(16, 10, maxf(4.0, fw - 16.0), 8))
+	var f := UI.font(27, 600, "Display")
 	var txt := "%d%%" % int(round(_ratio * 100.0))
-	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
-	_bar.draw_string_outline(f, Vector2((w - tw) * 0.5, 34), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, 8, UI.VANILLA)
-	_bar.draw_string(f, Vector2((w - tw) * 0.5, 34), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, UI.INK)
+	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x
+	_bar.draw_string_outline(f, Vector2((w - tw) * 0.5, h * 0.5 + 9.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, 8, UI.INK)
+	_bar.draw_string(f, Vector2((w - tw) * 0.5, h * 0.5 + 9.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, UI.VANILLA)
 
 func _set_busy(busy: bool) -> void:
 	UI.set_btn_enabled(_update_btn, not busy)

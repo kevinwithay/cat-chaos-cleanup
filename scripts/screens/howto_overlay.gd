@@ -26,7 +26,7 @@ func _ready() -> void:
 	panel.position = Vector2(70, 250)
 	panel.size = Vector2(940, 1380)
 	add_child(panel)
-	var title := UI.label("How to Play", 62, UI.INK, 700, "Pixel")
+	var title := UI.label("How to Play", 62, UI.INK, 600, "Display")
 	title.position = Vector2(110, 272)
 	title.size = Vector2(600, 82)
 	add_child(title)
@@ -36,6 +36,7 @@ func _ready() -> void:
 	add_child(close_btn)
 
 	var y := 378.0
+	var row_cards: Array = []
 	for m in MODES:
 		var card := UI.card(Color(str(m[3])).lerp(UI.VANILLA, 0.32))
 		card.position = Vector2(104, y)
@@ -47,16 +48,17 @@ func _ready() -> void:
 		icon.size = Vector2(86, 86)
 		icon.z_index = 2
 		add_child(icon)
-		var tl := UI.label(str(m[1]), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-		tl.position = Vector2(230, y + 14)
+		row_cards.append(card)
+		var tl := UI.label(str(m[1]), 38, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
+		tl.position = Vector2(230, y + 12)
 		tl.size = Vector2(700, 48)
 		tl.z_index = 2
 		add_child(tl)
-		var dl := UI.label(str(m[2]), 28, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
-		dl.position = Vector2(232, y + 64)
-		dl.size = Vector2(710, 52)
+		var dl := UI.label(str(m[2]), 26, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, true)
+		dl.position = Vector2(232, y + 60)
+		dl.size = Vector2(710, 60)
 		dl.z_index = 2
-		dl.modulate = Color(1, 1, 1, 0.84)
+		dl.modulate = Color(1, 1, 1, 0.78)
 		add_child(dl)
 		y += 134.0
 
@@ -70,15 +72,16 @@ func _ready() -> void:
 	star.size = Vector2(62, 62)
 	star.z_index = 2
 	add_child(star)
-	var n1 := UI.label("Stars & the clock", 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var n1 := UI.label("Stars & the clock", 38, UI.INK, 600, "Display", HORIZONTAL_ALIGNMENT_LEFT, false)
 	n1.position = Vector2(208, y + 22)
 	n1.size = Vector2(600, 48)
 	n1.z_index = 2
 	add_child(n1)
-	var n2 := UI.label("Every level and Daily Tidy has a countdown. Time runs out = try again, no stars lost.\nFinish = 1 star  ·  no hints = +1 star  ·  beat par time = +1 star. Pausing does not stop the clock; leaving the app does.\nEvery first clear unlocks a story page + collectible. Every 10 rooms opens a new story beat on the map.", 25, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
-	n2.position = Vector2(130, y + 78)
-	n2.size = Vector2(820, 250)
+	var n2 := UI.label("Every level and Daily Tidy has a countdown. Time runs out = try again, no stars lost.\nFinish = 1 star  ·  no hints = +1 star  ·  beat par time = +1 star. Pausing does not stop the clock; leaving the app does.\nEvery first clear unlocks a story page + collectible. Every 10 rooms opens a new story beat on the map.", 25, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, true)
+	n2.position = Vector2(130, y + 76)
+	n2.size = Vector2(820, 252)
 	n2.z_index = 2
+	n2.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	add_child(n2)
 	y += 382.0
 
@@ -87,3 +90,11 @@ func _ready() -> void:
 	add_child(ok)
 	ok.pressed.connect(func(): closed.emit())
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
+	UI.fit_safe(self)
+	UI.pop_in(panel, 0.0, 0.9, 0.42)
+	UI.fade_in(title, 0.08, 0.28)
+	UI.pop_in(close_btn, 0.1, 0.7, 0.35)
+	for k in row_cards.size():
+		UI.pop_in(row_cards[k], 0.12 + float(k) * 0.045, 0.9, 0.34)
+	UI.pop_in(note, 0.34, 0.92, 0.36)
+	UI.pop_in(ok, 0.4, 0.9, 0.36)

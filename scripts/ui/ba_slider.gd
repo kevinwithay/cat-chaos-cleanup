@@ -1,6 +1,6 @@
 class_name BeforeAfterSlider
 extends Control
-## Draggable before/after reveal. One CanvasItem draw: no textures needed beyond the two snapshots.
+## Draggable before/after reveal with rounded frame, pill badges and a chunky sliding handle.
 
 var before_tex: Texture2D = null
 var after_tex: Texture2D = null
@@ -83,17 +83,18 @@ func _set_from_x(x: float) -> void:
 	queue_redraw()
 
 func _pill(rect: Rect2, txt: String, fs: int = 26) -> void:
-	draw_rect(rect, UI.INK)
-	draw_rect(rect.grow(-4.0), UI.VANILLA)
-	draw_rect(Rect2(rect.position + Vector2(4, 4), Vector2(rect.size.x - 8, 4)), Color("#FFFFFF"))
-	var f := UI.font(fs, 700, "Pixel")
+	draw_style_box(UI.flat_style(UI.alpha(UI.INK, 0.25), 22, 0, Color.TRANSPARENT, 5, UI.alpha(UI.INK, 0.25), Vector2(0, 4)), Rect2(rect.position + Vector2(0, 3), rect.size))
+	draw_style_box(UI.flat_style(UI.INK, 22), rect)
+	draw_style_box(UI.flat_style(UI.VANILLA, 18), rect.grow(-3.5))
+	draw_style_box(UI.flat_style(Color(1, 1, 1, 0.6), 12), Rect2(rect.position.x + 14, rect.position.y + 6, rect.size.x - 28, 10))
+	var f := UI.font(fs, 700, "Caps")
 	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	draw_string(f, Vector2(rect.position.x + (rect.size.x - tw) * 0.5, rect.position.y + rect.size.y * 0.5 + fs * 0.34), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UI.INK)
+	draw_string(f, Vector2(rect.position.x + (rect.size.x - tw) * 0.5, rect.position.y + rect.size.y * 0.5 + fs * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UI.INK)
 
 func _draw() -> void:
 	var inner := _inner_rect()
-	draw_rect(Rect2(Vector2.ZERO, size), UI.INK)
-	draw_rect(inner, Color("#4B3A5E"))
+	draw_style_box(UI.flat_style(UI.INK, 26), Rect2(Vector2.ZERO, size))
+	draw_style_box(UI.flat_style(Color("#4B3A5E"), 21), inner)
 	# checkerboard backdrop so letterboxed areas look deliberate
 	var step := 32
 	for gy in range(int(inner.position.y), int(inner.end.y), step):
@@ -103,13 +104,12 @@ func _draw() -> void:
 	var dest := _dest_rect()
 	if before_tex == null and after_tex == null:
 		# graceful placeholder (e.g. headless tests)
-		var f := UI.font(40, 700, "Pixel")
+		var f := UI.font(44, 600, "Display")
 		var msg := "Before  →  After"
-		var tw := f.get_string_size(msg, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x
-		draw_string(f, Vector2((size.x - tw) * 0.5, size.y * 0.5 + 14), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, UI.CREAM)
-		# decorative pixel stars
+		var tw := f.get_string_size(msg, HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x
+		draw_string(f, Vector2((size.x - tw) * 0.5, size.y * 0.5 + 14), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, 44, UI.CREAM)
 		for k in 5:
-			draw_rect(Rect2(size.x * 0.5 + cos(float(k) * 1.7) * 200.0, size.y * 0.5 + sin(float(k) * 2.1) * 120.0, 18, 18), [UI.GOLD, UI.CORAL, UI.MINT, UI.SKY, UI.LILAC][k])
+			UI.draw_sparkle(self, Vector2(size.x * 0.5 + cos(float(k) * 1.7) * 200.0, size.y * 0.5 + sin(float(k) * 2.1) * 120.0), 16.0, [UI.GOLD, UI.CORAL, UI.MINT, UI.SKY, UI.LILAC][k])
 		return
 	# "after" spans the whole destination
 	if after_tex != null:
@@ -128,21 +128,21 @@ func _draw() -> void:
 	# labels
 	var lx := dest.position.x + 16.0
 	var ly := dest.position.y + 16.0
-	_pill(Rect2(lx, ly, 128, 48), "BEFORE", 26)
-	var rx := dest.end.x - 16.0 - 108.0
-	_pill(Rect2(rx, ly, 108, 48), "AFTER", 26)
+	_pill(Rect2(lx, ly, 136, 50), "BEFORE", 22)
+	var rx := dest.end.x - 16.0 - 116.0
+	_pill(Rect2(rx, ly, 116, 50), "AFTER", 22)
 	# vertical divider
 	var hx := dest.position.x + dest.size.x * handle
-	draw_rect(Rect2(hx - 8, dest.position.y, 16, dest.size.y), UI.INK)
-	draw_rect(Rect2(hx - 3, dest.position.y, 6, dest.size.y), UI.VANILLA)
-	# stepped knob
+	draw_style_box(UI.flat_style(UI.alpha(UI.INK, 0.35), 8), Rect2(hx - 12, dest.position.y, 24, dest.size.y))
+	draw_style_box(UI.flat_style(UI.INK, 6), Rect2(hx - 8, dest.position.y, 16, dest.size.y))
+	draw_style_box(UI.flat_style(UI.VANILLA, 3), Rect2(hx - 2.5, dest.position.y, 5, dest.size.y))
+	# handle
 	var cy := dest.position.y + dest.size.y * 0.5
-	draw_rect(Rect2(hx - 46, cy - 26, 92, 52), UI.INK)
-	draw_rect(Rect2(hx - 26, cy - 46, 52, 92), UI.INK)
-	draw_rect(Rect2(hx - 40, cy - 32, 80, 64), UI.BUTTER)
-	draw_rect(Rect2(hx - 32, cy - 40, 64, 80), UI.BUTTER)
-	draw_rect(Rect2(hx - 32, cy - 34, 64, 8), UI.lighten(UI.BUTTER, 0.45))
-	draw_rect(Rect2(hx - 36, cy + 26, 72, 8), UI.BUTTER_DARK)
+	draw_style_box(UI.flat_style(UI.alpha(UI.INK, 0.25), 48, 0, Color.TRANSPARENT, 10, UI.alpha(UI.INK, 0.25), Vector2(0, 8)), Rect2(hx - 46, cy - 42, 92, 92))
+	draw_style_box(UI.flat_style(UI.INK, 46), Rect2(hx - 46, cy - 46, 92, 92))
+	draw_style_box(UI.flat_style(UI.BUTTER, 41), Rect2(hx - 41, cy - 42, 82, 82))
+	draw_style_box(UI.flat_style(UI.lighten(UI.BUTTER, 0.45), 28), Rect2(hx - 30, cy - 34, 60, 28))
+	draw_style_box(UI.flat_style(UI.BUTTER_DARK, 10), Rect2(hx - 28, cy + 26, 56, 9))
 	# arrows
-	draw_colored_polygon(PackedVector2Array([Vector2(hx - 24, cy), Vector2(hx - 8, cy - 14), Vector2(hx - 8, cy + 14)]), UI.INK)
-	draw_colored_polygon(PackedVector2Array([Vector2(hx + 24, cy), Vector2(hx + 8, cy - 14), Vector2(hx + 8, cy + 14)]), UI.INK)
+	draw_colored_polygon(PackedVector2Array([Vector2(hx - 22, cy + 2), Vector2(hx - 7, cy - 12), Vector2(hx - 7, cy + 16)]), UI.INK)
+	draw_colored_polygon(PackedVector2Array([Vector2(hx + 22, cy + 2), Vector2(hx + 7, cy - 12), Vector2(hx + 7, cy + 16)]), UI.INK)

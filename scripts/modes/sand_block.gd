@@ -126,7 +126,7 @@ func _build_tip_card() -> void:
 	icon.size = Vector2(104, 104)
 	icon.z_index = 4
 	add_child(icon)
-	var coach := UI.label(str(level.get("coach", "Tap 3+ matching sand blocks to dig!")), 32, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	var coach := UI.label(str(level.get("coach", "Tap 3+ matching sand blocks to dig!")), 31, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, true)
 	coach.position = Vector2(202, top + 16)
 	coach.size = Vector2(786, 144)
 	coach.z_index = 4
