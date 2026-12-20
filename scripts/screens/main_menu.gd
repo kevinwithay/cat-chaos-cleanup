@@ -73,6 +73,18 @@ func _ready() -> void:
 		add_child(t)
 		_bobbers.append(t)
 
+	# update pill (only when GitHub has a newer release or an update is downloaded and waiting for install)
+	if not Updater.available.is_empty():
+		var upd_label := "Install update" if Updater.status == "ready" else "Update v%s" % str(Updater.available.get("version", "now"))
+		var upd_btn := UI.button(upd_label, "ui_star", UI.GOLD, Vector2(330, 96), 32, 56)
+		upd_btn.position = Vector2(668, 524)
+		upd_btn.z_index = 12
+		upd_btn.pressed.connect(func():
+			if UI.app != null and UI.app.has_method("open_update_overlay"):
+				UI.app.open_update_overlay()
+		)
+		add_child(upd_btn)
+
 	# PLAY
 	var play_btn := UI.button("PLAY", "ui_play", UI.CORAL, Vector2(860, 164), 66, 96)
 	play_btn.position = Vector2(110, 1198)
@@ -124,7 +136,7 @@ func _ready() -> void:
 	add_child(info_btn)
 	info_btn.pressed.connect(func(): howto_requested.emit())
 
-	var foot := UI.label("v0.1.0-m0  ·  Hi-bit pixel build  ·  Saves on this device", 26, UI.INK, 600, "Pixel")
+	var foot := UI.label("v%s  ·  Hi-bit pixel build  ·  Saves on this device" % Updater.current_version(), 26, UI.INK, 600, "Pixel")
 	foot.modulate = Color(1, 1, 1, 0.8)
 	foot.position = Vector2(60, 1768)
 	foot.size = Vector2(960, 36)

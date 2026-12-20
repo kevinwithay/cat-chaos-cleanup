@@ -227,7 +227,6 @@ func _on_download_completed(result: int, code: int, _headers: PackedStringArray,
 	status = "ready"
 	download_progress.emit(1.0, size, size)
 	update_ready.emit(downloaded_path)
-	install_downloaded()
 
 func install_downloaded() -> void:
 	if downloaded_path == "" or not FileAccess.file_exists(downloaded_path):

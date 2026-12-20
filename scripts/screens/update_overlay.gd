@@ -63,16 +63,15 @@ func _ready() -> void:
 	notes_head.size = Vector2(680, 42)
 	notes_head.z_index = 2
 	add_child(notes_head)
-	var notes := str(release.get("notes", "")).strip_edges()
+	var notes := _clean_notes(str(release.get("notes", "")))
 	if notes == "":
 		notes = "A newer build of Cat Chaos Cleanup is available on GitHub."
-	if notes.length() > 520:
-		notes = notes.substr(0, 517).strip_edges() + "..."
 	_notes_label = UI.label(notes, 28, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
 	_notes_label.position = Vector2(192, 642)
 	_notes_label.size = Vector2(694, 300)
 	_notes_label.z_index = 2
 	_notes_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_notes_label.clip_contents = true
 	add_child(_notes_label)
 
 	_status_label = UI.label("The update downloads inside the app.", 30, UI.INK, 600, "Pixel")
@@ -105,11 +104,45 @@ func _ready() -> void:
 	Updater.download_progress.connect(_on_progress)
 	Updater.update_ready.connect(_on_ready)
 	Updater.update_failed.connect(_on_failed)
-	# if a download was already running or finished before reopening, reflect it
-	if Updater.status == "downloading" or Updater.status == "ready":
+	# if a download already finished before reopening, hand it straight back to the installer
+	if Updater.status == "downloading":
 		_set_busy(true)
-		if Updater.status == "ready":
-			_on_ready(Updater.downloaded_path)
+		_status_label.text = "Downloading update..."
+	elif Updater.status == "ready" and FileAccess.file_exists(Updater.downloaded_path):
+		_set_busy(true)
+		call_deferred("_reinstall_ready")
+
+func _reinstall_ready() -> void:
+	await get_tree().create_timer(0.35, true, false, true).timeout
+	if Updater.status != "ready":
+		return
+	await _on_ready(Updater.downloaded_path)
+
+
+func _clean_notes(raw: String) -> String:
+	# Release bodies are markdown; turn them into a short plain-text summary that fits the card.
+	var out: Array[String] = []
+	for raw_line in raw.replace("\r", "").split("\n"):
+		var line := raw_line.strip_edges()
+		if line == "" or line.begins_with("# ") or line.begins_with("```"):
+			continue
+		while line.begins_with("## ") or line.begins_with("# "):
+			line = line.substr(line.find(" ") + 1).strip_edges()
+		var bullet := line.begins_with("- ") or line.begins_with("* ")
+		if bullet:
+			line = line.substr(2).strip_edges()
+		line = line.replace("**", "").replace("__", "").replace("`", "").replace("_", " ")
+		if line == "":
+			continue
+		out.append(("- " + line) if bullet else line)
+	var joined := "\n".join(out)
+	if joined.length() > 300:
+		joined = joined.substr(0, 296)
+		var cut := joined.rfind("\n")
+		if cut > 180:
+			joined = joined.substr(0, cut)
+		joined = joined.strip_edges() + " …"
+	return joined
 
 func _draw_bar() -> void:
 	if _bar == null:
@@ -163,7 +196,8 @@ func _on_ready(_path: String) -> void:
 	_ratio = 1.0
 	_bar.queue_redraw()
 	_status_label.text = "Download complete! Opening Android installer..."
-	_hint_label.text = "If nothing opened, tap Update now again or check your browser downloads."
+	_hint_label.text = "If nothing opened, allow installs from this source, then tap Install update on the menu."
+	Updater.install_downloaded()
 	_closed_after_ready = true
 	await get_tree().create_timer(1.4, true, false, true).timeout
 	closed.emit()
