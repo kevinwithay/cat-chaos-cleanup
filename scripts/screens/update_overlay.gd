@@ -73,6 +73,7 @@ func _ready() -> void:
 	_notes_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_notes_label.clip_contents = true
 	add_child(_notes_label)
+	_fit_notes_font(notes)
 
 	_status_label = UI.label("The update downloads inside the app.", 29, UI.INK, 700, "Body")
 	_status_label.position = Vector2(160, 978)
@@ -127,6 +128,24 @@ func _reinstall_ready() -> void:
 		return
 	await _on_ready(Updater.downloaded_path)
 
+
+func _fit_notes_font(notes: String) -> void:
+	# Release notes vary from 1 to 5+ bullets. Shrink the body font until every wrapped line fits
+	# inside the notes card (694 x 292) so long notes never spill over the status line below.
+	var chosen := 18
+	for fs in [28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18]:
+		var f := UI.font(fs, 700, "Body")
+		var raw := f.get_multiline_string_size(notes, HORIZONTAL_ALIGNMENT_LEFT, 694.0, fs)
+		var lh := maxf(1.0, f.get_height(fs))
+		var lines := int(round(raw.y / lh))
+		var gap := float(maxi(3, int(fs * 0.16)))
+		var total_h := raw.y + float(maxi(0, lines - 1)) * gap
+		if total_h <= 290.0:
+			chosen = fs
+			break
+	_notes_label.add_theme_font_override("font", UI.font(chosen, 700, "Body"))
+	_notes_label.add_theme_font_size_override("font_size", chosen)
+	_notes_label.add_theme_constant_override("line_spacing", maxi(2, int(chosen * 0.12)))
 
 func _clean_notes(raw: String) -> String:
 	# Release bodies are markdown; turn them into a short plain-text summary that fits the card.
