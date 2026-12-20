@@ -1,6 +1,6 @@
 # UI polish & 3D elements — research notes and decisions
 
-Date: 20 Dec 2026 · Build: `0.2.0-m0` working tree (UI polish pass) · Engine: Godot 4.8.stable, GL Compatibility.
+Date: 20 Dec 2026 · Build: `0.3.0-m0` release (UI polish pass) · Engine: Godot 4.8.stable, GL Compatibility.
 
 Kevyn's feedback: the game is fun and the art looks good, but the UI feels cheap and plain — it needs better fonts, more animation, fewer flat boxes, more story variety, camera-notch safe areas, and (if possible) real 3D elements.
 
