@@ -1,0 +1,4219 @@
+{
+ "version": 1,
+ "milestone": 0,
+ "generated_by": "tools/build_data.py",
+ "generated_at": "2026-12-20T11:55:31+08:00",
+ "gemini_status": "9 of 207 assets served from assets/gemini; the rest are hi-bit pixel placeholders awaiting prompts.md.",
+ "how_to_swap": "Put final PNGs in assets/gemini/<same relative path>, then run: python3 tools/apply_assets.py",
+ "counts": {
+  "character": 3,
+  "logo": 1,
+  "hero_bg": 1,
+  "celebration": 1,
+  "room_bg": 9,
+  "item": 140,
+  "sand_block": 6,
+  "reveal": 5,
+  "clean_object": 2,
+  "merge_item": 9,
+  "merge_stage": 4,
+  "icon": 26
+ },
+ "entries": {
+  "cat_kairi": {
+   "id": "cat_kairi",
+   "kind": "character",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": true,
+   "status": "gemini",
+   "active": "res://assets/gemini/cat_kairi.png",
+   "placeholder": "res://assets/placeholders/cat_kairi.png",
+   "gemini": "res://assets/gemini/cat_kairi.png",
+   "prompt_id": "P01",
+   "notes": "Gemini image generation was unavailable (quota) at build time. Vector fallback is active; replace via tools/apply_assets.py after generating from assets/prompts.md. Hero pose: sitting, holding feather duster. Locked design once approved.",
+   "meta": {
+    "name": "Kairi",
+    "pal": "kairi"
+   }
+  },
+  "cat_flash": {
+   "id": "cat_flash",
+   "kind": "character",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": true,
+   "status": "gemini",
+   "active": "res://assets/gemini/cat_flash.png",
+   "placeholder": "res://assets/placeholders/cat_flash.png",
+   "gemini": "res://assets/gemini/cat_flash.png",
+   "prompt_id": "P02",
+   "notes": "Gemini image generation was unavailable (quota) at build time. Vector fallback is active; replace via tools/apply_assets.py after generating from assets/prompts.md. Hero pose: pouncing on yarn, meowing. Locked design once approved.",
+   "meta": {
+    "name": "Flash",
+    "pal": "flash"
+   }
+  },
+  "cat_yoongi": {
+   "id": "cat_yoongi",
+   "kind": "character",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": true,
+   "status": "gemini",
+   "active": "res://assets/gemini/cat_yoongi.png",
+   "placeholder": "res://assets/placeholders/cat_yoongi.png",
+   "gemini": "res://assets/gemini/cat_yoongi.png",
+   "prompt_id": "P03",
+   "notes": "Gemini image generation was unavailable (quota) at build time. Vector fallback is active; replace via tools/apply_assets.py after generating from assets/prompts.md. Hero pose: hugging cushion, sleepy. Locked design once approved.",
+   "meta": {
+    "name": "Yoongi",
+    "pal": "yoongi"
+   }
+  },
+  "logo_title": {
+   "id": "logo_title",
+   "kind": "logo",
+   "size": [
+    1200,
+    600
+   ],
+   "key_art": true,
+   "status": "gemini",
+   "active": "res://assets/gemini/logo_title.png",
+   "placeholder": "res://assets/placeholders/logo_title.png",
+   "gemini": "res://assets/gemini/logo_title.png",
+   "prompt_id": "P04",
+   "notes": "Gemini image generation was unavailable (quota) at build time. Vector fallback is active; replace via tools/apply_assets.py after generating from assets/prompts.md. Two-line wordmark: Cat Chaos / Cleanup. Exact spelling.",
+   "meta": {
+    "line1": "Cat Chaos",
+    "line2": "Cleanup"
+   }
+  },
+  "bg_hero_room": {
+   "id": "bg_hero_room",
+   "kind": "hero_bg",
+   "size": [
+    960,
+    640
+   ],
+   "key_art": true,
+   "status": "gemini",
+   "active": "res://assets/gemini/bg_hero_room.png",
+   "placeholder": "res://assets/placeholders/bg_hero_room.png",
+   "gemini": "res://assets/gemini/bg_hero_room.png",
+   "prompt_id": "P05",
+   "notes": "Gemini image generation was unavailable (quota) at build time. Vector fallback is active; replace via tools/apply_assets.py after generating from assets/prompts.md. Messy cosy living room, landscape, no cats, no text.",
+   "meta": {
+    "room": "living"
+   }
+  },
+  "art_celebration": {
+   "id": "art_celebration",
+   "kind": "celebration",
+   "size": [
+    960,
+    640
+   ],
+   "key_art": true,
+   "status": "gemini",
+   "active": "res://assets/gemini/art_celebration.png",
+   "placeholder": "res://assets/placeholders/art_celebration.png",
+   "gemini": "res://assets/gemini/art_celebration.png",
+   "prompt_id": "P06",
+   "notes": "Gemini image generation was unavailable (quota) at build time. Vector fallback is active; replace via tools/apply_assets.py after generating from assets/prompts.md. All three cats celebrating in a tidy room with confetti.",
+   "meta": {
+    "cats": [
+     "Kairi",
+     "Flash",
+     "Yoongi"
+    ]
+   }
+  },
+  "room_kitchen": {
+   "id": "room_kitchen",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_kitchen.png",
+   "placeholder": "res://assets/placeholders/rooms/room_kitchen.png",
+   "gemini": "res://assets/gemini/rooms/room_kitchen.png",
+   "prompt_id": "R-room_kitchen",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Kitchen",
+    "wall": "#FFE9B8",
+    "floor": "#F3C49C",
+    "accent": "#A9E5D1",
+    "motif": "kitchen"
+   }
+  },
+  "room_bedroom": {
+   "id": "room_bedroom",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_bedroom.png",
+   "placeholder": "res://assets/placeholders/rooms/room_bedroom.png",
+   "gemini": "res://assets/gemini/rooms/room_bedroom.png",
+   "prompt_id": "R-room_bedroom",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Bedroom",
+    "wall": "#E5D7F7",
+    "floor": "#E8B7C4",
+    "accent": "#FFE39A",
+    "motif": "bedroom"
+   }
+  },
+  "room_wardrobe": {
+   "id": "room_wardrobe",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_wardrobe.png",
+   "placeholder": "res://assets/placeholders/rooms/room_wardrobe.png",
+   "gemini": "res://assets/gemini/rooms/room_wardrobe.png",
+   "prompt_id": "R-room_wardrobe",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Wardrobe",
+    "wall": "#F3E3D3",
+    "floor": "#D9B48F",
+    "accent": "#FFB7C5",
+    "motif": "wardrobe"
+   }
+  },
+  "room_desk": {
+   "id": "room_desk",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_desk.png",
+   "placeholder": "res://assets/placeholders/rooms/room_desk.png",
+   "gemini": "res://assets/gemini/rooms/room_desk.png",
+   "prompt_id": "R-room_desk",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Study Desk",
+    "wall": "#CFEFE2",
+    "floor": "#E3BF97",
+    "accent": "#B9DFFF",
+    "motif": "desk"
+   }
+  },
+  "room_bathroom": {
+   "id": "room_bathroom",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_bathroom.png",
+   "placeholder": "res://assets/placeholders/rooms/room_bathroom.png",
+   "gemini": "res://assets/gemini/rooms/room_bathroom.png",
+   "prompt_id": "R-room_bathroom",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Bathroom",
+    "wall": "#D3EAFF",
+    "floor": "#B7E3E8",
+    "accent": "#FFFDF8",
+    "motif": "bathroom"
+   }
+  },
+  "room_storeroom": {
+   "id": "room_storeroom",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_storeroom.png",
+   "placeholder": "res://assets/placeholders/rooms/room_storeroom.png",
+   "gemini": "res://assets/gemini/rooms/room_storeroom.png",
+   "prompt_id": "R-room_storeroom",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Storeroom",
+    "wall": "#FFE0C7",
+    "floor": "#D8B48F",
+    "accent": "#A9D8A0",
+    "motif": "storeroom"
+   }
+  },
+  "room_yard": {
+   "id": "room_yard",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_yard.png",
+   "placeholder": "res://assets/placeholders/rooms/room_yard.png",
+   "gemini": "res://assets/gemini/rooms/room_yard.png",
+   "prompt_id": "R-room_yard",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Service Yard",
+    "wall": "#DDEED8",
+    "floor": "#C9B79C",
+    "accent": "#FFE39A",
+    "motif": "yard"
+   }
+  },
+  "room_cafe": {
+   "id": "room_cafe",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_cafe.png",
+   "placeholder": "res://assets/placeholders/rooms/room_cafe.png",
+   "gemini": "res://assets/gemini/rooms/room_cafe.png",
+   "prompt_id": "R-room_cafe",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Café",
+    "wall": "#FFD7DE",
+    "floor": "#F4E3C8",
+    "accent": "#FF8FA3",
+    "motif": "cafe"
+   }
+  },
+  "room_vanity": {
+   "id": "room_vanity",
+   "kind": "room_bg",
+   "size": [
+    1008,
+    820
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/rooms/room_vanity.png",
+   "placeholder": "res://assets/placeholders/rooms/room_vanity.png",
+   "gemini": "res://assets/gemini/rooms/room_vanity.png",
+   "prompt_id": "R-room_vanity",
+   "notes": "Tidy Sort room background, empty tidy version (game items overlay live).",
+   "meta": {
+    "label": "Vanity",
+    "wall": "#F6E0F0",
+    "floor": "#EBC9D9",
+    "accent": "#D9C4F5",
+    "motif": "vanity"
+   }
+  },
+  "item_bagel": {
+   "id": "item_bagel",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_bagel.png",
+   "placeholder": "res://assets/placeholders/items/item_bagel.png",
+   "gemini": "res://assets/gemini/items/item_bagel.png",
+   "prompt_id": "IT-item_bagel",
+   "notes": "Tidy Sort item: Bagel (Bakery). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Bagel",
+    "zone_label": "Bakery",
+    "color": "#FFE39A"
+   }
+  },
+  "item_ball": {
+   "id": "item_ball",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_ball.png",
+   "placeholder": "res://assets/placeholders/items/item_ball.png",
+   "gemini": "res://assets/gemini/items/item_ball.png",
+   "prompt_id": "IT-item_ball",
+   "notes": "Tidy Sort item: Ball (Toy Box). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Ball",
+    "zone_label": "Toy Box",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_banana": {
+   "id": "item_banana",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_banana.png",
+   "placeholder": "res://assets/placeholders/items/item_banana.png",
+   "gemini": "res://assets/gemini/items/item_banana.png",
+   "prompt_id": "IT-item_banana",
+   "notes": "Tidy Sort item: Banana (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Banana",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_banana_cafe": {
+   "id": "item_banana_cafe",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_banana_cafe.png",
+   "placeholder": "res://assets/placeholders/items/item_banana_cafe.png",
+   "gemini": "res://assets/gemini/items/item_banana_cafe.png",
+   "prompt_id": "IT-item_banana_cafe",
+   "notes": "Tidy Sort item: Banana (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Banana",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_bathmat": {
+   "id": "item_bathmat",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_bathmat.png",
+   "placeholder": "res://assets/placeholders/items/item_bathmat.png",
+   "gemini": "res://assets/gemini/items/item_bathmat.png",
+   "prompt_id": "IT-item_bathmat",
+   "notes": "Tidy Sort item: Bath Mat (Laundry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Bath Mat",
+    "zone_label": "Laundry",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_beans": {
+   "id": "item_beans",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_beans.png",
+   "placeholder": "res://assets/placeholders/items/item_beans.png",
+   "gemini": "res://assets/gemini/items/item_beans.png",
+   "prompt_id": "IT-item_beans",
+   "notes": "Tidy Sort item: Beans (Pantry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Beans",
+    "zone_label": "Pantry",
+    "color": "#FFE39A"
+   }
+  },
+  "item_berries": {
+   "id": "item_berries",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_berries.png",
+   "placeholder": "res://assets/placeholders/items/item_berries.png",
+   "gemini": "res://assets/gemini/items/item_berries.png",
+   "prompt_id": "IT-item_berries",
+   "notes": "Tidy Sort item: Berries (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Berries",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_blocks": {
+   "id": "item_blocks",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_blocks.png",
+   "placeholder": "res://assets/placeholders/items/item_blocks.png",
+   "gemini": "res://assets/gemini/items/item_blocks.png",
+   "prompt_id": "IT-item_blocks",
+   "notes": "Tidy Sort item: Blocks (Toy Box). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Blocks",
+    "zone_label": "Toy Box",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_blush": {
+   "id": "item_blush",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_blush.png",
+   "placeholder": "res://assets/placeholders/items/item_blush.png",
+   "gemini": "res://assets/gemini/items/item_blush.png",
+   "prompt_id": "IT-item_blush",
+   "notes": "Tidy Sort item: Blush (Makeup). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Blush",
+    "zone_label": "Makeup",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_bodymist": {
+   "id": "item_bodymist",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_bodymist.png",
+   "placeholder": "res://assets/placeholders/items/item_bodymist.png",
+   "gemini": "res://assets/gemini/items/item_bodymist.png",
+   "prompt_id": "IT-item_bodymist",
+   "notes": "Tidy Sort item: Body Mist (Perfume). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Body Mist",
+    "zone_label": "Perfume",
+    "color": "#FFE39A"
+   }
+  },
+  "item_boots": {
+   "id": "item_boots",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_boots.png",
+   "placeholder": "res://assets/placeholders/items/item_boots.png",
+   "gemini": "res://assets/gemini/items/item_boots.png",
+   "prompt_id": "IT-item_boots",
+   "notes": "Tidy Sort item: Boots (Shoes). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Boots",
+    "zone_label": "Shoes",
+    "color": "#FFE39A"
+   }
+  },
+  "item_bottle": {
+   "id": "item_bottle",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_bottle.png",
+   "placeholder": "res://assets/placeholders/items/item_bottle.png",
+   "gemini": "res://assets/gemini/items/item_bottle.png",
+   "prompt_id": "IT-item_bottle",
+   "notes": "Tidy Sort item: Bottle (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Bottle",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_broom": {
+   "id": "item_broom",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_broom.png",
+   "placeholder": "res://assets/placeholders/items/item_broom.png",
+   "gemini": "res://assets/gemini/items/item_broom.png",
+   "prompt_id": "IT-item_broom",
+   "notes": "Tidy Sort item: Broom (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Broom",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_brush": {
+   "id": "item_brush",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_brush.png",
+   "placeholder": "res://assets/placeholders/items/item_brush.png",
+   "gemini": "res://assets/gemini/items/item_brush.png",
+   "prompt_id": "IT-item_brush",
+   "notes": "Tidy Sort item: Scrub Brush (Bathtub). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Scrub Brush",
+    "zone_label": "Bathtub",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_bucket": {
+   "id": "item_bucket",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_bucket.png",
+   "placeholder": "res://assets/placeholders/items/item_bucket.png",
+   "gemini": "res://assets/gemini/items/item_bucket.png",
+   "prompt_id": "IT-item_bucket",
+   "notes": "Tidy Sort item: Bucket (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Bucket",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_bucket_yard": {
+   "id": "item_bucket_yard",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_bucket_yard.png",
+   "placeholder": "res://assets/placeholders/items/item_bucket_yard.png",
+   "gemini": "res://assets/gemini/items/item_bucket_yard.png",
+   "prompt_id": "IT-item_bucket_yard",
+   "notes": "Tidy Sort item: Bucket (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Bucket",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_butter": {
+   "id": "item_butter",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_butter.png",
+   "placeholder": "res://assets/placeholders/items/item_butter.png",
+   "gemini": "res://assets/gemini/items/item_butter.png",
+   "prompt_id": "IT-item_butter",
+   "notes": "Tidy Sort item: Butter (Fridge). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Butter",
+    "zone_label": "Fridge",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_cactus": {
+   "id": "item_cactus",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cactus.png",
+   "placeholder": "res://assets/placeholders/items/item_cactus.png",
+   "gemini": "res://assets/gemini/items/item_cactus.png",
+   "prompt_id": "IT-item_cactus",
+   "notes": "Tidy Sort item: Cactus (Plants). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cactus",
+    "zone_label": "Plants",
+    "color": "#FFE39A"
+   }
+  },
+  "item_can": {
+   "id": "item_can",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_can.png",
+   "placeholder": "res://assets/placeholders/items/item_can.png",
+   "gemini": "res://assets/gemini/items/item_can.png",
+   "prompt_id": "IT-item_can",
+   "notes": "Tidy Sort item: Can (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Can",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_candle": {
+   "id": "item_candle",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_candle.png",
+   "placeholder": "res://assets/placeholders/items/item_candle.png",
+   "gemini": "res://assets/gemini/items/item_candle.png",
+   "prompt_id": "IT-item_candle",
+   "notes": "Tidy Sort item: Candle (Perfume). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Candle",
+    "zone_label": "Perfume",
+    "color": "#FFE39A"
+   }
+  },
+  "item_cap": {
+   "id": "item_cap",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cap.png",
+   "placeholder": "res://assets/placeholders/items/item_cap.png",
+   "gemini": "res://assets/gemini/items/item_cap.png",
+   "prompt_id": "IT-item_cap",
+   "notes": "Tidy Sort item: Cap (Accessories). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cap",
+    "zone_label": "Accessories",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_cappuccino": {
+   "id": "item_cappuccino",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cappuccino.png",
+   "placeholder": "res://assets/placeholders/items/item_cappuccino.png",
+   "gemini": "res://assets/gemini/items/item_cappuccino.png",
+   "prompt_id": "IT-item_cappuccino",
+   "notes": "Tidy Sort item: Cappuccino (Cups). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cappuccino",
+    "zone_label": "Cups",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_cardboard": {
+   "id": "item_cardboard",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cardboard.png",
+   "placeholder": "res://assets/placeholders/items/item_cardboard.png",
+   "gemini": "res://assets/gemini/items/item_cardboard.png",
+   "prompt_id": "IT-item_cardboard",
+   "notes": "Tidy Sort item: Cardboard (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cardboard",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_cereal": {
+   "id": "item_cereal",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cereal.png",
+   "placeholder": "res://assets/placeholders/items/item_cereal.png",
+   "gemini": "res://assets/gemini/items/item_cereal.png",
+   "prompt_id": "IT-item_cereal",
+   "notes": "Tidy Sort item: Cereal (Pantry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cereal",
+    "zone_label": "Pantry",
+    "color": "#FFE39A"
+   }
+  },
+  "item_charger": {
+   "id": "item_charger",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_charger.png",
+   "placeholder": "res://assets/placeholders/items/item_charger.png",
+   "gemini": "res://assets/gemini/items/item_charger.png",
+   "prompt_id": "IT-item_charger",
+   "notes": "Tidy Sort item: Charger (Tech). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Charger",
+    "zone_label": "Tech",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_cheese": {
+   "id": "item_cheese",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cheese.png",
+   "placeholder": "res://assets/placeholders/items/item_cheese.png",
+   "gemini": "res://assets/gemini/items/item_cheese.png",
+   "prompt_id": "IT-item_cheese",
+   "notes": "Tidy Sort item: Cheese (Fridge). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cheese",
+    "zone_label": "Fridge",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_clippers": {
+   "id": "item_clippers",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_clippers.png",
+   "placeholder": "res://assets/placeholders/items/item_clippers.png",
+   "gemini": "res://assets/gemini/items/item_clippers.png",
+   "prompt_id": "IT-item_clippers",
+   "notes": "Tidy Sort item: Clippers (Nails). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Clippers",
+    "zone_label": "Nails",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_cocoa": {
+   "id": "item_cocoa",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cocoa.png",
+   "placeholder": "res://assets/placeholders/items/item_cocoa.png",
+   "gemini": "res://assets/gemini/items/item_cocoa.png",
+   "prompt_id": "IT-item_cocoa",
+   "notes": "Tidy Sort item: Cocoa (Coffee Bar). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cocoa",
+    "zone_label": "Coffee Bar",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_coffee_beans": {
+   "id": "item_coffee_beans",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_coffee_beans.png",
+   "placeholder": "res://assets/placeholders/items/item_coffee_beans.png",
+   "gemini": "res://assets/gemini/items/item_coffee_beans.png",
+   "prompt_id": "IT-item_coffee_beans",
+   "notes": "Tidy Sort item: Coffee Beans (Coffee Bar). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Coffee Beans",
+    "zone_label": "Coffee Bar",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_comb": {
+   "id": "item_comb",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_comb.png",
+   "placeholder": "res://assets/placeholders/items/item_comb.png",
+   "gemini": "res://assets/gemini/items/item_comb.png",
+   "prompt_id": "IT-item_comb",
+   "notes": "Tidy Sort item: Comb (Cabinet). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Comb",
+    "zone_label": "Cabinet",
+    "color": "#FFE39A"
+   }
+  },
+  "item_comic": {
+   "id": "item_comic",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_comic.png",
+   "placeholder": "res://assets/placeholders/items/item_comic.png",
+   "gemini": "res://assets/gemini/items/item_comic.png",
+   "prompt_id": "IT-item_comic",
+   "notes": "Tidy Sort item: Comic (Bookshelf). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Comic",
+    "zone_label": "Bookshelf",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_cookie": {
+   "id": "item_cookie",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cookie.png",
+   "placeholder": "res://assets/placeholders/items/item_cookie.png",
+   "gemini": "res://assets/gemini/items/item_cookie.png",
+   "prompt_id": "IT-item_cookie",
+   "notes": "Tidy Sort item: Cookie (Snacks). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cookie",
+    "zone_label": "Snacks",
+    "color": "#FFE39A"
+   }
+  },
+  "item_cracker_snack": {
+   "id": "item_cracker_snack",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_cracker_snack.png",
+   "placeholder": "res://assets/placeholders/items/item_cracker_snack.png",
+   "gemini": "res://assets/gemini/items/item_cracker_snack.png",
+   "prompt_id": "IT-item_cracker_snack",
+   "notes": "Tidy Sort item: Crackers (Snacks). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Crackers",
+    "zone_label": "Snacks",
+    "color": "#FFE39A"
+   }
+  },
+  "item_crackers": {
+   "id": "item_crackers",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_crackers.png",
+   "placeholder": "res://assets/placeholders/items/item_crackers.png",
+   "gemini": "res://assets/gemini/items/item_crackers.png",
+   "prompt_id": "IT-item_crackers",
+   "notes": "Tidy Sort item: Crackers (Pantry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Crackers",
+    "zone_label": "Pantry",
+    "color": "#FFE39A"
+   }
+  },
+  "item_croissant": {
+   "id": "item_croissant",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_croissant.png",
+   "placeholder": "res://assets/placeholders/items/item_croissant.png",
+   "gemini": "res://assets/gemini/items/item_croissant.png",
+   "prompt_id": "IT-item_croissant",
+   "notes": "Tidy Sort item: Croissant (Bakery). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Croissant",
+    "zone_label": "Bakery",
+    "color": "#FFE39A"
+   }
+  },
+  "item_detergent": {
+   "id": "item_detergent",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_detergent.png",
+   "placeholder": "res://assets/placeholders/items/item_detergent.png",
+   "gemini": "res://assets/gemini/items/item_detergent.png",
+   "prompt_id": "IT-item_detergent",
+   "notes": "Tidy Sort item: Detergent (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Detergent",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_dictionary": {
+   "id": "item_dictionary",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_dictionary.png",
+   "placeholder": "res://assets/placeholders/items/item_dictionary.png",
+   "gemini": "res://assets/gemini/items/item_dictionary.png",
+   "prompt_id": "IT-item_dictionary",
+   "notes": "Tidy Sort item: Dictionary (Books). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Dictionary",
+    "zone_label": "Books",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_duck": {
+   "id": "item_duck",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_duck.png",
+   "placeholder": "res://assets/placeholders/items/item_duck.png",
+   "gemini": "res://assets/gemini/items/item_duck.png",
+   "prompt_id": "IT-item_duck",
+   "notes": "Tidy Sort item: Rubber Duck (Bathtub). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Rubber Duck",
+    "zone_label": "Bathtub",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_duster": {
+   "id": "item_duster",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_duster.png",
+   "placeholder": "res://assets/placeholders/items/item_duster.png",
+   "gemini": "res://assets/gemini/items/item_duster.png",
+   "prompt_id": "IT-item_duster",
+   "notes": "Tidy Sort item: Duster (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Duster",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_dustpan": {
+   "id": "item_dustpan",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_dustpan.png",
+   "placeholder": "res://assets/placeholders/items/item_dustpan.png",
+   "gemini": "res://assets/gemini/items/item_dustpan.png",
+   "prompt_id": "IT-item_dustpan",
+   "notes": "Tidy Sort item: Dustpan (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Dustpan",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_eyeshadow": {
+   "id": "item_eyeshadow",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_eyeshadow.png",
+   "placeholder": "res://assets/placeholders/items/item_eyeshadow.png",
+   "gemini": "res://assets/gemini/items/item_eyeshadow.png",
+   "prompt_id": "IT-item_eyeshadow",
+   "notes": "Tidy Sort item: Eyeshadow (Makeup). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Eyeshadow",
+    "zone_label": "Makeup",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_facemask": {
+   "id": "item_facemask",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_facemask.png",
+   "placeholder": "res://assets/placeholders/items/item_facemask.png",
+   "gemini": "res://assets/gemini/items/item_facemask.png",
+   "prompt_id": "IT-item_facemask",
+   "notes": "Tidy Sort item: Face Mask (Skincare). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Face Mask",
+    "zone_label": "Skincare",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_fernpot": {
+   "id": "item_fernpot",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_fernpot.png",
+   "placeholder": "res://assets/placeholders/items/item_fernpot.png",
+   "gemini": "res://assets/gemini/items/item_fernpot.png",
+   "prompt_id": "IT-item_fernpot",
+   "notes": "Tidy Sort item: Fern Pot (Plants). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Fern Pot",
+    "zone_label": "Plants",
+    "color": "#FFE39A"
+   }
+  },
+  "item_fertilizer": {
+   "id": "item_fertilizer",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_fertilizer.png",
+   "placeholder": "res://assets/placeholders/items/item_fertilizer.png",
+   "gemini": "res://assets/gemini/items/item_fertilizer.png",
+   "prompt_id": "IT-item_fertilizer",
+   "notes": "Tidy Sort item: Plant Food (Plants). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Plant Food",
+    "zone_label": "Plants",
+    "color": "#FFE39A"
+   }
+  },
+  "item_glass": {
+   "id": "item_glass",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_glass.png",
+   "placeholder": "res://assets/placeholders/items/item_glass.png",
+   "gemini": "res://assets/gemini/items/item_glass.png",
+   "prompt_id": "IT-item_glass",
+   "notes": "Tidy Sort item: Glass (Cups). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Glass",
+    "zone_label": "Cups",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_gloves": {
+   "id": "item_gloves",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_gloves.png",
+   "placeholder": "res://assets/placeholders/items/item_gloves.png",
+   "gemini": "res://assets/gemini/items/item_gloves.png",
+   "prompt_id": "IT-item_gloves",
+   "notes": "Tidy Sort item: Gloves (Garden). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Gloves",
+    "zone_label": "Garden",
+    "color": "#FFE39A"
+   }
+  },
+  "item_gloves_yard": {
+   "id": "item_gloves_yard",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_gloves_yard.png",
+   "placeholder": "res://assets/placeholders/items/item_gloves_yard.png",
+   "gemini": "res://assets/gemini/items/item_gloves_yard.png",
+   "prompt_id": "IT-item_gloves_yard",
+   "notes": "Tidy Sort item: Gloves (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Gloves",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_granola": {
+   "id": "item_granola",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_granola.png",
+   "placeholder": "res://assets/placeholders/items/item_granola.png",
+   "gemini": "res://assets/gemini/items/item_granola.png",
+   "prompt_id": "IT-item_granola",
+   "notes": "Tidy Sort item: Granola (Snacks). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Granola",
+    "zone_label": "Snacks",
+    "color": "#FFE39A"
+   }
+  },
+  "item_grinder": {
+   "id": "item_grinder",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_grinder.png",
+   "placeholder": "res://assets/placeholders/items/item_grinder.png",
+   "gemini": "res://assets/gemini/items/item_grinder.png",
+   "prompt_id": "IT-item_grinder",
+   "notes": "Tidy Sort item: Grinder (Coffee Bar). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Grinder",
+    "zone_label": "Coffee Bar",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_hairbrush": {
+   "id": "item_hairbrush",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_hairbrush.png",
+   "placeholder": "res://assets/placeholders/items/item_hairbrush.png",
+   "gemini": "res://assets/gemini/items/item_hairbrush.png",
+   "prompt_id": "IT-item_hairbrush",
+   "notes": "Tidy Sort item: Hairbrush (Hair). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Hairbrush",
+    "zone_label": "Hair",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_hairdryer": {
+   "id": "item_hairdryer",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_hairdryer.png",
+   "placeholder": "res://assets/placeholders/items/item_hairdryer.png",
+   "gemini": "res://assets/gemini/items/item_hairdryer.png",
+   "prompt_id": "IT-item_hairdryer",
+   "notes": "Tidy Sort item: Hairdryer (Hair). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Hairdryer",
+    "zone_label": "Hair",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_hairpins": {
+   "id": "item_hairpins",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_hairpins.png",
+   "placeholder": "res://assets/placeholders/items/item_hairpins.png",
+   "gemini": "res://assets/gemini/items/item_hairpins.png",
+   "prompt_id": "IT-item_hairpins",
+   "notes": "Tidy Sort item: Hair Pins (Hair). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Hair Pins",
+    "zone_label": "Hair",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_hammer": {
+   "id": "item_hammer",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_hammer.png",
+   "placeholder": "res://assets/placeholders/items/item_hammer.png",
+   "gemini": "res://assets/gemini/items/item_hammer.png",
+   "prompt_id": "IT-item_hammer",
+   "notes": "Tidy Sort item: Hammer (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Hammer",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_headphones": {
+   "id": "item_headphones",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_headphones.png",
+   "placeholder": "res://assets/placeholders/items/item_headphones.png",
+   "gemini": "res://assets/gemini/items/item_headphones.png",
+   "prompt_id": "IT-item_headphones",
+   "notes": "Tidy Sort item: Headphones (Tech). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Headphones",
+    "zone_label": "Tech",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_hoodie": {
+   "id": "item_hoodie",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_hoodie.png",
+   "placeholder": "res://assets/placeholders/items/item_hoodie.png",
+   "gemini": "res://assets/gemini/items/item_hoodie.png",
+   "prompt_id": "IT-item_hoodie",
+   "notes": "Tidy Sort item: Hoodie (Laundry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Hoodie",
+    "zone_label": "Laundry",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_hose": {
+   "id": "item_hose",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_hose.png",
+   "placeholder": "res://assets/placeholders/items/item_hose.png",
+   "gemini": "res://assets/gemini/items/item_hose.png",
+   "prompt_id": "IT-item_hose",
+   "notes": "Tidy Sort item: Hose (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Hose",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_jacket": {
+   "id": "item_jacket",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_jacket.png",
+   "placeholder": "res://assets/placeholders/items/item_jacket.png",
+   "gemini": "res://assets/gemini/items/item_jacket.png",
+   "prompt_id": "IT-item_jacket",
+   "notes": "Tidy Sort item: Jacket (Tops). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Jacket",
+    "zone_label": "Tops",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_jeans": {
+   "id": "item_jeans",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_jeans.png",
+   "placeholder": "res://assets/placeholders/items/item_jeans.png",
+   "gemini": "res://assets/gemini/items/item_jeans.png",
+   "prompt_id": "IT-item_jeans",
+   "notes": "Tidy Sort item: Jeans (Bottoms). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Jeans",
+    "zone_label": "Bottoms",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_jewelrybox": {
+   "id": "item_jewelrybox",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_jewelrybox.png",
+   "placeholder": "res://assets/placeholders/items/item_jewelrybox.png",
+   "gemini": "res://assets/gemini/items/item_jewelrybox.png",
+   "prompt_id": "IT-item_jewelrybox",
+   "notes": "Tidy Sort item: Jewelry Box (Perfume). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Jewelry Box",
+    "zone_label": "Perfume",
+    "color": "#FFE39A"
+   }
+  },
+  "item_juice": {
+   "id": "item_juice",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_juice.png",
+   "placeholder": "res://assets/placeholders/items/item_juice.png",
+   "gemini": "res://assets/gemini/items/item_juice.png",
+   "prompt_id": "IT-item_juice",
+   "notes": "Tidy Sort item: Juice (Fridge). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Juice",
+    "zone_label": "Fridge",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_latte": {
+   "id": "item_latte",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_latte.png",
+   "placeholder": "res://assets/placeholders/items/item_latte.png",
+   "gemini": "res://assets/gemini/items/item_latte.png",
+   "prompt_id": "IT-item_latte",
+   "notes": "Tidy Sort item: Latte (Cups). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Latte",
+    "zone_label": "Cups",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_lemon": {
+   "id": "item_lemon",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_lemon.png",
+   "placeholder": "res://assets/placeholders/items/item_lemon.png",
+   "gemini": "res://assets/gemini/items/item_lemon.png",
+   "prompt_id": "IT-item_lemon",
+   "notes": "Tidy Sort item: Lemon (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Lemon",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_letter": {
+   "id": "item_letter",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_letter.png",
+   "placeholder": "res://assets/placeholders/items/item_letter.png",
+   "gemini": "res://assets/gemini/items/item_letter.png",
+   "prompt_id": "IT-item_letter",
+   "notes": "Tidy Sort item: Letters (Keepsakes). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Letters",
+    "zone_label": "Keepsakes",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_lid": {
+   "id": "item_lid",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_lid.png",
+   "placeholder": "res://assets/placeholders/items/item_lid.png",
+   "gemini": "res://assets/gemini/items/item_lid.png",
+   "prompt_id": "IT-item_lid",
+   "notes": "Tidy Sort item: Cup Lids (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Cup Lids",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_lights": {
+   "id": "item_lights",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_lights.png",
+   "placeholder": "res://assets/placeholders/items/item_lights.png",
+   "gemini": "res://assets/gemini/items/item_lights.png",
+   "prompt_id": "IT-item_lights",
+   "notes": "Tidy Sort item: Fairy Lights (Holiday). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Fairy Lights",
+    "zone_label": "Holiday",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_lipstick": {
+   "id": "item_lipstick",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_lipstick.png",
+   "placeholder": "res://assets/placeholders/items/item_lipstick.png",
+   "gemini": "res://assets/gemini/items/item_lipstick.png",
+   "prompt_id": "IT-item_lipstick",
+   "notes": "Tidy Sort item: Lipstick (Makeup). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Lipstick",
+    "zone_label": "Makeup",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_loofah": {
+   "id": "item_loofah",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_loofah.png",
+   "placeholder": "res://assets/placeholders/items/item_loofah.png",
+   "gemini": "res://assets/gemini/items/item_loofah.png",
+   "prompt_id": "IT-item_loofah",
+   "notes": "Tidy Sort item: Loofah (Laundry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Loofah",
+    "zone_label": "Laundry",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_lotion": {
+   "id": "item_lotion",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_lotion.png",
+   "placeholder": "res://assets/placeholders/items/item_lotion.png",
+   "gemini": "res://assets/gemini/items/item_lotion.png",
+   "prompt_id": "IT-item_lotion",
+   "notes": "Tidy Sort item: Lotion (Cabinet). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Lotion",
+    "zone_label": "Cabinet",
+    "color": "#FFE39A"
+   }
+  },
+  "item_mascara": {
+   "id": "item_mascara",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_mascara.png",
+   "placeholder": "res://assets/placeholders/items/item_mascara.png",
+   "gemini": "res://assets/gemini/items/item_mascara.png",
+   "prompt_id": "IT-item_mascara",
+   "notes": "Tidy Sort item: Mascara (Makeup). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Mascara",
+    "zone_label": "Makeup",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_milk": {
+   "id": "item_milk",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_milk.png",
+   "placeholder": "res://assets/placeholders/items/item_milk.png",
+   "gemini": "res://assets/gemini/items/item_milk.png",
+   "prompt_id": "IT-item_milk",
+   "notes": "Tidy Sort item: Milk (Fridge). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Milk",
+    "zone_label": "Fridge",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_mittens": {
+   "id": "item_mittens",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_mittens.png",
+   "placeholder": "res://assets/placeholders/items/item_mittens.png",
+   "gemini": "res://assets/gemini/items/item_mittens.png",
+   "prompt_id": "IT-item_mittens",
+   "notes": "Tidy Sort item: Mittens (Accessories). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Mittens",
+    "zone_label": "Accessories",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_moisturizer": {
+   "id": "item_moisturizer",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_moisturizer.png",
+   "placeholder": "res://assets/placeholders/items/item_moisturizer.png",
+   "gemini": "res://assets/gemini/items/item_moisturizer.png",
+   "prompt_id": "IT-item_moisturizer",
+   "notes": "Tidy Sort item: Moisturizer (Skincare). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Moisturizer",
+    "zone_label": "Skincare",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_mouse": {
+   "id": "item_mouse",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_mouse.png",
+   "placeholder": "res://assets/placeholders/items/item_mouse.png",
+   "gemini": "res://assets/gemini/items/item_mouse.png",
+   "prompt_id": "IT-item_mouse",
+   "notes": "Tidy Sort item: Mouse (Tech). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Mouse",
+    "zone_label": "Tech",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_muffin": {
+   "id": "item_muffin",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_muffin.png",
+   "placeholder": "res://assets/placeholders/items/item_muffin.png",
+   "gemini": "res://assets/gemini/items/item_muffin.png",
+   "prompt_id": "IT-item_muffin",
+   "notes": "Tidy Sort item: Muffin (Bakery). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Muffin",
+    "zone_label": "Bakery",
+    "color": "#FFE39A"
+   }
+  },
+  "item_mug": {
+   "id": "item_mug",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_mug.png",
+   "placeholder": "res://assets/placeholders/items/item_mug.png",
+   "gemini": "res://assets/gemini/items/item_mug.png",
+   "prompt_id": "IT-item_mug",
+   "notes": "Tidy Sort item: Mug (Sink). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Mug",
+    "zone_label": "Sink",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_nailfile": {
+   "id": "item_nailfile",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_nailfile.png",
+   "placeholder": "res://assets/placeholders/items/item_nailfile.png",
+   "gemini": "res://assets/gemini/items/item_nailfile.png",
+   "prompt_id": "IT-item_nailfile",
+   "notes": "Tidy Sort item: Nail File (Nails). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Nail File",
+    "zone_label": "Nails",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_nailpolish": {
+   "id": "item_nailpolish",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_nailpolish.png",
+   "placeholder": "res://assets/placeholders/items/item_nailpolish.png",
+   "gemini": "res://assets/gemini/items/item_nailpolish.png",
+   "prompt_id": "IT-item_nailpolish",
+   "notes": "Tidy Sort item: Nail Polish (Nails). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Nail Polish",
+    "zone_label": "Nails",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_napkin": {
+   "id": "item_napkin",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_napkin.png",
+   "placeholder": "res://assets/placeholders/items/item_napkin.png",
+   "gemini": "res://assets/gemini/items/item_napkin.png",
+   "prompt_id": "IT-item_napkin",
+   "notes": "Tidy Sort item: Napkins (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Napkins",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_notebook": {
+   "id": "item_notebook",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_notebook.png",
+   "placeholder": "res://assets/placeholders/items/item_notebook.png",
+   "gemini": "res://assets/gemini/items/item_notebook.png",
+   "prompt_id": "IT-item_notebook",
+   "notes": "Tidy Sort item: Notebook (Books). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Notebook",
+    "zone_label": "Books",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_orange": {
+   "id": "item_orange",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_orange.png",
+   "placeholder": "res://assets/placeholders/items/item_orange.png",
+   "gemini": "res://assets/gemini/items/item_orange.png",
+   "prompt_id": "IT-item_orange",
+   "notes": "Tidy Sort item: Orange (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Orange",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_ornaments": {
+   "id": "item_ornaments",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_ornaments.png",
+   "placeholder": "res://assets/placeholders/items/item_ornaments.png",
+   "gemini": "res://assets/gemini/items/item_ornaments.png",
+   "prompt_id": "IT-item_ornaments",
+   "notes": "Tidy Sort item: Ornaments (Holiday). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Ornaments",
+    "zone_label": "Holiday",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_paints": {
+   "id": "item_paints",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_paints.png",
+   "placeholder": "res://assets/placeholders/items/item_paints.png",
+   "gemini": "res://assets/gemini/items/item_paints.png",
+   "prompt_id": "IT-item_paints",
+   "notes": "Tidy Sort item: Paints (Art). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Paints",
+    "zone_label": "Art",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_paper": {
+   "id": "item_paper",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_paper.png",
+   "placeholder": "res://assets/placeholders/items/item_paper.png",
+   "gemini": "res://assets/gemini/items/item_paper.png",
+   "prompt_id": "IT-item_paper",
+   "notes": "Tidy Sort item: Paper (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Paper",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_pasta": {
+   "id": "item_pasta",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_pasta.png",
+   "placeholder": "res://assets/placeholders/items/item_pasta.png",
+   "gemini": "res://assets/gemini/items/item_pasta.png",
+   "prompt_id": "IT-item_pasta",
+   "notes": "Tidy Sort item: Pasta (Pantry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Pasta",
+    "zone_label": "Pantry",
+    "color": "#FFE39A"
+   }
+  },
+  "item_peach": {
+   "id": "item_peach",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_peach.png",
+   "placeholder": "res://assets/placeholders/items/item_peach.png",
+   "gemini": "res://assets/gemini/items/item_peach.png",
+   "prompt_id": "IT-item_peach",
+   "notes": "Tidy Sort item: Peach (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Peach",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_pencils": {
+   "id": "item_pencils",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_pencils.png",
+   "placeholder": "res://assets/placeholders/items/item_pencils.png",
+   "gemini": "res://assets/gemini/items/item_pencils.png",
+   "prompt_id": "IT-item_pencils",
+   "notes": "Tidy Sort item: Pencils (Art). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Pencils",
+    "zone_label": "Art",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_perfume": {
+   "id": "item_perfume",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_perfume.png",
+   "placeholder": "res://assets/placeholders/items/item_perfume.png",
+   "gemini": "res://assets/gemini/items/item_perfume.png",
+   "prompt_id": "IT-item_perfume",
+   "notes": "Tidy Sort item: Perfume (Perfume). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Perfume",
+    "zone_label": "Perfume",
+    "color": "#FFE39A"
+   }
+  },
+  "item_photos": {
+   "id": "item_photos",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_photos.png",
+   "placeholder": "res://assets/placeholders/items/item_photos.png",
+   "gemini": "res://assets/gemini/items/item_photos.png",
+   "prompt_id": "IT-item_photos",
+   "notes": "Tidy Sort item: Photos (Keepsakes). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Photos",
+    "zone_label": "Keepsakes",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_plate": {
+   "id": "item_plate",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_plate.png",
+   "placeholder": "res://assets/placeholders/items/item_plate.png",
+   "gemini": "res://assets/gemini/items/item_plate.png",
+   "prompt_id": "IT-item_plate",
+   "notes": "Tidy Sort item: Plate (Sink). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Plate",
+    "zone_label": "Sink",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_rake": {
+   "id": "item_rake",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_rake.png",
+   "placeholder": "res://assets/placeholders/items/item_rake.png",
+   "gemini": "res://assets/gemini/items/item_rake.png",
+   "prompt_id": "IT-item_rake",
+   "notes": "Tidy Sort item: Rake (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Rake",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_rice": {
+   "id": "item_rice",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_rice.png",
+   "placeholder": "res://assets/placeholders/items/item_rice.png",
+   "gemini": "res://assets/gemini/items/item_rice.png",
+   "prompt_id": "IT-item_rice",
+   "notes": "Tidy Sort item: Rice (Pantry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Rice",
+    "zone_label": "Pantry",
+    "color": "#FFE39A"
+   }
+  },
+  "item_robe": {
+   "id": "item_robe",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_robe.png",
+   "placeholder": "res://assets/placeholders/items/item_robe.png",
+   "gemini": "res://assets/gemini/items/item_robe.png",
+   "prompt_id": "IT-item_robe",
+   "notes": "Tidy Sort item: Robe (Laundry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Robe",
+    "zone_label": "Laundry",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_scarf": {
+   "id": "item_scarf",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_scarf.png",
+   "placeholder": "res://assets/placeholders/items/item_scarf.png",
+   "gemini": "res://assets/gemini/items/item_scarf.png",
+   "prompt_id": "IT-item_scarf",
+   "notes": "Tidy Sort item: Scarf (Laundry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Scarf",
+    "zone_label": "Laundry",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_screws": {
+   "id": "item_screws",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_screws.png",
+   "placeholder": "res://assets/placeholders/items/item_screws.png",
+   "gemini": "res://assets/gemini/items/item_screws.png",
+   "prompt_id": "IT-item_screws",
+   "notes": "Tidy Sort item: Screws (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Screws",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_scrubbie": {
+   "id": "item_scrubbie",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_scrubbie.png",
+   "placeholder": "res://assets/placeholders/items/item_scrubbie.png",
+   "gemini": "res://assets/gemini/items/item_scrubbie.png",
+   "prompt_id": "IT-item_scrubbie",
+   "notes": "Tidy Sort item: Scrubbie (Cleaning). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Scrubbie",
+    "zone_label": "Cleaning",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_seeds": {
+   "id": "item_seeds",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_seeds.png",
+   "placeholder": "res://assets/placeholders/items/item_seeds.png",
+   "gemini": "res://assets/gemini/items/item_seeds.png",
+   "prompt_id": "IT-item_seeds",
+   "notes": "Tidy Sort item: Seeds (Garden). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Seeds",
+    "zone_label": "Garden",
+    "color": "#FFE39A"
+   }
+  },
+  "item_serum": {
+   "id": "item_serum",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_serum.png",
+   "placeholder": "res://assets/placeholders/items/item_serum.png",
+   "gemini": "res://assets/gemini/items/item_serum.png",
+   "prompt_id": "IT-item_serum",
+   "notes": "Tidy Sort item: Serum (Skincare). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Serum",
+    "zone_label": "Skincare",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_shampoo": {
+   "id": "item_shampoo",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_shampoo.png",
+   "placeholder": "res://assets/placeholders/items/item_shampoo.png",
+   "gemini": "res://assets/gemini/items/item_shampoo.png",
+   "prompt_id": "IT-item_shampoo",
+   "notes": "Tidy Sort item: Shampoo (Cabinet). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Shampoo",
+    "zone_label": "Cabinet",
+    "color": "#FFE39A"
+   }
+  },
+  "item_shorts": {
+   "id": "item_shorts",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_shorts.png",
+   "placeholder": "res://assets/placeholders/items/item_shorts.png",
+   "gemini": "res://assets/gemini/items/item_shorts.png",
+   "prompt_id": "IT-item_shorts",
+   "notes": "Tidy Sort item: Shorts (Bottoms). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Shorts",
+    "zone_label": "Bottoms",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_sketchpad": {
+   "id": "item_sketchpad",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_sketchpad.png",
+   "placeholder": "res://assets/placeholders/items/item_sketchpad.png",
+   "gemini": "res://assets/gemini/items/item_sketchpad.png",
+   "prompt_id": "IT-item_sketchpad",
+   "notes": "Tidy Sort item: Sketchpad (Art). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Sketchpad",
+    "zone_label": "Art",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_skirt": {
+   "id": "item_skirt",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_skirt.png",
+   "placeholder": "res://assets/placeholders/items/item_skirt.png",
+   "gemini": "res://assets/gemini/items/item_skirt.png",
+   "prompt_id": "IT-item_skirt",
+   "notes": "Tidy Sort item: Skirt (Bottoms). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Skirt",
+    "zone_label": "Bottoms",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_slippers": {
+   "id": "item_slippers",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_slippers.png",
+   "placeholder": "res://assets/placeholders/items/item_slippers.png",
+   "gemini": "res://assets/gemini/items/item_slippers.png",
+   "prompt_id": "IT-item_slippers",
+   "notes": "Tidy Sort item: Slippers (Shoes). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Slippers",
+    "zone_label": "Shoes",
+    "color": "#FFE39A"
+   }
+  },
+  "item_sneakers": {
+   "id": "item_sneakers",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_sneakers.png",
+   "placeholder": "res://assets/placeholders/items/item_sneakers.png",
+   "gemini": "res://assets/gemini/items/item_sneakers.png",
+   "prompt_id": "IT-item_sneakers",
+   "notes": "Tidy Sort item: Sneakers (Shoes). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Sneakers",
+    "zone_label": "Shoes",
+    "color": "#FFE39A"
+   }
+  },
+  "item_soap": {
+   "id": "item_soap",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_soap.png",
+   "placeholder": "res://assets/placeholders/items/item_soap.png",
+   "gemini": "res://assets/gemini/items/item_soap.png",
+   "prompt_id": "IT-item_soap",
+   "notes": "Tidy Sort item: Soap (Vanity). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Soap",
+    "zone_label": "Vanity",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_sock": {
+   "id": "item_sock",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_sock.png",
+   "placeholder": "res://assets/placeholders/items/item_sock.png",
+   "gemini": "res://assets/gemini/items/item_sock.png",
+   "prompt_id": "IT-item_sock",
+   "notes": "Tidy Sort item: Sock (Laundry). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Sock",
+    "zone_label": "Laundry",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_storybook": {
+   "id": "item_storybook",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_storybook.png",
+   "placeholder": "res://assets/placeholders/items/item_storybook.png",
+   "gemini": "res://assets/gemini/items/item_storybook.png",
+   "prompt_id": "IT-item_storybook",
+   "notes": "Tidy Sort item: Story (Bookshelf). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Story",
+    "zone_label": "Bookshelf",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_straw": {
+   "id": "item_straw",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_straw.png",
+   "placeholder": "res://assets/placeholders/items/item_straw.png",
+   "gemini": "res://assets/gemini/items/item_straw.png",
+   "prompt_id": "IT-item_straw",
+   "notes": "Tidy Sort item: Straws (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Straws",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_strawberry": {
+   "id": "item_strawberry",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_strawberry.png",
+   "placeholder": "res://assets/placeholders/items/item_strawberry.png",
+   "gemini": "res://assets/gemini/items/item_strawberry.png",
+   "prompt_id": "IT-item_strawberry",
+   "notes": "Tidy Sort item: Berry (Fruit Bowl). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Berry",
+    "zone_label": "Fruit Bowl",
+    "color": "#FFD0B3"
+   }
+  },
+  "item_sunglasses": {
+   "id": "item_sunglasses",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_sunglasses.png",
+   "placeholder": "res://assets/placeholders/items/item_sunglasses.png",
+   "gemini": "res://assets/gemini/items/item_sunglasses.png",
+   "prompt_id": "IT-item_sunglasses",
+   "notes": "Tidy Sort item: Shades (Accessories). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Shades",
+    "zone_label": "Accessories",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_sunscreen": {
+   "id": "item_sunscreen",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_sunscreen.png",
+   "placeholder": "res://assets/placeholders/items/item_sunscreen.png",
+   "gemini": "res://assets/gemini/items/item_sunscreen.png",
+   "prompt_id": "IT-item_sunscreen",
+   "notes": "Tidy Sort item: Sunscreen (Skincare). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Sunscreen",
+    "zone_label": "Skincare",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_sweater": {
+   "id": "item_sweater",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_sweater.png",
+   "placeholder": "res://assets/placeholders/items/item_sweater.png",
+   "gemini": "res://assets/gemini/items/item_sweater.png",
+   "prompt_id": "IT-item_sweater",
+   "notes": "Tidy Sort item: Sweater (Tops). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Sweater",
+    "zone_label": "Tops",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_syrup": {
+   "id": "item_syrup",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_syrup.png",
+   "placeholder": "res://assets/placeholders/items/item_syrup.png",
+   "gemini": "res://assets/gemini/items/item_syrup.png",
+   "prompt_id": "IT-item_syrup",
+   "notes": "Tidy Sort item: Syrup (Coffee Bar). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Syrup",
+    "zone_label": "Coffee Bar",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_takeawaybox": {
+   "id": "item_takeawaybox",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_takeawaybox.png",
+   "placeholder": "res://assets/placeholders/items/item_takeawaybox.png",
+   "gemini": "res://assets/gemini/items/item_takeawaybox.png",
+   "prompt_id": "IT-item_takeawaybox",
+   "notes": "Tidy Sort item: Takeaway Box (Recycling). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Takeaway Box",
+    "zone_label": "Recycling",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_tape": {
+   "id": "item_tape",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_tape.png",
+   "placeholder": "res://assets/placeholders/items/item_tape.png",
+   "gemini": "res://assets/gemini/items/item_tape.png",
+   "prompt_id": "IT-item_tape",
+   "notes": "Tidy Sort item: Tape (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Tape",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_tart": {
+   "id": "item_tart",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_tart.png",
+   "placeholder": "res://assets/placeholders/items/item_tart.png",
+   "gemini": "res://assets/gemini/items/item_tart.png",
+   "prompt_id": "IT-item_tart",
+   "notes": "Tidy Sort item: Tart (Bakery). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Tart",
+    "zone_label": "Bakery",
+    "color": "#FFE39A"
+   }
+  },
+  "item_teacup": {
+   "id": "item_teacup",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_teacup.png",
+   "placeholder": "res://assets/placeholders/items/item_teacup.png",
+   "gemini": "res://assets/gemini/items/item_teacup.png",
+   "prompt_id": "IT-item_teacup",
+   "notes": "Tidy Sort item: Teacup (Cups). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Teacup",
+    "zone_label": "Cups",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_teddy": {
+   "id": "item_teddy",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_teddy.png",
+   "placeholder": "res://assets/placeholders/items/item_teddy.png",
+   "gemini": "res://assets/gemini/items/item_teddy.png",
+   "prompt_id": "IT-item_teddy",
+   "notes": "Tidy Sort item: Teddy (Toy Box). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Teddy",
+    "zone_label": "Toy Box",
+    "color": "#A9E5D1"
+   }
+  },
+  "item_textbook": {
+   "id": "item_textbook",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_textbook.png",
+   "placeholder": "res://assets/placeholders/items/item_textbook.png",
+   "gemini": "res://assets/gemini/items/item_textbook.png",
+   "prompt_id": "IT-item_textbook",
+   "notes": "Tidy Sort item: Textbook (Books). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Textbook",
+    "zone_label": "Books",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_toothbrush": {
+   "id": "item_toothbrush",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_toothbrush.png",
+   "placeholder": "res://assets/placeholders/items/item_toothbrush.png",
+   "gemini": "res://assets/gemini/items/item_toothbrush.png",
+   "prompt_id": "IT-item_toothbrush",
+   "notes": "Tidy Sort item: Toothbrush (Vanity). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Toothbrush",
+    "zone_label": "Vanity",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_toothpaste": {
+   "id": "item_toothpaste",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_toothpaste.png",
+   "placeholder": "res://assets/placeholders/items/item_toothpaste.png",
+   "gemini": "res://assets/gemini/items/item_toothpaste.png",
+   "prompt_id": "IT-item_toothpaste",
+   "notes": "Tidy Sort item: Toothpaste (Vanity). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Toothpaste",
+    "zone_label": "Vanity",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_towel": {
+   "id": "item_towel",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_towel.png",
+   "placeholder": "res://assets/placeholders/items/item_towel.png",
+   "gemini": "res://assets/gemini/items/item_towel.png",
+   "prompt_id": "IT-item_towel",
+   "notes": "Tidy Sort item: Towel (Bathtub). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Towel",
+    "zone_label": "Bathtub",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_trophy": {
+   "id": "item_trophy",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_trophy.png",
+   "placeholder": "res://assets/placeholders/items/item_trophy.png",
+   "gemini": "res://assets/gemini/items/item_trophy.png",
+   "prompt_id": "IT-item_trophy",
+   "notes": "Tidy Sort item: Trophy (Keepsakes). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Trophy",
+    "zone_label": "Keepsakes",
+    "color": "#D9C4F5"
+   }
+  },
+  "item_trowel": {
+   "id": "item_trowel",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_trowel.png",
+   "placeholder": "res://assets/placeholders/items/item_trowel.png",
+   "gemini": "res://assets/gemini/items/item_trowel.png",
+   "prompt_id": "IT-item_trowel",
+   "notes": "Tidy Sort item: Trowel (Garden). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Trowel",
+    "zone_label": "Garden",
+    "color": "#FFE39A"
+   }
+  },
+  "item_trowel_yard": {
+   "id": "item_trowel_yard",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_trowel_yard.png",
+   "placeholder": "res://assets/placeholders/items/item_trowel_yard.png",
+   "gemini": "res://assets/gemini/items/item_trowel_yard.png",
+   "prompt_id": "IT-item_trowel_yard",
+   "notes": "Tidy Sort item: Trowel (Tools). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Trowel",
+    "zone_label": "Tools",
+    "color": "#B9DFFF"
+   }
+  },
+  "item_tshirt": {
+   "id": "item_tshirt",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_tshirt.png",
+   "placeholder": "res://assets/placeholders/items/item_tshirt.png",
+   "gemini": "res://assets/gemini/items/item_tshirt.png",
+   "prompt_id": "IT-item_tshirt",
+   "notes": "Tidy Sort item: T-shirt (Tops). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "T-shirt",
+    "zone_label": "Tops",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_wateringcan": {
+   "id": "item_wateringcan",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_wateringcan.png",
+   "placeholder": "res://assets/placeholders/items/item_wateringcan.png",
+   "gemini": "res://assets/gemini/items/item_wateringcan.png",
+   "prompt_id": "IT-item_wateringcan",
+   "notes": "Tidy Sort item: Watering Can (Plants). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Watering Can",
+    "zone_label": "Plants",
+    "color": "#FFE39A"
+   }
+  },
+  "item_wrapping": {
+   "id": "item_wrapping",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_wrapping.png",
+   "placeholder": "res://assets/placeholders/items/item_wrapping.png",
+   "gemini": "res://assets/gemini/items/item_wrapping.png",
+   "prompt_id": "IT-item_wrapping",
+   "notes": "Tidy Sort item: Wrapping (Holiday). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Wrapping",
+    "zone_label": "Holiday",
+    "color": "#FFB7C5"
+   }
+  },
+  "item_yogurt": {
+   "id": "item_yogurt",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/item_yogurt.png",
+   "placeholder": "res://assets/placeholders/items/item_yogurt.png",
+   "gemini": "res://assets/gemini/items/item_yogurt.png",
+   "prompt_id": "IT-item_yogurt",
+   "notes": "Tidy Sort item: Yogurt (Fridge). Final: transparent PNG, 3/4 view, thick outline.",
+   "meta": {
+    "label": "Yogurt",
+    "zone_label": "Fridge",
+    "color": "#B9DFFF"
+   }
+  },
+  "sand_0": {
+   "id": "sand_0",
+   "kind": "sand_block",
+   "size": [
+    160,
+    160
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/sand/sand_0.png",
+   "placeholder": "res://assets/placeholders/sand/sand_0.png",
+   "gemini": "res://assets/gemini/sand/sand_0.png",
+   "prompt_id": "SB-sand_0",
+   "notes": "Coloured sand block tile. Final: rich sand grain texture inside the pastel block, white symbol, thick outline.",
+   "meta": {
+    "name": "Coral",
+    "color": "#FF8FA3",
+    "symbol": "circle"
+   }
+  },
+  "sand_1": {
+   "id": "sand_1",
+   "kind": "sand_block",
+   "size": [
+    160,
+    160
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/sand/sand_1.png",
+   "placeholder": "res://assets/placeholders/sand/sand_1.png",
+   "gemini": "res://assets/gemini/sand/sand_1.png",
+   "prompt_id": "SB-sand_1",
+   "notes": "Coloured sand block tile. Final: rich sand grain texture inside the pastel block, white symbol, thick outline.",
+   "meta": {
+    "name": "Sky",
+    "color": "#7CC4F5",
+    "symbol": "drop"
+   }
+  },
+  "sand_2": {
+   "id": "sand_2",
+   "kind": "sand_block",
+   "size": [
+    160,
+    160
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/sand/sand_2.png",
+   "placeholder": "res://assets/placeholders/sand/sand_2.png",
+   "gemini": "res://assets/gemini/sand/sand_2.png",
+   "prompt_id": "SB-sand_2",
+   "notes": "Coloured sand block tile. Final: rich sand grain texture inside the pastel block, white symbol, thick outline.",
+   "meta": {
+    "name": "Mint",
+    "color": "#7ED9BC",
+    "symbol": "leaf"
+   }
+  },
+  "sand_3": {
+   "id": "sand_3",
+   "kind": "sand_block",
+   "size": [
+    160,
+    160
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/sand/sand_3.png",
+   "placeholder": "res://assets/placeholders/sand/sand_3.png",
+   "gemini": "res://assets/gemini/sand/sand_3.png",
+   "prompt_id": "SB-sand_3",
+   "notes": "Coloured sand block tile. Final: rich sand grain texture inside the pastel block, white symbol, thick outline.",
+   "meta": {
+    "name": "Butter",
+    "color": "#FFD15C",
+    "symbol": "star"
+   }
+  },
+  "sand_4": {
+   "id": "sand_4",
+   "kind": "sand_block",
+   "size": [
+    160,
+    160
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/sand/sand_4.png",
+   "placeholder": "res://assets/placeholders/sand/sand_4.png",
+   "gemini": "res://assets/gemini/sand/sand_4.png",
+   "prompt_id": "SB-sand_4",
+   "notes": "Coloured sand block tile. Final: rich sand grain texture inside the pastel block, white symbol, thick outline.",
+   "meta": {
+    "name": "Lilac",
+    "color": "#B79BEB",
+    "symbol": "diamond"
+   }
+  },
+  "sand_5": {
+   "id": "sand_5",
+   "kind": "sand_block",
+   "size": [
+    160,
+    160
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/sand/sand_5.png",
+   "placeholder": "res://assets/placeholders/sand/sand_5.png",
+   "gemini": "res://assets/gemini/sand/sand_5.png",
+   "prompt_id": "SB-sand_5",
+   "notes": "Coloured sand block tile. Final: rich sand grain texture inside the pastel block, white symbol, thick outline.",
+   "meta": {
+    "name": "Tangerine",
+    "color": "#FF9F68",
+    "symbol": "heart"
+   }
+  },
+  "reveal_kairi": {
+   "id": "reveal_kairi",
+   "kind": "reveal",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": false,
+   "status": "gemini_derived",
+   "active": "res://assets/gemini/reveals/reveal_kairi.png",
+   "placeholder": "res://assets/placeholders/reveals/reveal_kairi.png",
+   "gemini": "res://assets/gemini/reveals/reveal_kairi.png",
+   "prompt_id": "RV-reveal_kairi",
+   "notes": "Compose from approved cat art on a pastel background.",
+   "meta": {
+    "title": "Kairi's Sock Stash",
+    "palette": "kairi",
+    "reveal_kind": "cat",
+    "derived_from": "cat_kairi"
+   }
+  },
+  "reveal_yoongi": {
+   "id": "reveal_yoongi",
+   "kind": "reveal",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": false,
+   "status": "gemini_derived",
+   "active": "res://assets/gemini/reveals/reveal_yoongi.png",
+   "placeholder": "res://assets/placeholders/reveals/reveal_yoongi.png",
+   "gemini": "res://assets/gemini/reveals/reveal_yoongi.png",
+   "prompt_id": "RV-reveal_yoongi",
+   "notes": "Compose from approved cat art on a pastel background.",
+   "meta": {
+    "title": "Yoongi's Bubble Nap",
+    "palette": "yoongi",
+    "reveal_kind": "cat",
+    "derived_from": "cat_yoongi"
+   }
+  },
+  "reveal_flash": {
+   "id": "reveal_flash",
+   "kind": "reveal",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": false,
+   "status": "gemini_derived",
+   "active": "res://assets/gemini/reveals/reveal_flash.png",
+   "placeholder": "res://assets/placeholders/reveals/reveal_flash.png",
+   "gemini": "res://assets/gemini/reveals/reveal_flash.png",
+   "prompt_id": "RV-reveal_flash",
+   "notes": "Compose from approved cat art on a pastel background.",
+   "meta": {
+    "title": "Flash's Studio Party",
+    "palette": "flash",
+    "reveal_kind": "cat",
+    "derived_from": "cat_flash"
+   }
+  },
+  "reveal_gem": {
+   "id": "reveal_gem",
+   "kind": "reveal",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/reveals/reveal_gem.png",
+   "placeholder": "res://assets/placeholders/reveals/reveal_gem.png",
+   "gemini": "res://assets/gemini/reveals/reveal_gem.png",
+   "prompt_id": "RV-reveal_gem",
+   "notes": "Hidden picture reveal: cute object illustration.",
+   "meta": {
+    "title": "Sparkle Gem",
+    "palette": "gem",
+    "reveal_kind": "gem",
+    "derived_from": ""
+   }
+  },
+  "reveal_cake": {
+   "id": "reveal_cake",
+   "kind": "reveal",
+   "size": [
+    768,
+    768
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/reveals/reveal_cake.png",
+   "placeholder": "res://assets/placeholders/reveals/reveal_cake.png",
+   "gemini": "res://assets/gemini/reveals/reveal_cake.png",
+   "prompt_id": "RV-reveal_cake",
+   "notes": "Hidden picture reveal: cute object illustration.",
+   "meta": {
+    "title": "Strawberry Cake",
+    "palette": "cake",
+    "reveal_kind": "cake",
+    "derived_from": ""
+   }
+  },
+  "clean_helmet": {
+   "id": "clean_helmet",
+   "kind": "clean_object",
+   "size": [
+    900,
+    900
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/clean/clean_helmet.png",
+   "placeholder": "res://assets/placeholders/clean/clean_helmet.png",
+   "gemini": "res://assets/gemini/clean/clean_helmet.png",
+   "prompt_id": "CL-01",
+   "notes": "Clean base illustration: pastel bike helmet, 3/4 view, no dirt (dirt is procedural).",
+   "meta": {
+    "object": "helmet",
+    "label": "Helmet",
+    "pal": "#B9DFFF"
+   }
+  },
+  "clean_bathroom": {
+   "id": "clean_bathroom",
+   "kind": "clean_object",
+   "size": [
+    900,
+    900
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/clean/clean_bathroom.png",
+   "placeholder": "res://assets/placeholders/clean/clean_bathroom.png",
+   "gemini": "res://assets/gemini/clean/clean_bathroom.png",
+   "prompt_id": "CL-02",
+   "notes": "Clean base illustration: bubble bathtub with tap and bubbles, no dirt (dirt is procedural).",
+   "meta": {
+    "object": "bathroom",
+    "label": "Bathroom",
+    "pal": "#FFD0B3"
+   }
+  },
+  "shelf_cupcake": {
+   "id": "shelf_cupcake",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_cupcake.png",
+   "placeholder": "res://assets/placeholders/items/shelf_cupcake.png",
+   "gemini": "res://assets/gemini/items/shelf_cupcake.png",
+   "prompt_id": "SH-shelf_cupcake",
+   "notes": "Shelf Sort item: Cupcake (food). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Cupcake",
+    "zone_label": "Shelf Sort",
+    "color": "#FFB7C5",
+    "symbol": "cupcake",
+    "shelf": true
+   }
+  },
+  "shelf_donut": {
+   "id": "shelf_donut",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_donut.png",
+   "placeholder": "res://assets/placeholders/items/shelf_donut.png",
+   "gemini": "res://assets/gemini/items/shelf_donut.png",
+   "prompt_id": "SH-shelf_donut",
+   "notes": "Shelf Sort item: Donut (food). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Donut",
+    "zone_label": "Shelf Sort",
+    "color": "#FFD0B3",
+    "symbol": "donut",
+    "shelf": true
+   }
+  },
+  "shelf_cookie": {
+   "id": "shelf_cookie",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_cookie.png",
+   "placeholder": "res://assets/placeholders/items/shelf_cookie.png",
+   "gemini": "res://assets/gemini/items/shelf_cookie.png",
+   "prompt_id": "SH-shelf_cookie",
+   "notes": "Shelf Sort item: Cookie (food). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Cookie",
+    "zone_label": "Shelf Sort",
+    "color": "#FFE39A",
+    "symbol": "cookie",
+    "shelf": true
+   }
+  },
+  "shelf_macaron": {
+   "id": "shelf_macaron",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_macaron.png",
+   "placeholder": "res://assets/placeholders/items/shelf_macaron.png",
+   "gemini": "res://assets/gemini/items/shelf_macaron.png",
+   "prompt_id": "SH-shelf_macaron",
+   "notes": "Shelf Sort item: Macaron (food). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Macaron",
+    "zone_label": "Shelf Sort",
+    "color": "#D9C4F5",
+    "symbol": "macaron",
+    "shelf": true
+   }
+  },
+  "shelf_book_story": {
+   "id": "shelf_book_story",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_book_story.png",
+   "placeholder": "res://assets/placeholders/items/shelf_book_story.png",
+   "gemini": "res://assets/gemini/items/shelf_book_story.png",
+   "prompt_id": "SH-shelf_book_story",
+   "notes": "Shelf Sort item: Story (books). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Story",
+    "zone_label": "Shelf Sort",
+    "color": "#FFB7C5",
+    "symbol": "book",
+    "shelf": true
+   }
+  },
+  "shelf_book_mystery": {
+   "id": "shelf_book_mystery",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_book_mystery.png",
+   "placeholder": "res://assets/placeholders/items/shelf_book_mystery.png",
+   "gemini": "res://assets/gemini/items/shelf_book_mystery.png",
+   "prompt_id": "SH-shelf_book_mystery",
+   "notes": "Shelf Sort item: Mystery (books). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Mystery",
+    "zone_label": "Shelf Sort",
+    "color": "#B9DFFF",
+    "symbol": "book",
+    "shelf": true
+   }
+  },
+  "shelf_book_art": {
+   "id": "shelf_book_art",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_book_art.png",
+   "placeholder": "res://assets/placeholders/items/shelf_book_art.png",
+   "gemini": "res://assets/gemini/items/shelf_book_art.png",
+   "prompt_id": "SH-shelf_book_art",
+   "notes": "Shelf Sort item: Art (books). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Art",
+    "zone_label": "Shelf Sort",
+    "color": "#A9E5D1",
+    "symbol": "book",
+    "shelf": true
+   }
+  },
+  "shelf_book_travel": {
+   "id": "shelf_book_travel",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_book_travel.png",
+   "placeholder": "res://assets/placeholders/items/shelf_book_travel.png",
+   "gemini": "res://assets/gemini/items/shelf_book_travel.png",
+   "prompt_id": "SH-shelf_book_travel",
+   "notes": "Shelf Sort item: Travel (books). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Travel",
+    "zone_label": "Shelf Sort",
+    "color": "#FFE39A",
+    "symbol": "book",
+    "shelf": true
+   }
+  },
+  "shelf_lipstick": {
+   "id": "shelf_lipstick",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_lipstick.png",
+   "placeholder": "res://assets/placeholders/items/shelf_lipstick.png",
+   "gemini": "res://assets/gemini/items/shelf_lipstick.png",
+   "prompt_id": "SH-shelf_lipstick",
+   "notes": "Shelf Sort item: Lipstick (cosmetics). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Lipstick",
+    "zone_label": "Shelf Sort",
+    "color": "#FF8FA3",
+    "symbol": "lipstick",
+    "shelf": true
+   }
+  },
+  "shelf_perfume": {
+   "id": "shelf_perfume",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_perfume.png",
+   "placeholder": "res://assets/placeholders/items/shelf_perfume.png",
+   "gemini": "res://assets/gemini/items/shelf_perfume.png",
+   "prompt_id": "SH-shelf_perfume",
+   "notes": "Shelf Sort item: Perfume (cosmetics). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Perfume",
+    "zone_label": "Shelf Sort",
+    "color": "#B9DFFF",
+    "symbol": "bottle",
+    "shelf": true
+   }
+  },
+  "shelf_compact": {
+   "id": "shelf_compact",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_compact.png",
+   "placeholder": "res://assets/placeholders/items/shelf_compact.png",
+   "gemini": "res://assets/gemini/items/shelf_compact.png",
+   "prompt_id": "SH-shelf_compact",
+   "notes": "Shelf Sort item: Powder (cosmetics). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Powder",
+    "zone_label": "Shelf Sort",
+    "color": "#A9E5D1",
+    "symbol": "compact",
+    "shelf": true
+   }
+  },
+  "shelf_nailpolish": {
+   "id": "shelf_nailpolish",
+   "kind": "item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/items/shelf_nailpolish.png",
+   "placeholder": "res://assets/placeholders/items/shelf_nailpolish.png",
+   "gemini": "res://assets/gemini/items/shelf_nailpolish.png",
+   "prompt_id": "SH-shelf_nailpolish",
+   "notes": "Shelf Sort item: Polish (cosmetics). Final: transparent PNG, thick outline.",
+   "meta": {
+    "label": "Polish",
+    "zone_label": "Shelf Sort",
+    "color": "#D9C4F5",
+    "symbol": "polish",
+    "shelf": true
+   }
+  },
+  "merge_lamp_1": {
+   "id": "merge_lamp_1",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_lamp_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_lamp_1.png",
+   "gemini": "res://assets/gemini/merge/merge_lamp_1.png",
+   "prompt_id": "MG-merge_lamp_1",
+   "notes": "Merge Room item: Tea Light (Lamp tier 1). Transparent PNG.",
+   "meta": {
+    "label": "Tea Light",
+    "chain": "lamp",
+    "chain_name": "Lamp",
+    "tier": 1,
+    "color": "#FFE39A"
+   }
+  },
+  "merge_lamp_2": {
+   "id": "merge_lamp_2",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_lamp_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_lamp_2.png",
+   "gemini": "res://assets/gemini/merge/merge_lamp_2.png",
+   "prompt_id": "MG-merge_lamp_2",
+   "notes": "Merge Room item: Table Lamp (Lamp tier 2). Transparent PNG.",
+   "meta": {
+    "label": "Table Lamp",
+    "chain": "lamp",
+    "chain_name": "Lamp",
+    "tier": 2,
+    "color": "#FFE39A"
+   }
+  },
+  "merge_lamp_3": {
+   "id": "merge_lamp_3",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_lamp_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_lamp_3.png",
+   "gemini": "res://assets/gemini/merge/merge_lamp_3.png",
+   "prompt_id": "MG-merge_lamp_3",
+   "notes": "Merge Room item: Floor Lamp (Lamp tier 3). Transparent PNG.",
+   "meta": {
+    "label": "Floor Lamp",
+    "chain": "lamp",
+    "chain_name": "Lamp",
+    "tier": 3,
+    "color": "#FFE39A"
+   }
+  },
+  "merge_plant_1": {
+   "id": "merge_plant_1",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_plant_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_plant_1.png",
+   "gemini": "res://assets/gemini/merge/merge_plant_1.png",
+   "prompt_id": "MG-merge_plant_1",
+   "notes": "Merge Room item: Sprout (Plant tier 1). Transparent PNG.",
+   "meta": {
+    "label": "Sprout",
+    "chain": "plant",
+    "chain_name": "Plant",
+    "tier": 1,
+    "color": "#A9E5D1"
+   }
+  },
+  "merge_plant_2": {
+   "id": "merge_plant_2",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_plant_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_plant_2.png",
+   "gemini": "res://assets/gemini/merge/merge_plant_2.png",
+   "prompt_id": "MG-merge_plant_2",
+   "notes": "Merge Room item: Fern (Plant tier 2). Transparent PNG.",
+   "meta": {
+    "label": "Fern",
+    "chain": "plant",
+    "chain_name": "Plant",
+    "tier": 2,
+    "color": "#A9E5D1"
+   }
+  },
+  "merge_plant_3": {
+   "id": "merge_plant_3",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_plant_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_plant_3.png",
+   "gemini": "res://assets/gemini/merge/merge_plant_3.png",
+   "prompt_id": "MG-merge_plant_3",
+   "notes": "Merge Room item: Monstera (Plant tier 3). Transparent PNG.",
+   "meta": {
+    "label": "Monstera",
+    "chain": "plant",
+    "chain_name": "Plant",
+    "tier": 3,
+    "color": "#A9E5D1"
+   }
+  },
+  "merge_cushion_1": {
+   "id": "merge_cushion_1",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_cushion_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_cushion_1.png",
+   "gemini": "res://assets/gemini/merge/merge_cushion_1.png",
+   "prompt_id": "MG-merge_cushion_1",
+   "notes": "Merge Room item: Pillow (Cushion tier 1). Transparent PNG.",
+   "meta": {
+    "label": "Pillow",
+    "chain": "cushion",
+    "chain_name": "Cushion",
+    "tier": 1,
+    "color": "#FFB7C5"
+   }
+  },
+  "merge_cushion_2": {
+   "id": "merge_cushion_2",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_cushion_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_cushion_2.png",
+   "gemini": "res://assets/gemini/merge/merge_cushion_2.png",
+   "prompt_id": "MG-merge_cushion_2",
+   "notes": "Merge Room item: Cushion (Cushion tier 2). Transparent PNG.",
+   "meta": {
+    "label": "Cushion",
+    "chain": "cushion",
+    "chain_name": "Cushion",
+    "tier": 2,
+    "color": "#FFB7C5"
+   }
+  },
+  "merge_cushion_3": {
+   "id": "merge_cushion_3",
+   "kind": "merge_item",
+   "size": [
+    256,
+    256
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_cushion_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_cushion_3.png",
+   "gemini": "res://assets/gemini/merge/merge_cushion_3.png",
+   "prompt_id": "MG-merge_cushion_3",
+   "notes": "Merge Room item: Armchair (Cushion tier 3). Transparent PNG.",
+   "meta": {
+    "label": "Armchair",
+    "chain": "cushion",
+    "chain_name": "Cushion",
+    "tier": 3,
+    "color": "#FFB7C5"
+   }
+  },
+  "merge_studio_0": {
+   "id": "merge_studio_0",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_studio_0.png",
+   "placeholder": "res://assets/placeholders/merge/merge_studio_0.png",
+   "gemini": "res://assets/gemini/merge/merge_studio_0.png",
+   "prompt_id": "MS-0",
+   "notes": "Merge Room makeover preview stage 0: Empty Room.",
+   "meta": {
+    "stage": 0,
+    "label": "Empty Room",
+    "colors": [
+     "#EFE7F7",
+     "#F7E8D8",
+     "#E3F4EA",
+     "#F5E6FA"
+    ]
+   }
+  },
+  "merge_studio_1": {
+   "id": "merge_studio_1",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_studio_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_studio_1.png",
+   "gemini": "res://assets/gemini/merge/merge_studio_1.png",
+   "prompt_id": "MS-1",
+   "notes": "Merge Room makeover preview stage 1: Warm Glow.",
+   "meta": {
+    "stage": 1,
+    "label": "Warm Glow",
+    "colors": [
+     "#EFE7F7",
+     "#F7E8D8",
+     "#E3F4EA",
+     "#F5E6FA"
+    ]
+   }
+  },
+  "merge_studio_2": {
+   "id": "merge_studio_2",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_studio_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_studio_2.png",
+   "gemini": "res://assets/gemini/merge/merge_studio_2.png",
+   "prompt_id": "MS-2",
+   "notes": "Merge Room makeover preview stage 2: Leafy Corner.",
+   "meta": {
+    "stage": 2,
+    "label": "Leafy Corner",
+    "colors": [
+     "#EFE7F7",
+     "#F7E8D8",
+     "#E3F4EA",
+     "#F5E6FA"
+    ]
+   }
+  },
+  "merge_studio_3": {
+   "id": "merge_studio_3",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_studio_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_studio_3.png",
+   "gemini": "res://assets/gemini/merge/merge_studio_3.png",
+   "prompt_id": "MS-3",
+   "notes": "Merge Room makeover preview stage 3: Cosy Studio.",
+   "meta": {
+    "stage": 3,
+    "label": "Cosy Studio",
+    "colors": [
+     "#EFE7F7",
+     "#F7E8D8",
+     "#E3F4EA",
+     "#F5E6FA"
+    ]
+   }
+  },
+  "ui_hint": {
+   "id": "ui_hint",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_hint.png",
+   "placeholder": "res://assets/placeholders/ui/ui_hint.png",
+   "gemini": "res://assets/gemini/ui/ui_hint.png",
+   "prompt_id": "UI-hint",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "hint",
+    "fill": "#FFE39A"
+   }
+  },
+  "ui_undo": {
+   "id": "ui_undo",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_undo.png",
+   "placeholder": "res://assets/placeholders/ui/ui_undo.png",
+   "gemini": "res://assets/gemini/ui/ui_undo.png",
+   "prompt_id": "UI-undo",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "undo",
+    "fill": "#B9DFFF"
+   }
+  },
+  "ui_restart": {
+   "id": "ui_restart",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_restart.png",
+   "placeholder": "res://assets/placeholders/ui/ui_restart.png",
+   "gemini": "res://assets/gemini/ui/ui_restart.png",
+   "prompt_id": "UI-restart",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "restart",
+    "fill": "#D9C4F5"
+   }
+  },
+  "ui_pause": {
+   "id": "ui_pause",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_pause.png",
+   "placeholder": "res://assets/placeholders/ui/ui_pause.png",
+   "gemini": "res://assets/gemini/ui/ui_pause.png",
+   "prompt_id": "UI-pause",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "pause",
+    "fill": "#FFD0B3"
+   }
+  },
+  "ui_play": {
+   "id": "ui_play",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_play.png",
+   "placeholder": "res://assets/placeholders/ui/ui_play.png",
+   "gemini": "res://assets/gemini/ui/ui_play.png",
+   "prompt_id": "UI-play",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "play",
+    "fill": "#A9E5D1"
+   }
+  },
+  "ui_settings": {
+   "id": "ui_settings",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_settings.png",
+   "placeholder": "res://assets/placeholders/ui/ui_settings.png",
+   "gemini": "res://assets/gemini/ui/ui_settings.png",
+   "prompt_id": "UI-settings",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "settings",
+    "fill": "#B9DFFF"
+   }
+  },
+  "ui_home": {
+   "id": "ui_home",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_home.png",
+   "placeholder": "res://assets/placeholders/ui/ui_home.png",
+   "gemini": "res://assets/gemini/ui/ui_home.png",
+   "prompt_id": "UI-home",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "home",
+    "fill": "#FFE39A"
+   }
+  },
+  "ui_back": {
+   "id": "ui_back",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_back.png",
+   "placeholder": "res://assets/placeholders/ui/ui_back.png",
+   "gemini": "res://assets/gemini/ui/ui_back.png",
+   "prompt_id": "UI-back",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "back",
+    "fill": "#FFD0B3"
+   }
+  },
+  "ui_sound": {
+   "id": "ui_sound",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_sound.png",
+   "placeholder": "res://assets/placeholders/ui/ui_sound.png",
+   "gemini": "res://assets/gemini/ui/ui_sound.png",
+   "prompt_id": "UI-sound",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "sound",
+    "fill": "#A9E5D1"
+   }
+  },
+  "ui_music": {
+   "id": "ui_music",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_music.png",
+   "placeholder": "res://assets/placeholders/ui/ui_music.png",
+   "gemini": "res://assets/gemini/ui/ui_music.png",
+   "prompt_id": "UI-music",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "music",
+    "fill": "#D9C4F5"
+   }
+  },
+  "ui_haptics": {
+   "id": "ui_haptics",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_haptics.png",
+   "placeholder": "res://assets/placeholders/ui/ui_haptics.png",
+   "gemini": "res://assets/gemini/ui/ui_haptics.png",
+   "prompt_id": "UI-haptics",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "haptics",
+    "fill": "#FFD0B3"
+   }
+  },
+  "ui_timer": {
+   "id": "ui_timer",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_timer.png",
+   "placeholder": "res://assets/placeholders/ui/ui_timer.png",
+   "gemini": "res://assets/gemini/ui/ui_timer.png",
+   "prompt_id": "UI-timer",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "timer",
+    "fill": "#B9DFFF"
+   }
+  },
+  "ui_hand": {
+   "id": "ui_hand",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_hand.png",
+   "placeholder": "res://assets/placeholders/ui/ui_hand.png",
+   "gemini": "res://assets/gemini/ui/ui_hand.png",
+   "prompt_id": "UI-hand",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "hand",
+    "fill": "#FFE39A"
+   }
+  },
+  "ui_box": {
+   "id": "ui_box",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_box.png",
+   "placeholder": "res://assets/placeholders/ui/ui_box.png",
+   "gemini": "res://assets/gemini/ui/ui_box.png",
+   "prompt_id": "UI-box",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "box",
+    "fill": "#FFB7C5"
+   }
+  },
+  "ui_star": {
+   "id": "ui_star",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_star.png",
+   "placeholder": "res://assets/placeholders/ui/ui_star.png",
+   "gemini": "res://assets/gemini/ui/ui_star.png",
+   "prompt_id": "UI-star",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "star",
+    "fill": "#FFE39A"
+   }
+  },
+  "ui_star_empty": {
+   "id": "ui_star_empty",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_star_empty.png",
+   "placeholder": "res://assets/placeholders/ui/ui_star_empty.png",
+   "gemini": "res://assets/gemini/ui/ui_star_empty.png",
+   "prompt_id": "UI-star_empty",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "star_empty",
+    "fill": "#E7DFEA"
+   }
+  },
+  "ui_lock": {
+   "id": "ui_lock",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_lock.png",
+   "placeholder": "res://assets/placeholders/ui/ui_lock.png",
+   "gemini": "res://assets/gemini/ui/ui_lock.png",
+   "prompt_id": "UI-lock",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "lock",
+    "fill": "#E7DFEA"
+   }
+  },
+  "ui_check": {
+   "id": "ui_check",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_check.png",
+   "placeholder": "res://assets/placeholders/ui/ui_check.png",
+   "gemini": "res://assets/gemini/ui/ui_check.png",
+   "prompt_id": "UI-check",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "check",
+    "fill": "#A9E5D1"
+   }
+  },
+  "ui_paw": {
+   "id": "ui_paw",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_paw.png",
+   "placeholder": "res://assets/placeholders/ui/ui_paw.png",
+   "gemini": "res://assets/gemini/ui/ui_paw.png",
+   "prompt_id": "UI-paw",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "paw",
+    "fill": "#FFD0B3"
+   }
+  },
+  "ui_close": {
+   "id": "ui_close",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_close.png",
+   "placeholder": "res://assets/placeholders/ui/ui_close.png",
+   "gemini": "res://assets/gemini/ui/ui_close.png",
+   "prompt_id": "UI-close",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "close",
+    "fill": "#FFB7C5"
+   }
+  },
+  "ui_info": {
+   "id": "ui_info",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_info.png",
+   "placeholder": "res://assets/placeholders/ui/ui_info.png",
+   "gemini": "res://assets/gemini/ui/ui_info.png",
+   "prompt_id": "UI-info",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "info",
+    "fill": "#B9DFFF"
+   }
+  },
+  "ui_mode_tidy": {
+   "id": "ui_mode_tidy",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_mode_tidy.png",
+   "placeholder": "res://assets/placeholders/ui/ui_mode_tidy.png",
+   "gemini": "res://assets/gemini/ui/ui_mode_tidy.png",
+   "prompt_id": "UI-mode_tidy",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "mode_tidy",
+    "fill": "#A9E5D1"
+   }
+  },
+  "ui_mode_sand": {
+   "id": "ui_mode_sand",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_mode_sand.png",
+   "placeholder": "res://assets/placeholders/ui/ui_mode_sand.png",
+   "gemini": "res://assets/gemini/ui/ui_mode_sand.png",
+   "prompt_id": "UI-mode_sand",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "mode_sand",
+    "fill": "#FFD0B3"
+   }
+  },
+  "ui_mode_shelf": {
+   "id": "ui_mode_shelf",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_mode_shelf.png",
+   "placeholder": "res://assets/placeholders/ui/ui_mode_shelf.png",
+   "gemini": "res://assets/gemini/ui/ui_mode_shelf.png",
+   "prompt_id": "UI-mode_shelf",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "mode_shelf",
+    "fill": "#FFE39A"
+   }
+  },
+  "ui_mode_clean": {
+   "id": "ui_mode_clean",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_mode_clean.png",
+   "placeholder": "res://assets/placeholders/ui/ui_mode_clean.png",
+   "gemini": "res://assets/gemini/ui/ui_mode_clean.png",
+   "prompt_id": "UI-mode_clean",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "mode_clean",
+    "fill": "#B9DFFF"
+   }
+  },
+  "ui_mode_merge": {
+   "id": "ui_mode_merge",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/ui/ui_mode_merge.png",
+   "placeholder": "res://assets/placeholders/ui/ui_mode_merge.png",
+   "gemini": "res://assets/gemini/ui/ui_mode_merge.png",
+   "prompt_id": "UI-mode_merge",
+   "notes": "UI icon placeholder (vector). Final: same name/size.",
+   "meta": {
+    "icon": "mode_merge",
+    "fill": "#D9C4F5"
+   }
+  }
+ }
+}

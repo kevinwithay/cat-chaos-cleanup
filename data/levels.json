@@ -1,0 +1,2028 @@
+{
+ "version": 1,
+ "milestone": 0,
+ "title": "Cat Chaos Cleanup",
+ "generated_at": "2026-12-20T11:55:31+08:00",
+ "chapters": [
+  {
+   "id": "kitchen",
+   "name": "Sunny Kitchen",
+   "subtitle": "Cereal bandits struck here.",
+   "color": "#FFE39A",
+   "accent": "#FFB86B",
+   "icon": "ui_mode_tidy",
+   "bg": "#FFF1CF"
+  },
+  {
+   "id": "bedroom",
+   "name": "Dreamy Bedroom",
+   "subtitle": "Socks everywhere. Everywhere.",
+   "color": "#D9C4F5",
+   "accent": "#B79BEB",
+   "icon": "ui_mode_sand",
+   "bg": "#F2EAFC"
+  },
+  {
+   "id": "study",
+   "name": "Study & Entry",
+   "subtitle": "Books, boots and a muddy helmet.",
+   "color": "#A9E5D1",
+   "accent": "#3E9C8B",
+   "icon": "ui_mode_shelf",
+   "bg": "#E9F8F1"
+  },
+  {
+   "id": "bathroom",
+   "name": "Bubble Bathroom",
+   "subtitle": "Foam on the mirror, mud on the mat.",
+   "color": "#B9DFFF",
+   "accent": "#5A9ED6",
+   "icon": "ui_mode_clean",
+   "bg": "#EAF4FF"
+  },
+  {
+   "id": "storeroom",
+   "name": "Storeroom & Yard",
+   "subtitle": "Boxes, bikes and balcony plants.",
+   "color": "#FFD0B3",
+   "accent": "#E58C5A",
+   "icon": "ui_mode_tidy",
+   "bg": "#FFF0E5"
+  },
+  {
+   "id": "cafe",
+   "name": "Café & Vanity",
+   "subtitle": "Crumbs at the counter, glitter at the mirror.",
+   "color": "#FFB7C5",
+   "accent": "#E06A85",
+   "icon": "ui_mode_merge",
+   "bg": "#FFF0F3"
+  },
+  {
+   "id": "studio",
+   "name": "Dream Studio",
+   "subtitle": "The big makeover finale.",
+   "color": "#E3D4F7",
+   "accent": "#8B6BB1",
+   "icon": "ui_mode_merge",
+   "bg": "#F3EDFC"
+  }
+ ],
+ "levels": [
+  {
+   "id": "tidy_kitchen_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Kitchen Warm-up",
+   "room": "Sunny Kitchen",
+   "par_time": 40,
+   "coach": "Drag each thing to its matching spot.",
+   "config": {
+    "bg": "room_kitchen",
+    "theme": "kitchen",
+    "zones": [
+     {
+      "id": "pantry",
+      "label": "Pantry",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fridge",
+      "label": "Fridge",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "sink",
+      "label": "Sink",
+      "color": "#A9E5D1"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_cereal",
+      "label": "Cereal",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_pasta",
+      "label": "Pasta",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_milk",
+      "label": "Milk",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_cheese",
+      "label": "Cheese",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     }
+    ]
+   },
+   "index": 1,
+   "chapter": "kitchen",
+   "unlock_prev": null,
+   "next": "tidy_kitchen_2"
+  },
+  {
+   "id": "tidy_kitchen_2",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Fridge Fiesta",
+   "room": "Sunny Kitchen",
+   "par_time": 55,
+   "coach": "Three snacks, three homes. Easy peasy.",
+   "config": {
+    "bg": "room_kitchen",
+    "theme": "kitchen",
+    "zones": [
+     {
+      "id": "pantry",
+      "label": "Pantry",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fridge",
+      "label": "Fridge",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_rice",
+      "label": "Rice",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_beans",
+      "label": "Beans",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_crackers",
+      "label": "Crackers",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_yogurt",
+      "label": "Yogurt",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_butter",
+      "label": "Butter",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_juice",
+      "label": "Juice",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_banana",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_strawberry",
+      "label": "Berry",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_orange",
+      "label": "Orange",
+      "zone": "fruit"
+     }
+    ]
+   },
+   "index": 2,
+   "chapter": "kitchen",
+   "unlock_prev": "tidy_kitchen_1",
+   "next": "shelf_1"
+  },
+  {
+   "id": "shelf_1",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Pantry Shuffle",
+   "room": "Kitchen",
+   "par_time": 50,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 4,
+    "cols": 4,
+    "theme": "food",
+    "shelf_name": "Sweet treats",
+    "target_clear": 9,
+    "seed": 31,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "0011",
+     "1200",
+     "2012",
+     "2200"
+    ],
+    "verified_solution_nodes": 4
+   },
+   "index": 3,
+   "chapter": "kitchen",
+   "unlock_prev": "tidy_kitchen_2",
+   "next": "tidy_bedroom_1"
+  },
+  {
+   "id": "tidy_bedroom_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bedroom Blitz",
+   "room": "Dreamy Bedroom",
+   "par_time": 55,
+   "coach": "Flash had a pillow party. Let's tidy!",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     }
+    ]
+   },
+   "index": 4,
+   "chapter": "bedroom",
+   "unlock_prev": "shelf_1",
+   "next": "sand_1"
+  },
+  {
+   "id": "sand_1",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Sock Drawer Dig",
+   "room": "Sock Drawer",
+   "par_time": 50,
+   "coach": "Somebody buried the sock drawer in sand!",
+   "config": {
+    "cols": 6,
+    "rows": 7,
+    "colors": 3,
+    "reveal": "reveal_kairi",
+    "grid": [
+     "112110",
+     "221211",
+     "110111",
+     "101002",
+     "210100",
+     "101221",
+     "010011"
+    ],
+    "bg": "#FFE9B8"
+   },
+   "index": 5,
+   "chapter": "bedroom",
+   "unlock_prev": "tidy_bedroom_1",
+   "next": "tidy_wardrobe_1"
+  },
+  {
+   "id": "tidy_wardrobe_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Wardrobe Whirl",
+   "room": "Dreamy Bedroom",
+   "par_time": 70,
+   "coach": "Sort by kind: tops, bottoms, shoes and extras.",
+   "config": {
+    "bg": "room_wardrobe",
+    "theme": "wardrobe",
+    "zones": [
+     {
+      "id": "tops",
+      "label": "Tops",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "bottoms",
+      "label": "Bottoms",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "shoes",
+      "label": "Shoes",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "accessories",
+      "label": "Accessories",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_sweater",
+      "label": "Sweater",
+      "zone": "tops"
+     },
+     {
+      "art": "item_jacket",
+      "label": "Jacket",
+      "zone": "tops"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_shorts",
+      "label": "Shorts",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_skirt",
+      "label": "Skirt",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_boots",
+      "label": "Boots",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_slippers",
+      "label": "Slippers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_cap",
+      "label": "Cap",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_mittens",
+      "label": "Mittens",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_sunglasses",
+      "label": "Shades",
+      "zone": "accessories"
+     }
+    ]
+   },
+   "index": 6,
+   "chapter": "bedroom",
+   "unlock_prev": "sand_1",
+   "next": "shelf_2"
+  },
+  {
+   "id": "shelf_2",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Bookshelf Boogie",
+   "room": "Study & Entry",
+   "par_time": 65,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "books",
+    "shelf_name": "Story shelf",
+    "target_clear": 12,
+    "seed": 71,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "20211",
+     "20101",
+     "02312",
+     "10203"
+    ],
+    "verified_solution_nodes": 3
+   },
+   "index": 7,
+   "chapter": "study",
+   "unlock_prev": "tidy_wardrobe_1",
+   "next": "clean_helmet"
+  },
+  {
+   "id": "clean_helmet",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Helmet Splash",
+   "room": "Study & Entry",
+   "par_time": 45,
+   "coach": "Rub the mud away with your finger. Foam is a good sign!",
+   "config": {
+    "object_art": "clean_helmet",
+    "object_name": "Helmet",
+    "blob_count": 34,
+    "seed": 81,
+    "target": 0.95,
+    "bg": "#D3EAFF",
+    "blob_kinds": [
+     "mud",
+     "mud",
+     "mud",
+     "leaf"
+    ],
+    "rect": [
+     0.24,
+     0.26,
+     0.52,
+     0.46
+    ]
+   },
+   "index": 8,
+   "chapter": "study",
+   "unlock_prev": "shelf_2",
+   "next": "tidy_desk_1"
+  },
+  {
+   "id": "tidy_desk_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Desk Dash",
+   "room": "Study & Entry",
+   "par_time": 70,
+   "coach": "Kairi's study is buried. Find every home.",
+   "config": {
+    "bg": "room_desk",
+    "theme": "desk",
+    "zones": [
+     {
+      "id": "study_books",
+      "label": "Books",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "art",
+      "label": "Art",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "tech",
+      "label": "Tech",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "snacks",
+      "label": "Snacks",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_notebook",
+      "label": "Notebook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_dictionary",
+      "label": "Dictionary",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_sketchpad",
+      "label": "Sketchpad",
+      "zone": "art"
+     },
+     {
+      "art": "item_paints",
+      "label": "Paints",
+      "zone": "art"
+     },
+     {
+      "art": "item_mouse",
+      "label": "Mouse",
+      "zone": "tech"
+     },
+     {
+      "art": "item_charger",
+      "label": "Charger",
+      "zone": "tech"
+     },
+     {
+      "art": "item_headphones",
+      "label": "Headphones",
+      "zone": "tech"
+     },
+     {
+      "art": "item_cookie",
+      "label": "Cookie",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_granola",
+      "label": "Granola",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_cracker_snack",
+      "label": "Crackers",
+      "zone": "snacks"
+     }
+    ]
+   },
+   "index": 9,
+   "chapter": "study",
+   "unlock_prev": "clean_helmet",
+   "next": "sand_2"
+  },
+  {
+   "id": "sand_2",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Bubble Hideout",
+   "room": "Bubble Hideout",
+   "par_time": 60,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 7,
+    "rows": 8,
+    "colors": 4,
+    "reveal": "reveal_yoongi",
+    "grid": [
+     "2120330",
+     "2131133",
+     "2011313",
+     "0301032",
+     "2023120",
+     "1310303",
+     "1220100",
+     "3003210"
+    ],
+    "bg": "#D3EAFF"
+   },
+   "index": 10,
+   "chapter": "bathroom",
+   "unlock_prev": "tidy_desk_1",
+   "next": "tidy_bathroom_1"
+  },
+  {
+   "id": "tidy_bathroom_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bathroom Bubbles",
+   "room": "Bubble Bathroom",
+   "par_time": 75,
+   "coach": "Bubbles everywhere! Tidy by where each thing lives.",
+   "config": {
+    "bg": "room_bathroom",
+    "theme": "bathroom",
+    "zones": [
+     {
+      "id": "bath",
+      "label": "Bathtub",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "vanity",
+      "label": "Vanity",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "cabinet",
+      "label": "Cabinet",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_brush",
+      "label": "Scrub Brush",
+      "zone": "bath"
+     },
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_soap",
+      "label": "Soap",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_bathmat",
+      "label": "Bath Mat",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_loofah",
+      "label": "Loofah",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_lotion",
+      "label": "Lotion",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_comb",
+      "label": "Comb",
+      "zone": "cabinet"
+     }
+    ]
+   },
+   "index": 11,
+   "chapter": "bathroom",
+   "unlock_prev": "sand_2",
+   "next": "clean_bathroom"
+  },
+  {
+   "id": "clean_bathroom",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Sparkle Bathroom",
+   "room": "Bubble Bathroom",
+   "par_time": 55,
+   "coach": "Scrub every soap cloud until the room sparkles.",
+   "config": {
+    "object_art": "clean_bathroom",
+    "object_name": "Bathtub",
+    "blob_count": 42,
+    "seed": 97,
+    "target": 0.95,
+    "bg": "#FFE0C7",
+    "blob_kinds": [
+     "soap",
+     "soap",
+     "dust",
+     "mud"
+    ],
+    "rect": [
+     0.2,
+     0.27,
+     0.6,
+     0.48
+    ]
+   },
+   "index": 12,
+   "chapter": "bathroom",
+   "unlock_prev": "tidy_bathroom_1",
+   "next": "tidy_storeroom_1"
+  },
+  {
+   "id": "tidy_storeroom_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Storeroom Scramble",
+   "room": "Storeroom & Yard",
+   "par_time": 90,
+   "coach": "Five boxes, fifteen things. You've got this!",
+   "config": {
+    "bg": "room_storeroom",
+    "theme": "storeroom",
+    "zones": [
+     {
+      "id": "holiday",
+      "label": "Holiday",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "garden",
+      "label": "Garden",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "keepsakes",
+      "label": "Keepsakes",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_ornaments",
+      "label": "Ornaments",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_lights",
+      "label": "Fairy Lights",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_wrapping",
+      "label": "Wrapping",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_hammer",
+      "label": "Hammer",
+      "zone": "tools"
+     },
+     {
+      "art": "item_tape",
+      "label": "Tape",
+      "zone": "tools"
+     },
+     {
+      "art": "item_screws",
+      "label": "Screws",
+      "zone": "tools"
+     },
+     {
+      "art": "item_detergent",
+      "label": "Detergent",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_duster",
+      "label": "Duster",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_bucket",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_seeds",
+      "label": "Seeds",
+      "zone": "garden"
+     },
+     {
+      "art": "item_trowel",
+      "label": "Trowel",
+      "zone": "garden"
+     },
+     {
+      "art": "item_gloves",
+      "label": "Gloves",
+      "zone": "garden"
+     },
+     {
+      "art": "item_photos",
+      "label": "Photos",
+      "zone": "keepsakes"
+     },
+     {
+      "art": "item_trophy",
+      "label": "Trophy",
+      "zone": "keepsakes"
+     },
+     {
+      "art": "item_letter",
+      "label": "Letters",
+      "zone": "keepsakes"
+     }
+    ]
+   },
+   "index": 13,
+   "chapter": "storeroom",
+   "unlock_prev": "clean_bathroom",
+   "next": "sand_3"
+  },
+  {
+   "id": "sand_3",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Storeroom Secrets",
+   "room": "Storeroom",
+   "par_time": 65,
+   "coach": "Bigger sand piles, four colours. Keep digging!",
+   "config": {
+    "cols": 7,
+    "rows": 9,
+    "colors": 4,
+    "reveal": "reveal_gem",
+    "grid": [
+     "2301332",
+     "0201101",
+     "1233130",
+     "0223313",
+     "1011101",
+     "2033232",
+     "0200030",
+     "0100201",
+     "3103330"
+    ],
+    "bg": "#FFE0C7"
+   },
+   "index": 14,
+   "chapter": "storeroom",
+   "unlock_prev": "tidy_storeroom_1",
+   "next": "tidy_yard_1"
+  },
+  {
+   "id": "tidy_yard_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Service Yard Shuffle",
+   "room": "Storeroom & Yard",
+   "par_time": 95,
+   "coach": "Sort the yard: green things, tools, suds and bins.",
+   "config": {
+    "bg": "room_yard",
+    "theme": "yard",
+    "zones": [
+     {
+      "id": "plants",
+      "label": "Plants",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "bins",
+      "label": "Recycling",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_wateringcan",
+      "label": "Watering Can",
+      "zone": "plants"
+     },
+     {
+      "art": "item_fernpot",
+      "label": "Fern Pot",
+      "zone": "plants"
+     },
+     {
+      "art": "item_cactus",
+      "label": "Cactus",
+      "zone": "plants"
+     },
+     {
+      "art": "item_fertilizer",
+      "label": "Plant Food",
+      "zone": "plants"
+     },
+     {
+      "art": "item_rake",
+      "label": "Rake",
+      "zone": "tools"
+     },
+     {
+      "art": "item_hose",
+      "label": "Hose",
+      "zone": "tools"
+     },
+     {
+      "art": "item_trowel_yard",
+      "label": "Trowel",
+      "zone": "tools"
+     },
+     {
+      "art": "item_gloves_yard",
+      "label": "Gloves",
+      "zone": "tools"
+     },
+     {
+      "art": "item_bucket_yard",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_broom",
+      "label": "Broom",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_dustpan",
+      "label": "Dustpan",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_scrubbie",
+      "label": "Scrubbie",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_bottle",
+      "label": "Bottle",
+      "zone": "bins"
+     },
+     {
+      "art": "item_cardboard",
+      "label": "Cardboard",
+      "zone": "bins"
+     },
+     {
+      "art": "item_can",
+      "label": "Can",
+      "zone": "bins"
+     },
+     {
+      "art": "item_paper",
+      "label": "Paper",
+      "zone": "bins"
+     }
+    ]
+   },
+   "index": 15,
+   "chapter": "storeroom",
+   "unlock_prev": "sand_3",
+   "next": "shelf_3"
+  },
+  {
+   "id": "shelf_3",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Vanity Shelf",
+   "room": "Café & Vanity",
+   "par_time": 70,
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "cosmetics",
+    "shelf_name": "Glow-up shelf",
+    "target_clear": 12,
+    "seed": 161,
+    "types": [
+     {
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
+     },
+     {
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
+     },
+     {
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
+     },
+     {
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
+     }
+    ],
+    "grid": [
+     "23231",
+     "30311",
+     "32300",
+     "23130"
+    ],
+    "verified_solution_nodes": 4
+   },
+   "index": 16,
+   "chapter": "cafe",
+   "unlock_prev": "tidy_yard_1",
+   "next": "tidy_cafe_1"
+  },
+  {
+   "id": "tidy_cafe_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Café Closing",
+   "room": "Café & Vanity",
+   "par_time": 110,
+   "coach": "Twenty things before the café opens. One at a time!",
+   "config": {
+    "bg": "room_cafe",
+    "theme": "cafe",
+    "zones": [
+     {
+      "id": "cups",
+      "label": "Cups",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee Bar",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "cafe_bins",
+      "label": "Recycling",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_latte",
+      "label": "Latte",
+      "zone": "cups"
+     },
+     {
+      "art": "item_cappuccino",
+      "label": "Cappuccino",
+      "zone": "cups"
+     },
+     {
+      "art": "item_teacup",
+      "label": "Teacup",
+      "zone": "cups"
+     },
+     {
+      "art": "item_glass",
+      "label": "Glass",
+      "zone": "cups"
+     },
+     {
+      "art": "item_croissant",
+      "label": "Croissant",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_muffin",
+      "label": "Muffin",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_bagel",
+      "label": "Bagel",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_tart",
+      "label": "Tart",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_banana_cafe",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_lemon",
+      "label": "Lemon",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_berries",
+      "label": "Berries",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_peach",
+      "label": "Peach",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_coffee_beans",
+      "label": "Coffee Beans",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_grinder",
+      "label": "Grinder",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_syrup",
+      "label": "Syrup",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_cocoa",
+      "label": "Cocoa",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_napkin",
+      "label": "Napkins",
+      "zone": "cafe_bins"
+     },
+     {
+      "art": "item_straw",
+      "label": "Straws",
+      "zone": "cafe_bins"
+     },
+     {
+      "art": "item_lid",
+      "label": "Cup Lids",
+      "zone": "cafe_bins"
+     },
+     {
+      "art": "item_takeawaybox",
+      "label": "Takeaway Box",
+      "zone": "cafe_bins"
+     }
+    ]
+   },
+   "index": 17,
+   "chapter": "cafe",
+   "unlock_prev": "shelf_3",
+   "next": "tidy_vanity_1"
+  },
+  {
+   "id": "tidy_vanity_1",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Vanity Vanity",
+   "room": "Café & Vanity",
+   "par_time": 115,
+   "coach": "Glitter, creams and curls. Sort them all by type.",
+   "config": {
+    "bg": "room_vanity",
+    "theme": "vanity",
+    "zones": [
+     {
+      "id": "makeup",
+      "label": "Makeup",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "hair",
+      "label": "Hair",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "skincare",
+      "label": "Skincare",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "nails",
+      "label": "Nails",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "perfume",
+      "label": "Perfume",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_lipstick",
+      "label": "Lipstick",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_blush",
+      "label": "Blush",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_eyeshadow",
+      "label": "Eyeshadow",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_mascara",
+      "label": "Mascara",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_hairbrush",
+      "label": "Hairbrush",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairpins",
+      "label": "Hair Pins",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairdryer",
+      "label": "Hairdryer",
+      "zone": "hair"
+     },
+     {
+      "art": "item_facemask",
+      "label": "Face Mask",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_serum",
+      "label": "Serum",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_moisturizer",
+      "label": "Moisturizer",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_sunscreen",
+      "label": "Sunscreen",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_nailpolish",
+      "label": "Nail Polish",
+      "zone": "nails"
+     },
+     {
+      "art": "item_nailfile",
+      "label": "Nail File",
+      "zone": "nails"
+     },
+     {
+      "art": "item_clippers",
+      "label": "Clippers",
+      "zone": "nails"
+     },
+     {
+      "art": "item_perfume",
+      "label": "Perfume",
+      "zone": "perfume"
+     },
+     {
+      "art": "item_bodymist",
+      "label": "Body Mist",
+      "zone": "perfume"
+     },
+     {
+      "art": "item_candle",
+      "label": "Candle",
+      "zone": "perfume"
+     },
+     {
+      "art": "item_jewelrybox",
+      "label": "Jewelry Box",
+      "zone": "perfume"
+     }
+    ]
+   },
+   "index": 18,
+   "chapter": "cafe",
+   "unlock_prev": "tidy_cafe_1",
+   "next": "sand_4"
+  },
+  {
+   "id": "sand_4",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Café Crunch",
+   "room": "Café Counter",
+   "par_time": 75,
+   "coach": "Five colours now. Look for big groups first.",
+   "config": {
+    "cols": 8,
+    "rows": 9,
+    "colors": 5,
+    "reveal": "reveal_cake",
+    "grid": [
+     "04041324",
+     "24142023",
+     "22022044",
+     "10104330",
+     "03004333",
+     "24413144",
+     "01311130",
+     "43033404",
+     "34323410"
+    ],
+    "bg": "#FFD7DE"
+   },
+   "index": 19,
+   "chapter": "studio",
+   "unlock_prev": "tidy_vanity_1",
+   "next": "merge_studio_1"
+  },
+  {
+   "id": "merge_studio_1",
+   "mode": "merge",
+   "mode_name": "Merge Room",
+   "title": "Studio Glow-Up",
+   "room": "Dream Studio",
+   "par_time": 0,
+   "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
+   "config": {
+    "cols": 5,
+    "rows": 4,
+    "chapter_name": "Chapter 1 · Cosy Studio",
+    "stages": [
+     "merge_studio_0",
+     "merge_studio_1",
+     "merge_studio_2",
+     "merge_studio_3"
+    ],
+    "stage_names": [
+     "Empty Room",
+     "Warm Glow",
+     "Leafy Corner",
+     "Cosy Studio"
+    ],
+    "chains": [
+     {
+      "id": "lamp",
+      "name": "Lamp",
+      "color": "#FFE39A",
+      "tiers": [
+       {
+        "name": "Tea Light",
+        "art": "merge_lamp_1"
+       },
+       {
+        "name": "Table Lamp",
+        "art": "merge_lamp_2"
+       },
+       {
+        "name": "Floor Lamp",
+        "art": "merge_lamp_3"
+       }
+      ]
+     },
+     {
+      "id": "plant",
+      "name": "Plant",
+      "color": "#A9E5D1",
+      "tiers": [
+       {
+        "name": "Sprout",
+        "art": "merge_plant_1"
+       },
+       {
+        "name": "Fern",
+        "art": "merge_plant_2"
+       },
+       {
+        "name": "Monstera",
+        "art": "merge_plant_3"
+       }
+      ]
+     },
+     {
+      "id": "cushion",
+      "name": "Cushion",
+      "color": "#FFB7C5",
+      "tiers": [
+       {
+        "name": "Pillow",
+        "art": "merge_cushion_1"
+       },
+       {
+        "name": "Cushion",
+        "art": "merge_cushion_2"
+       },
+       {
+        "name": "Armchair",
+        "art": "merge_cushion_3"
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "chain": "lamp",
+      "tier": 3,
+      "label": "Floor Lamp"
+     },
+     {
+      "chain": "plant",
+      "tier": 3,
+      "label": "Monstera"
+     },
+     {
+      "chain": "cushion",
+      "tier": 3,
+      "label": "Armchair"
+     }
+    ],
+    "start_items": [
+     {
+      "cell": 5,
+      "chain": "lamp",
+      "tier": 1
+     },
+     {
+      "cell": 8,
+      "chain": "plant",
+      "tier": 1
+     },
+     {
+      "cell": 11,
+      "chain": "cushion",
+      "tier": 1
+     },
+     {
+      "cell": 14,
+      "chain": "lamp",
+      "tier": 1
+     }
+    ],
+    "box_cycle": [
+     "plant",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "lamp",
+     "lamp",
+     "plant",
+     "cushion"
+    ]
+   },
+   "index": 20,
+   "chapter": "studio",
+   "unlock_prev": "sand_4",
+   "next": "sand_5"
+  },
+  {
+   "id": "sand_5",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Studio Finale",
+   "room": "Dream Studio",
+   "par_time": 95,
+   "coach": "The big dig! Six colours, one very happy Flash.",
+   "config": {
+    "cols": 9,
+    "rows": 10,
+    "colors": 6,
+    "reveal": "reveal_flash",
+    "grid": [
+     "030445414",
+     "424401515",
+     "222421010",
+     "132150545",
+     "131540234",
+     "351114033",
+     "530202520",
+     "311302511",
+     "553021545",
+     "301212433"
+    ],
+    "bg": "#E3D4F7"
+   },
+   "index": 21,
+   "chapter": "studio",
+   "unlock_prev": "merge_studio_1",
+   "next": null
+  }
+ ],
+ "daily_pools": [
+  {
+   "theme": "kitchen",
+   "name": "Kitchen Dash",
+   "bg": "room_kitchen",
+   "zones": [
+    {
+     "id": "pantry",
+     "label": "Pantry",
+     "color": "#FFE39A"
+    },
+    {
+     "id": "fridge",
+     "label": "Fridge",
+     "color": "#B9DFFF"
+    },
+    {
+     "id": "sink",
+     "label": "Sink",
+     "color": "#A9E5D1"
+    },
+    {
+     "id": "fruit",
+     "label": "Fruit Bowl",
+     "color": "#FFD0B3"
+    }
+   ],
+   "items": [
+    {
+     "art": "item_cereal",
+     "label": "Cereal",
+     "zone": "pantry"
+    },
+    {
+     "art": "item_pasta",
+     "label": "Pasta",
+     "zone": "pantry"
+    },
+    {
+     "art": "item_rice",
+     "label": "Rice",
+     "zone": "pantry"
+    },
+    {
+     "art": "item_milk",
+     "label": "Milk",
+     "zone": "fridge"
+    },
+    {
+     "art": "item_cheese",
+     "label": "Cheese",
+     "zone": "fridge"
+    },
+    {
+     "art": "item_yogurt",
+     "label": "Yogurt",
+     "zone": "fridge"
+    },
+    {
+     "art": "item_juice",
+     "label": "Juice",
+     "zone": "fridge"
+    },
+    {
+     "art": "item_mug",
+     "label": "Mug",
+     "zone": "sink"
+    },
+    {
+     "art": "item_plate",
+     "label": "Plate",
+     "zone": "sink"
+    },
+    {
+     "art": "item_teacup",
+     "label": "Teacup",
+     "zone": "sink"
+    },
+    {
+     "art": "item_banana_cafe",
+     "label": "Banana",
+     "zone": "fruit"
+    },
+    {
+     "art": "item_strawberry",
+     "label": "Berry",
+     "zone": "fruit"
+    },
+    {
+     "art": "item_orange",
+     "label": "Orange",
+     "zone": "fruit"
+    }
+   ]
+  },
+  {
+   "theme": "bedroom",
+   "name": "Bedroom Dash",
+   "bg": "room_bedroom",
+   "zones": [
+    {
+     "id": "toybox",
+     "label": "Toy Box",
+     "color": "#A9E5D1"
+    },
+    {
+     "id": "books",
+     "label": "Bookshelf",
+     "color": "#B9DFFF"
+    },
+    {
+     "id": "laundry",
+     "label": "Laundry",
+     "color": "#D9C4F5"
+    }
+   ],
+   "items": [
+    {
+     "art": "item_teddy",
+     "label": "Teddy",
+     "zone": "toybox"
+    },
+    {
+     "art": "item_blocks",
+     "label": "Blocks",
+     "zone": "toybox"
+    },
+    {
+     "art": "item_ball",
+     "label": "Ball",
+     "zone": "toybox"
+    },
+    {
+     "art": "item_storybook",
+     "label": "Story",
+     "zone": "books"
+    },
+    {
+     "art": "item_comic",
+     "label": "Comic",
+     "zone": "books"
+    },
+    {
+     "art": "item_notebook",
+     "label": "Notebook",
+     "zone": "books"
+    },
+    {
+     "art": "item_sock",
+     "label": "Sock",
+     "zone": "laundry"
+    },
+    {
+     "art": "item_hoodie",
+     "label": "Hoodie",
+     "zone": "laundry"
+    },
+    {
+     "art": "item_scarf",
+     "label": "Scarf",
+     "zone": "laundry"
+    },
+    {
+     "art": "item_slippers",
+     "label": "Slippers",
+     "zone": "laundry"
+    }
+   ]
+  },
+  {
+   "theme": "desk",
+   "name": "Desk Dash",
+   "bg": "room_desk",
+   "zones": [
+    {
+     "id": "study_books",
+     "label": "Books",
+     "color": "#B9DFFF"
+    },
+    {
+     "id": "art",
+     "label": "Art",
+     "color": "#FFD0B3"
+    },
+    {
+     "id": "tech",
+     "label": "Tech",
+     "color": "#A9E5D1"
+    },
+    {
+     "id": "snacks",
+     "label": "Snacks",
+     "color": "#FFE39A"
+    }
+   ],
+   "items": [
+    {
+     "art": "item_textbook",
+     "label": "Textbook",
+     "zone": "study_books"
+    },
+    {
+     "art": "item_notebook",
+     "label": "Notebook",
+     "zone": "study_books"
+    },
+    {
+     "art": "item_dictionary",
+     "label": "Dictionary",
+     "zone": "study_books"
+    },
+    {
+     "art": "item_pencils",
+     "label": "Pencils",
+     "zone": "art"
+    },
+    {
+     "art": "item_sketchpad",
+     "label": "Sketchpad",
+     "zone": "art"
+    },
+    {
+     "art": "item_paints",
+     "label": "Paints",
+     "zone": "art"
+    },
+    {
+     "art": "item_mouse",
+     "label": "Mouse",
+     "zone": "tech"
+    },
+    {
+     "art": "item_charger",
+     "label": "Charger",
+     "zone": "tech"
+    },
+    {
+     "art": "item_headphones",
+     "label": "Headphones",
+     "zone": "tech"
+    },
+    {
+     "art": "item_cookie",
+     "label": "Cookie",
+     "zone": "snacks"
+    },
+    {
+     "art": "item_granola",
+     "label": "Granola",
+     "zone": "snacks"
+    },
+    {
+     "art": "item_cracker_snack",
+     "label": "Crackers",
+     "zone": "snacks"
+    }
+   ]
+  },
+  {
+   "theme": "vanity",
+   "name": "Vanity Dash",
+   "bg": "room_vanity",
+   "zones": [
+    {
+     "id": "makeup",
+     "label": "Makeup",
+     "color": "#FFB7C5"
+    },
+    {
+     "id": "hair",
+     "label": "Hair",
+     "color": "#D9C4F5"
+    },
+    {
+     "id": "skincare",
+     "label": "Skincare",
+     "color": "#A9E5D1"
+    },
+    {
+     "id": "nails",
+     "label": "Nails",
+     "color": "#B9DFFF"
+    },
+    {
+     "id": "perfume",
+     "label": "Perfume",
+     "color": "#FFE39A"
+    }
+   ],
+   "items": [
+    {
+     "art": "item_lipstick",
+     "label": "Lipstick",
+     "zone": "makeup"
+    },
+    {
+     "art": "item_blush",
+     "label": "Blush",
+     "zone": "makeup"
+    },
+    {
+     "art": "item_mascara",
+     "label": "Mascara",
+     "zone": "makeup"
+    },
+    {
+     "art": "item_hairbrush",
+     "label": "Hairbrush",
+     "zone": "hair"
+    },
+    {
+     "art": "item_hairpins",
+     "label": "Hair Pins",
+     "zone": "hair"
+    },
+    {
+     "art": "item_hairdryer",
+     "label": "Hairdryer",
+     "zone": "hair"
+    },
+    {
+     "art": "item_facemask",
+     "label": "Face Mask",
+     "zone": "skincare"
+    },
+    {
+     "art": "item_serum",
+     "label": "Serum",
+     "zone": "skincare"
+    },
+    {
+     "art": "item_moisturizer",
+     "label": "Moisturizer",
+     "zone": "skincare"
+    },
+    {
+     "art": "item_nailpolish",
+     "label": "Nail Polish",
+     "zone": "nails"
+    },
+    {
+     "art": "item_nailfile",
+     "label": "Nail File",
+     "zone": "nails"
+    },
+    {
+     "art": "item_clippers",
+     "label": "Clippers",
+     "zone": "nails"
+    },
+    {
+     "art": "item_perfume",
+     "label": "Perfume",
+     "zone": "perfume"
+    },
+    {
+     "art": "item_bodymist",
+     "label": "Body Mist",
+     "zone": "perfume"
+    },
+    {
+     "art": "item_candle",
+     "label": "Candle",
+     "zone": "perfume"
+    }
+   ]
+  }
+ ],
+ "star_rules": {
+  "base": 1,
+  "no_hint_bonus": 1,
+  "third_star_timer_on": "finish within par_time",
+  "third_star_timer_off": "no hints"
+ },
+ "milestone_content": {
+  "tidy": 10,
+  "sand": 5,
+  "shelf": 3,
+  "clean": 2,
+  "merge_chapters": 1,
+  "total_levels": 21
+ }
+}

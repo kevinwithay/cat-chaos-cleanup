@@ -1,0 +1,150 @@
+extends Control
+## Settings overlay: sound, music, haptics, optional challenge timer, left-hand layout, auto-update check.
+
+signal closed
+
+const ROWS := [
+	["sound", "ui_sound", "Sound", "Snaps, pops, sparkles and meows", "#7FE3C0"],
+	["music", "ui_music", "Music", "Cosy looping background tune", "#B79BFF"],
+	["haptics", "ui_haptics", "Haptics", "Gentle little vibration ticks", "#FFB98A"],
+	["challenge_timer", "ui_timer", "Challenge timer", "Optional: beat the time for the 3rd star", "#7CC7FF"],
+	["left_hand", "ui_hand", "Left-hand layout", "Mirror the top buttons (next level)", "#FFD45C"],
+	["update_check", "ui_check", "Auto-update check", "Ask GitHub for a newer build on launch", "#B9E8D0"],
+]
+
+func _ready() -> void:
+	position = Vector2.ZERO
+	size = Vector2(UI.W, UI.H)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	z_index = 44
+	var dim := ColorRect.new()
+	dim.color = Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.66)
+	dim.position = Vector2.ZERO
+	dim.size = Vector2(UI.W, UI.H)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+
+	var panel := UI.card(UI.CREAM)
+	panel.position = Vector2(64, 190)
+	panel.size = Vector2(952, 1450)
+	add_child(panel)
+	var title := UI.label("Settings", 64, UI.INK, 700, "Pixel")
+	title.position = Vector2(104, 208)
+	title.size = Vector2(500, 84)
+	add_child(title)
+	var close_btn := UI.icon_button("ui_close", UI.CORAL, 88, 0.56)
+	close_btn.position = Vector2(896, 208)
+	close_btn.pressed.connect(func(): closed.emit())
+	add_child(close_btn)
+
+	for i in ROWS.size():
+		var row: Array = ROWS[i]
+		var key := str(row[0])
+		var col := Color(str(row[4]))
+		var ry := 310.0 + float(i) * 130.0
+		var card := UI.card(col.lerp(UI.VANILLA, 0.72))
+		card.position = Vector2(104, ry)
+		card.size = Vector2(872, 120)
+		card.z_index = 1
+		add_child(card)
+		var icon := UI.icon_rect(str(row[1]), 78)
+		icon.position = Vector2(122, ry + 21)
+		icon.size = Vector2(78, 78)
+		icon.z_index = 2
+		add_child(icon)
+		var tl := UI.label(str(row[2]), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		tl.position = Vector2(216, ry + 14)
+		tl.size = Vector2(600, 48)
+		tl.z_index = 2
+		add_child(tl)
+		var sl := UI.label(str(row[3]), 26, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		sl.position = Vector2(218, ry + 64)
+		sl.size = Vector2(600, 40)
+		sl.z_index = 2
+		add_child(sl)
+		var sw := ToggleSwitch.new()
+		sw.position = Vector2(826, ry + 24)
+		sw.size = Vector2(128, 72)
+		sw.z_index = 3
+		sw.set_on(bool(Game.settings.get(key, true)), false)
+		sw.toggled.connect(_on_toggle.bind(key))
+		add_child(sw)
+
+	# progress summary + manual check
+	var stat_card := UI.card(Color("#D6F6E3"))
+	stat_card.position = Vector2(104, 1096)
+	stat_card.size = Vector2(872, 112)
+	stat_card.z_index = 1
+	add_child(stat_card)
+	var star := UI.icon_rect("ui_star", 64)
+	star.position = Vector2(124, 1120)
+	star.size = Vector2(64, 64)
+	star.z_index = 2
+	add_child(star)
+	var stat_label := UI.label(_stats_text(), 33, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	stat_label.position = Vector2(204, 1122)
+	stat_label.size = Vector2(580, 58)
+	stat_label.z_index = 2
+	add_child(stat_label)
+	var check_btn := UI.button("Check", "", UI.SKY, Vector2(190, 92), 34)
+	check_btn.position = Vector2(772, 1106)
+	check_btn.z_index = 3
+	check_btn.pressed.connect(_on_check_now)
+	add_child(check_btn)
+
+	var reset_btn := UI.button("Reset progress", "ui_restart", Color("#FFD9C2"), Vector2(872, 112), 40, 66)
+	reset_btn.position = Vector2(104, 1224)
+	reset_btn.pressed.connect(_on_reset)
+	add_child(reset_btn)
+	var debug_btn := UI.button("Debug menu", "ui_info", UI.FOG, Vector2(872, 104), 38, 62)
+	debug_btn.position = Vector2(104, 1348)
+	debug_btn.pressed.connect(_on_debug)
+	add_child(debug_btn)
+
+	var f1 := UI.label("Cat Chaos Cleanup  ·  v%s  ·  21 levels" % [Updater.current_version()], 27, UI.INK, 600, "Pixel")
+	f1.position = Vector2(104, 1480)
+	f1.size = Vector2(872, 36)
+	f1.modulate = Color(1, 1, 1, 0.8)
+	add_child(f1)
+	var f2 := UI.label("No accounts, no ads, no analytics. Progress saves on this device only.", 26, UI.DUSTY, 600, "Pixel")
+	f2.position = Vector2(104, 1518)
+	f2.size = Vector2(872, 36)
+	add_child(f2)
+	var f3 := UI.label("The only network use is the auto-update check and download.", 26, UI.DUSTY, 600, "Pixel")
+	f3.position = Vector2(104, 1554)
+	f3.size = Vector2(872, 36)
+	add_child(f3)
+	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
+
+func _stats_text() -> String:
+	var streak := int(Game.daily.get("streak", 0))
+	return "%d / %d  ·  Streak %d" % [Game.total_stars(), Game.max_stars(), streak]
+
+func _on_toggle(on: bool, key: String) -> void:
+	Game.set_setting(key, on)
+	if key == "challenge_timer":
+		UI.toast("3rd star now needs the time!" if on else "Challenge timer off — relax!", "ui_timer")
+	elif key == "left_hand":
+		UI.toast("Top buttons mirror on the next level.", "ui_hand")
+	elif key == "update_check":
+		if on:
+			UI.toast("Checking GitHub for updates...", "ui_restart")
+			Updater.check_for_update(true)
+		else:
+			UI.toast("Auto-update checks are off.", "ui_info")
+	elif key == "haptics" and on:
+		UI.haptic(20)
+
+func _on_check_now() -> void:
+	UI.toast("Checking GitHub for updates...", "ui_restart")
+	Updater.check_for_update(true)
+
+func _on_reset() -> void:
+	var app = UI.app
+	if app != null and app.has_method("confirm_reset_progress"):
+		app.confirm_reset_progress()
+
+func _on_debug() -> void:
+	var app = UI.app
+	if app != null and app.has_method("open_debug_overlay"):
+		app.open_debug_overlay()

@@ -1,0 +1,89 @@
+extends Control
+## How to Play card: one line per mode + star rules.
+
+signal closed
+
+const MODES := [
+	["ui_mode_tidy", "Tidy Sort", "Drag each thing to its matching home.", "#FFE7A8"],
+	["ui_mode_sand", "Sand Block", "Tap 3+ matching sand blocks to dig up the surprise.", "#B9F2E2"],
+	["ui_mode_shelf", "Shelf Sort", "Tap two things to swap them, then line up 3.", "#FFD9C2"],
+	["ui_mode_clean", "Clean Swipe", "Rub the stains with your finger until they sparkle.", "#CFE8FF"],
+	["ui_mode_merge", "Merge Room", "Open the Goodie Box and merge matching pairs to make over the studio.", "#E5D4FF"],
+]
+
+func _ready() -> void:
+	position = Vector2.ZERO
+	size = Vector2(UI.W, UI.H)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	z_index = 44
+	var dim := ColorRect.new()
+	dim.color = Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.66)
+	dim.position = Vector2.ZERO
+	dim.size = Vector2(UI.W, UI.H)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+	var panel := UI.card(UI.CREAM)
+	panel.position = Vector2(70, 250)
+	panel.size = Vector2(940, 1380)
+	add_child(panel)
+	var title := UI.label("How to Play", 62, UI.INK, 700, "Pixel")
+	title.position = Vector2(110, 272)
+	title.size = Vector2(600, 82)
+	add_child(title)
+	var close_btn := UI.icon_button("ui_close", UI.CORAL, 88, 0.56)
+	close_btn.position = Vector2(892, 272)
+	close_btn.pressed.connect(func(): closed.emit())
+	add_child(close_btn)
+
+	var y := 378.0
+	for m in MODES:
+		var card := UI.card(Color(str(m[3])).lerp(UI.VANILLA, 0.32))
+		card.position = Vector2(104, y)
+		card.size = Vector2(872, 130)
+		card.z_index = 1
+		add_child(card)
+		var icon := UI.icon_rect(str(m[0]), 86)
+		icon.position = Vector2(124, y + 22)
+		icon.size = Vector2(86, 86)
+		icon.z_index = 2
+		add_child(icon)
+		var tl := UI.label(str(m[1]), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		tl.position = Vector2(230, y + 14)
+		tl.size = Vector2(700, 48)
+		tl.z_index = 2
+		add_child(tl)
+		var dl := UI.label(str(m[2]), 28, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+		dl.position = Vector2(232, y + 64)
+		dl.size = Vector2(710, 52)
+		dl.z_index = 2
+		dl.modulate = Color(1, 1, 1, 0.84)
+		add_child(dl)
+		y += 142.0
+
+	var note := UI.card(Color("#FFF0B8"))
+	note.position = Vector2(104, y + 6)
+	note.size = Vector2(872, 214)
+	note.z_index = 1
+	add_child(note)
+	var star := UI.icon_rect("ui_star", 62)
+	star.position = Vector2(126, y + 28)
+	star.size = Vector2(62, 62)
+	star.z_index = 2
+	add_child(star)
+	var n1 := UI.label("Stars & chill", 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	n1.position = Vector2(208, y + 22)
+	n1.size = Vector2(600, 48)
+	n1.z_index = 2
+	add_child(n1)
+	var n2 := UI.label("Finish = 1 star  ·  no hints = 2 stars  ·  no hints (or beat the optional Challenge timer) = 3 stars.\nOne finger is all you need. Hints are unlimited, undo is free, and there is no fail timer.", 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	n2.position = Vector2(130, y + 82)
+	n2.size = Vector2(820, 116)
+	n2.z_index = 2
+	add_child(n2)
+	y += 240.0
+
+	var ok := UI.button("Got it!", "ui_check", UI.MINT, Vector2(872, 128), 46, 76)
+	ok.position = Vector2(104, y + 12)
+	add_child(ok)
+	ok.pressed.connect(func(): closed.emit())
+	UI.shift_content(self, UI.v_extra() * 0.5, [dim])

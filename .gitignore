@@ -1,0 +1,12 @@
+# Godot import/cache
+.godot/
+*.translation
+# Local builds (APKs are attached to GitHub Releases, not committed)
+release/*.apk
+release/*.idsig
+release/*.aab
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
+/tmp/
