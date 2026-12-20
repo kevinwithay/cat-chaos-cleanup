@@ -12,7 +12,7 @@ A cosy hi-bit pixel-art tidy-up game for Nora. Three chaotic cats — **Kairi** 
 
 ## 1. How to play (controls)
 
-One thumb, no fail timer, no energy, no paywalls, no forced ads.
+One thumb, a countdown on every challenge, no energy, no paywalls, no forced ads.
 
 | Action | Touch |
 |---|---|

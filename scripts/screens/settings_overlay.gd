@@ -1,5 +1,5 @@
 extends Control
-## Settings overlay: sound, music, haptics, optional challenge timer, left-hand layout, auto-update check.
+## Settings overlay: sound, music, haptics, timed-challenges info (always on), left-hand layout, auto-update check.
 
 signal closed
 
