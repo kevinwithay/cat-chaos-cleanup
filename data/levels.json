@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "milestone": 0,
  "title": "Cat Chaos Cleanup",
- "generated_at": "2026-12-20T11:55:31+08:00",
+ "generated_at": "2026-12-20T12:52:25+08:00",
  "chapters": [
   {
    "id": "kitchen",
@@ -75,7 +75,7 @@
    "mode_name": "Tidy Sort",
    "title": "Kitchen Warm-up",
    "room": "Sunny Kitchen",
-   "par_time": 40,
+   "par_time": 24,
    "coach": "Drag each thing to its matching spot.",
    "config": {
     "bg": "room_kitchen",
@@ -133,7 +133,8 @@
    "index": 1,
    "chapter": "kitchen",
    "unlock_prev": null,
-   "next": "tidy_kitchen_2"
+   "next": "tidy_kitchen_2",
+   "time_limit": 34
   },
   {
    "id": "tidy_kitchen_2",
@@ -141,7 +142,7 @@
    "mode_name": "Tidy Sort",
    "title": "Fridge Fiesta",
    "room": "Sunny Kitchen",
-   "par_time": 55,
+   "par_time": 32,
    "coach": "Three snacks, three homes. Easy peasy.",
    "config": {
     "bg": "room_kitchen",
@@ -214,7 +215,8 @@
    "index": 2,
    "chapter": "kitchen",
    "unlock_prev": "tidy_kitchen_1",
-   "next": "shelf_1"
+   "next": "shelf_1",
+   "time_limit": 44
   },
   {
    "id": "shelf_1",
@@ -222,7 +224,7 @@
    "mode_name": "Shelf Sort",
    "title": "Pantry Shuffle",
    "room": "Kitchen",
-   "par_time": 50,
+   "par_time": 34,
    "coach": "Tap two goodies to swap them. Line up 3!",
    "config": {
     "rows": 4,
@@ -268,7 +270,8 @@
    "index": 3,
    "chapter": "kitchen",
    "unlock_prev": "tidy_kitchen_2",
-   "next": "tidy_bedroom_1"
+   "next": "tidy_bedroom_1",
+   "time_limit": 48
   },
   {
    "id": "tidy_bedroom_1",
@@ -276,7 +279,7 @@
    "mode_name": "Tidy Sort",
    "title": "Bedroom Blitz",
    "room": "Dreamy Bedroom",
-   "par_time": 55,
+   "par_time": 28,
    "coach": "Flash had a pillow party. Let's tidy!",
    "config": {
     "bg": "room_bedroom",
@@ -344,7 +347,8 @@
    "index": 4,
    "chapter": "bedroom",
    "unlock_prev": "shelf_1",
-   "next": "sand_1"
+   "next": "sand_1",
+   "time_limit": 40
   },
   {
    "id": "sand_1",
@@ -352,7 +356,7 @@
    "mode_name": "Sand Block",
    "title": "Sock Drawer Dig",
    "room": "Sock Drawer",
-   "par_time": 50,
+   "par_time": 32,
    "coach": "Somebody buried the sock drawer in sand!",
    "config": {
     "cols": 6,
@@ -373,7 +377,8 @@
    "index": 5,
    "chapter": "bedroom",
    "unlock_prev": "tidy_bedroom_1",
-   "next": "tidy_wardrobe_1"
+   "next": "tidy_wardrobe_1",
+   "time_limit": 45
   },
   {
    "id": "tidy_wardrobe_1",
@@ -381,7 +386,7 @@
    "mode_name": "Tidy Sort",
    "title": "Wardrobe Whirl",
    "room": "Dreamy Bedroom",
-   "par_time": 70,
+   "par_time": 40,
    "coach": "Sort by kind: tops, bottoms, shoes and extras.",
    "config": {
     "bg": "room_wardrobe",
@@ -474,7 +479,8 @@
    "index": 6,
    "chapter": "bedroom",
    "unlock_prev": "sand_1",
-   "next": "shelf_2"
+   "next": "shelf_2",
+   "time_limit": 55
   },
   {
    "id": "shelf_2",
@@ -482,7 +488,7 @@
    "mode_name": "Shelf Sort",
    "title": "Bookshelf Boogie",
    "room": "Study & Entry",
-   "par_time": 65,
+   "par_time": 44,
    "coach": "Swap any two books. Three in a row tidy away!",
    "config": {
     "rows": 4,
@@ -528,7 +534,8 @@
    "index": 7,
    "chapter": "study",
    "unlock_prev": "tidy_wardrobe_1",
-   "next": "clean_helmet"
+   "next": "clean_helmet",
+   "time_limit": 60
   },
   {
    "id": "clean_helmet",
@@ -536,7 +543,7 @@
    "mode_name": "Clean Swipe",
    "title": "Helmet Splash",
    "room": "Study & Entry",
-   "par_time": 45,
+   "par_time": 30,
    "coach": "Rub the mud away with your finger. Foam is a good sign!",
    "config": {
     "object_art": "clean_helmet",
@@ -561,7 +568,8 @@
    "index": 8,
    "chapter": "study",
    "unlock_prev": "shelf_2",
-   "next": "tidy_desk_1"
+   "next": "tidy_desk_1",
+   "time_limit": 42
   },
   {
    "id": "tidy_desk_1",
@@ -569,7 +577,7 @@
    "mode_name": "Tidy Sort",
    "title": "Desk Dash",
    "room": "Study & Entry",
-   "par_time": 70,
+   "par_time": 40,
    "coach": "Kairi's study is buried. Find every home.",
    "config": {
     "bg": "room_desk",
@@ -662,7 +670,8 @@
    "index": 9,
    "chapter": "study",
    "unlock_prev": "clean_helmet",
-   "next": "sand_2"
+   "next": "sand_2",
+   "time_limit": 55
   },
   {
    "id": "sand_2",
@@ -670,7 +679,7 @@
    "mode_name": "Sand Block",
    "title": "Bubble Hideout",
    "room": "Bubble Hideout",
-   "par_time": 60,
+   "par_time": 44,
    "coach": "Tap 3+ touching blocks of the same colour to dig.",
    "config": {
     "cols": 7,
@@ -692,7 +701,8 @@
    "index": 10,
    "chapter": "bathroom",
    "unlock_prev": "tidy_desk_1",
-   "next": "tidy_bathroom_1"
+   "next": "tidy_bathroom_1",
+   "time_limit": 60
   },
   {
    "id": "tidy_bathroom_1",
@@ -700,7 +710,7 @@
    "mode_name": "Tidy Sort",
    "title": "Bathroom Bubbles",
    "room": "Bubble Bathroom",
-   "par_time": 75,
+   "par_time": 40,
    "coach": "Bubbles everywhere! Tidy by where each thing lives.",
    "config": {
     "bg": "room_bathroom",
@@ -793,7 +803,8 @@
    "index": 11,
    "chapter": "bathroom",
    "unlock_prev": "sand_2",
-   "next": "clean_bathroom"
+   "next": "clean_bathroom",
+   "time_limit": 55
   },
   {
    "id": "clean_bathroom",
@@ -801,7 +812,7 @@
    "mode_name": "Clean Swipe",
    "title": "Sparkle Bathroom",
    "room": "Bubble Bathroom",
-   "par_time": 55,
+   "par_time": 38,
    "coach": "Scrub every soap cloud until the room sparkles.",
    "config": {
     "object_art": "clean_bathroom",
@@ -826,7 +837,8 @@
    "index": 12,
    "chapter": "bathroom",
    "unlock_prev": "tidy_bathroom_1",
-   "next": "tidy_storeroom_1"
+   "next": "tidy_storeroom_1",
+   "time_limit": 52
   },
   {
    "id": "tidy_storeroom_1",
@@ -834,7 +846,7 @@
    "mode_name": "Tidy Sort",
    "title": "Storeroom Scramble",
    "room": "Storeroom & Yard",
-   "par_time": 90,
+   "par_time": 48,
    "coach": "Five boxes, fifteen things. You've got this!",
    "config": {
     "bg": "room_storeroom",
@@ -947,7 +959,8 @@
    "index": 13,
    "chapter": "storeroom",
    "unlock_prev": "clean_bathroom",
-   "next": "sand_3"
+   "next": "sand_3",
+   "time_limit": 65
   },
   {
    "id": "sand_3",
@@ -955,7 +968,7 @@
    "mode_name": "Sand Block",
    "title": "Storeroom Secrets",
    "room": "Storeroom",
-   "par_time": 65,
+   "par_time": 55,
    "coach": "Bigger sand piles, four colours. Keep digging!",
    "config": {
     "cols": 7,
@@ -978,7 +991,8 @@
    "index": 14,
    "chapter": "storeroom",
    "unlock_prev": "tidy_storeroom_1",
-   "next": "tidy_yard_1"
+   "next": "tidy_yard_1",
+   "time_limit": 75
   },
   {
    "id": "tidy_yard_1",
@@ -986,7 +1000,7 @@
    "mode_name": "Tidy Sort",
    "title": "Service Yard Shuffle",
    "room": "Storeroom & Yard",
-   "par_time": 95,
+   "par_time": 52,
    "coach": "Sort the yard: green things, tools, suds and bins.",
    "config": {
     "bg": "room_yard",
@@ -1099,7 +1113,8 @@
    "index": 15,
    "chapter": "storeroom",
    "unlock_prev": "sand_3",
-   "next": "shelf_3"
+   "next": "shelf_3",
+   "time_limit": 70
   },
   {
    "id": "shelf_3",
@@ -1107,7 +1122,7 @@
    "mode_name": "Shelf Sort",
    "title": "Vanity Shelf",
    "room": "Café & Vanity",
-   "par_time": 70,
+   "par_time": 48,
    "coach": "Lipsticks, perfume, powder, polish — match 3!",
    "config": {
     "rows": 4,
@@ -1153,7 +1168,8 @@
    "index": 16,
    "chapter": "cafe",
    "unlock_prev": "tidy_yard_1",
-   "next": "tidy_cafe_1"
+   "next": "tidy_cafe_1",
+   "time_limit": 65
   },
   {
    "id": "tidy_cafe_1",
@@ -1161,7 +1177,7 @@
    "mode_name": "Tidy Sort",
    "title": "Café Closing",
    "room": "Café & Vanity",
-   "par_time": 110,
+   "par_time": 64,
    "coach": "Twenty things before the café opens. One at a time!",
    "config": {
     "bg": "room_cafe",
@@ -1299,7 +1315,8 @@
    "index": 17,
    "chapter": "cafe",
    "unlock_prev": "shelf_3",
-   "next": "tidy_vanity_1"
+   "next": "tidy_vanity_1",
+   "time_limit": 85
   },
   {
    "id": "tidy_vanity_1",
@@ -1307,7 +1324,7 @@
    "mode_name": "Tidy Sort",
    "title": "Vanity Vanity",
    "room": "Café & Vanity",
-   "par_time": 115,
+   "par_time": 58,
    "coach": "Glitter, creams and curls. Sort them all by type.",
    "config": {
     "bg": "room_vanity",
@@ -1435,7 +1452,8 @@
    "index": 18,
    "chapter": "cafe",
    "unlock_prev": "tidy_cafe_1",
-   "next": "sand_4"
+   "next": "sand_4",
+   "time_limit": 78
   },
   {
    "id": "sand_4",
@@ -1443,7 +1461,7 @@
    "mode_name": "Sand Block",
    "title": "Café Crunch",
    "room": "Café Counter",
-   "par_time": 75,
+   "par_time": 66,
    "coach": "Five colours now. Look for big groups first.",
    "config": {
     "cols": 8,
@@ -1466,7 +1484,8 @@
    "index": 19,
    "chapter": "studio",
    "unlock_prev": "tidy_vanity_1",
-   "next": "merge_studio_1"
+   "next": "merge_studio_1",
+   "time_limit": 90
   },
   {
    "id": "merge_studio_1",
@@ -1474,7 +1493,7 @@
    "mode_name": "Merge Room",
    "title": "Studio Glow-Up",
    "room": "Dream Studio",
-   "par_time": 0,
+   "par_time": 85,
    "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
    "config": {
     "cols": 5,
@@ -1608,7 +1627,8 @@
    "index": 20,
    "chapter": "studio",
    "unlock_prev": "sand_4",
-   "next": "sand_5"
+   "next": "sand_5",
+   "time_limit": 120
   },
   {
    "id": "sand_5",
@@ -1616,7 +1636,7 @@
    "mode_name": "Sand Block",
    "title": "Studio Finale",
    "room": "Dream Studio",
-   "par_time": 95,
+   "par_time": 80,
    "coach": "The big dig! Six colours, one very happy Flash.",
    "config": {
     "cols": 9,
@@ -1640,7 +1660,8 @@
    "index": 21,
    "chapter": "studio",
    "unlock_prev": "merge_studio_1",
-   "next": null
+   "next": null,
+   "time_limit": 110
   }
  ],
  "daily_pools": [
@@ -2012,10 +2033,12 @@
   }
  ],
  "star_rules": {
+  "fail": "timer reaches zero before the level is finished",
   "base": 1,
   "no_hint_bonus": 1,
-  "third_star_timer_on": "finish within par_time",
-  "third_star_timer_off": "no hints"
+  "speed_bonus": "finish within par_time",
+  "three_stars": "no hints AND finish within par_time",
+  "pause": "the countdown keeps running under the pause menu; backgrounding the app pauses it"
  },
  "milestone_content": {
   "tidy": 10,

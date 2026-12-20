@@ -95,7 +95,7 @@ func _default_data() -> Dictionary:
 	return {
 		"version": SAVE_VERSION,
 		"stars": {},
-		"settings": {"sound": true, "music": true, "haptics": true, "challenge_timer": false, "left_hand": false, "update_check": true},
+		"settings": {"sound": true, "music": true, "haptics": true, "left_hand": false, "update_check": true},
 		"daily": {"last_completed": "", "streak": 0, "best_streak": 0, "history": {}},
 		"intro_seen": false,
 	}
@@ -342,8 +342,8 @@ func get_daily_challenge(date_str: String = "") -> Dictionary:
 	_shuffle(items, rng)
 	return {
 		"id": "daily_" + d, "mode": "tidy", "mode_name": "Daily Tidy", "title": "Daily Tidy",
-		"room": "Daily Challenge", "par_time": 55,
-		"coach": "Today's surprise tidy from the %s! Drag each thing home." % str(pool["name"]),
+		"room": "Daily Challenge", "par_time": 35, "time_limit": 50,
+		"coach": "Today's surprise tidy from the %s! Beat the clock and drag each thing home." % str(pool["name"]),
 		"index": 0, "chapter": "daily", "is_daily": true, "daily_date": d,
 		"daily_pool": str(pool["name"]), "next": "",
 		"config": {"bg": str(pool["bg"]), "theme": str(pool["theme"]), "zones": zones, "items": items},

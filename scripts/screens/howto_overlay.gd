@@ -70,12 +70,12 @@ func _ready() -> void:
 	star.size = Vector2(62, 62)
 	star.z_index = 2
 	add_child(star)
-	var n1 := UI.label("Stars & chill", 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var n1 := UI.label("Stars & the clock", 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
 	n1.position = Vector2(208, y + 22)
 	n1.size = Vector2(600, 48)
 	n1.z_index = 2
 	add_child(n1)
-	var n2 := UI.label("Finish = 1 star  ·  no hints = 2 stars  ·  no hints (or beat the optional Challenge timer) = 3 stars.\nOne finger is all you need. Hints are unlimited, undo is free, and there is no fail timer.", 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	var n2 := UI.label("Every level and Daily Tidy has a countdown. Time runs out = try again, no stars lost.\nFinish = 1 star  ·  no hints = +1 star  ·  beat par time = +1 star. Pausing does not stop the clock; leaving the app does.", 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
 	n2.position = Vector2(130, y + 82)
 	n2.size = Vector2(820, 116)
 	n2.z_index = 2

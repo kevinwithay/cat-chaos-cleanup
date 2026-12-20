@@ -3,10 +3,10 @@
 A cosy hi-bit pixel-art tidy-up game for Nora. Three chaotic cats — **Kairi** (blonde British Shorthair), **Flash** (black tortoiseshell chaos agent) and **Yoongi** (grey tortoiseshell sleepyhead) — wreck each room; Nora tidies it with one thumb.
 
 - **Platform:** Android (portrait), built with Godot 4.8 stable + GDScript, GL Compatibility renderer.
-- **Milestone 0 APK:** [`release/CatChaosCleanup-M0.apk`](release/CatChaosCleanup-M0.apk) (~30 MB, arm64-v8a, signed for sideload testing).
-- **Screenshots:** [`screenshots/`](screenshots) — 26 numbered 1080×1920 captures (desktop 1080×1920 logical + tall 1080×2340 layout verified; Android emulator captures in the handoff notes).
-- **GitHub:** <https://github.com/kevinwithay/cat-chaos-cleanup> (public) with release tag `v0.1.0-m0`.
-- **Playtest status:** Milestone 0 complete and waiting for Kevyn + Nora feedback before the full 100-level / asset-pass build.
+- **Current APK (v0.1.1-m0 Timed Challenges):** [`release/CatChaosCleanup-M0.apk`](release/CatChaosCleanup-M0.apk) (~30 MB, arm64-v8a, signed for sideload testing). First built as Milestone 0 (`v0.1.0-m0`), updated with always-on challenge countdowns.
+- **Screenshots:** [`screenshots/`](screenshots) — 27 numbered 1080×1920 captures, including the countdown HUD and Time’s up screen (desktop 1080×1920 logical + tall 1080×2340 layout in `docs/design/tall_layout/`; Android emulator captures in `docs/design/android/`).
+- **GitHub:** <https://github.com/kevinwithay/cat-chaos-cleanup> (public) with releases `v0.1.1-m0` (current) and `v0.1.0-m0`.
+- **Playtest status:** Milestone 0 complete + Timed Challenges update ready for Nora to play. Full 100-level / asset-pass build waits for her feedback.
 
 ---
 
@@ -24,21 +24,28 @@ One thumb, no fail timer, no energy, no paywalls, no forced ads.
 | Hint (💡) | Top HUD. Unlimited; plays one helpful move. |
 | Undo (↶) | Top HUD. Reverts the last placement / clear / swap / scrub stroke / merge. |
 | Restart (↻) | Top HUD. Asks before restarting; stars are safe. |
-| Pause | Top-left button or Android Back. Resume / Restart / Settings / Quit to Map / Debug. |
+| Pause | Top-left button or Android Back. Resume / Restart / Settings / Quit to Map / Debug. The countdown keeps running while Pause is open, so pausing is not a free break. |
 | Settings | Menu gear or pause → Settings. |
+
+**Timed challenges (v0.1.1-m0)**
+
+- **Every level and Daily Tidy starts with a countdown.** The HUD shows `time left · progress`; the title line shows the 3★ par time. Time limits are tuned to keep it challenging: Tidy Sort 34–85s (6–20 items), Sand Block 45–110s, Shelf Sort 48–65s, Clean Swipe 42/52s, Merge Room 120s, Daily Tidy 50s. Times live in `data/levels.json` (`time_limit`, `par_time`).
+- **Run out of time and the round ends:** a gentle **Time’s up!** screen gives **Try Again** or **Map**. No stars are awarded for that attempt, and your saved best stars are never removed.
+- **The clock keeps running while Pause (or Settings/Debug opened from Pause) is on screen.** Leaving the app with Home/backgrounding pauses the clock along with the game.
+- **Last 10 seconds:** the countdown text turns coral and ticks each second.
 
 **Stars**
 
-- **1★** finish the level.
-- **2★** finish without using any hints.
-- **3★** finish without hints — or turn on **Settings → Challenge timer** and finish within the level's par time. The timer never causes a fail; it only gates the third star. Default is OFF.
-- Daily Tidy stars are recorded per date; repeats never lower your best.
+- **1★** finish before the countdown reaches zero.
+- **2★** finish before time runs out without using any hints.
+- **3★** finish before time runs out, with no hints, **and** within the level's par time.
+- Daily Tidy stars are recorded per date; repeats never lower your best. A timeout awards nothing and never lowers your best.
 
 **Daily Tidy Challenge** — seeded from the date, 3 rooms from a theme pool and 9 surprise items. Completing it on consecutive days grows a streak (`last_completed`, `streak`, `best_streak`, last 90 days of history).
 
 **Debug menu** (Settings → Debug menu, or Pause → Debug menu): Skip current level (grants 3★ and opens the win screen), Unlock all levels, Give 3★ to all, Lock all levels. Changes save immediately.
 
-**Settings:** Sound, Music, Haptics, Challenge timer, Left-hand layout (mirrors the top HUD buttons on the next level), Auto-update check, Check now, Reset progress, Debug menu.
+**Settings:** Sound, Music, Haptics, **Timed challenges — always ON (info row, no off switch)**, Left-hand layout (mirrors the top HUD buttons on the next level), Auto-update check, Check now, Reset progress, Debug menu.
 
 ---
 
@@ -50,9 +57,9 @@ One thumb, no fail timer, no energy, no paywalls, no forced ads.
 | Sand Block | 5 | Bedroom 5; Bathroom 10; Storeroom 14; Studio 19, 21 | 6×7 → 9×10 grids, 3 → 6 colours, flood-fill groups of 3+, gravity, procedural sand-sheet cover so the picture stays hidden, magic sweep on deadlock (always finishable), undo, hidden reveal artwork |
 | Shelf Sort | 3 | Kitchen 3; Study 7; Café 16 | 4×4 and 4×5 shelves, 3–4 types (food, books, cosmetics), verify-by-solver generated boards, tap-swap, match-3+, gravity + cascades, auto-shuffle deadlock protection, undo, hint, target count to win |
 | Clean Swipe | 2 | Study 8 (Helmet Splash); Bathroom 12 (Sparkle Bathroom) | 34 / 42 procedural weighted blobs, four grime kinds, brush ring + foam bursts, live % clean, rubber-stamp undo snapshots, magic sponge hint, auto-rinse final 5% |
-| Merge Room | 1 chapter (3 wishes) | Studio 20 | 5×4 board, 3 chains × 3 tiers (lamp, plant, cushion), unlimited Goodie Box (no timers/energy), merge → deliver wishes → 4-stage studio makeover preview, undo, hint, before/after preview reveal |
+| Merge Room | 1 chapter (3 wishes) | Studio 20 | 5×4 board, 3 chains × 3 tiers (lamp, plant, cushion), unlimited Goodie Box (no energy or generator cooldowns; the level countdown still applies), merge → deliver wishes → 4-stage studio makeover preview, undo, hint, before/after preview reveal |
 
-**Total: 21 levels, 7 chapters × 3 nodes, 63 stars.** All 21 levels are reachable and finishable from a fresh save in real order; every mode is reachable from the house map.
+**Total: 21 levels, 7 chapters × 3 nodes, 63 stars.** All 21 levels are reachable and finishable from a fresh save in real order; every mode is reachable from the house map. Every level and Daily Tidy runs on a countdown (`time_limit`) with a faster 3★ par target (`par_time`).
 
 **Flow:** Splash → Main menu → Level map → Play → Win overlay (celebration art, star pops, before/after slider, Next Level / Replay / Map) → next level unlocks → save/load → settings → daily → debug.
 
@@ -138,7 +145,7 @@ Cat Chaos Cleanup/
 │                                    # process_gemini.py, apply_assets.py, build_prompts.py,
 │                                    # build_contact_sheet.py, vector_art.py
 ├─ docs/design/                      # STYLE_GUIDE.md, contact_sheet_M0.png, ASSET_MANIFEST.md
-├─ screenshots/                      # 01–26 numbered captures
+├─ screenshots/                      # 01–27 numbered captures
 └─ release/CatChaosCleanup-M0.apk
 ```
 
@@ -148,8 +155,8 @@ Cat Chaos Cleanup/
 
 ## 6. Verification
 
-- **Headless self-test** — `godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke` → **207 checks passed, 0 failed, 0 script errors** (see `docs/TEST_REPORT.md`): full 21-level progression in true house order with real mode logic, Next Level flow, 3★ each, save/reload, Daily Tidy + streak increment from yesterday, hint + undo path (2★, best stars not lowered), star rule matrix, pause/resume timer freeze, restart confirm, Android back debounce, quit-to-map, settings persistence, left-hand layout build, all 4 debug actions, updater semver + release picker.
-- **Screenshot run** — `godot --path . --resolution 540x960 -- --fresh-save --test-save --no-update-check --autoplay=screens` captured 26 states; 1080×1920 logical, rendered upscaled 2× from 540×960 window. Layout was also captured at 1080×2340 logical (`--resolution 432x936 --autoplay=tall`) to prove the expanded- aspect layout on tall phones.
+- **Headless self-test** — `godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke` → **217 checks passed, 0 failed, 0 script errors** (see `docs/TEST_REPORT.md`): countdown limits loaded, timeout opens Time’s up with zero stars, Try Again starts a fresh countdown, timeout while paused closes Pause and never removes saved best stars; full 21-level progression in true house order with real mode logic under the tightened timers; Next Level flow; 3★ each; save/reload; Daily Tidy + streak; hint + undo (2★); new star matrix (no hints + under par = 3, hint or over par = 2, both = 1, timed out = 0); pause lets the clock run; restart confirm; Android back debounce; quit-to-map; settings persistence; left-hand layout; all debug actions; updater semver + release picker.
+- **Screenshot run** — `godot --path . --resolution 540x960 -- --fresh-save --test-save --no-update-check --autoplay=screens` captured 27 states (including `27_times_up.png`); 1080×1920 logical, upscaled 2× from the 540×960 window. Layout was also captured at 1080×2340 logical (`--resolution 432x936 --autoplay=tall`) for the tall-phone layout.
 - **Android emulator (Pixel 5 AVD, Android 16 / API 36, arm64-v8a, 1080×2340):** release APK installed and launched, full-screen layout fills 1080×2340 with no black bars, real adb touch drag placed Cheese into Fridge, wrong-zone drag bounced back, undo worked, unlimited hints completed the level to a 2★ win overlay, Next Level opened Fridge Fiesta, Home + relaunch resumed cleanly, no fatal/log errors. Android Back opening Pause was verified after adding a 320 ms debounce for the duplicate back notification.
 - **Updater:** release feed + APK flow verified on the emulator with an older-version test build (see `docs/TEST_REPORT.md`).
 

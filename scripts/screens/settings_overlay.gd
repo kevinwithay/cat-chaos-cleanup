@@ -7,7 +7,7 @@ const ROWS := [
 	["sound", "ui_sound", "Sound", "Snaps, pops, sparkles and meows", "#7FE3C0"],
 	["music", "ui_music", "Music", "Cosy looping background tune", "#B79BFF"],
 	["haptics", "ui_haptics", "Haptics", "Gentle little vibration ticks", "#FFB98A"],
-	["challenge_timer", "ui_timer", "Challenge timer", "Optional: beat the time for the 3rd star", "#7CC7FF"],
+	["timed_info", "ui_timer", "Timed challenges", "Every level and Daily Tidy is on the clock", "#7CC7FF"],
 	["left_hand", "ui_hand", "Left-hand layout", "Mirror the top buttons (next level)", "#FFD45C"],
 	["update_check", "ui_check", "Auto-update check", "Ask GitHub for a newer build on launch", "#B9E8D0"],
 ]
@@ -62,13 +62,25 @@ func _ready() -> void:
 		sl.size = Vector2(600, 40)
 		sl.z_index = 2
 		add_child(sl)
-		var sw := ToggleSwitch.new()
-		sw.position = Vector2(826, ry + 24)
-		sw.size = Vector2(128, 72)
-		sw.z_index = 3
-		sw.set_on(bool(Game.settings.get(key, true)), false)
-		sw.toggled.connect(_on_toggle.bind(key))
-		add_child(sw)
+		if key == "timed_info":
+			var badge_card := UI.card(UI.MINT)
+			badge_card.position = Vector2(838, ry + 16)
+			badge_card.size = Vector2(104, 88)
+			badge_card.z_index = 3
+			add_child(badge_card)
+			var badge_lbl := UI.label("ON", 36, UI.INK, 700, "Pixel")
+			badge_lbl.position = Vector2(838, ry + 16)
+			badge_lbl.size = Vector2(104, 82)
+			badge_lbl.z_index = 4
+			add_child(badge_lbl)
+		else:
+			var sw := ToggleSwitch.new()
+			sw.position = Vector2(826, ry + 24)
+			sw.size = Vector2(128, 72)
+			sw.z_index = 3
+			sw.set_on(bool(Game.settings.get(key, true)), false)
+			sw.toggled.connect(_on_toggle.bind(key))
+			add_child(sw)
 
 	# progress summary + manual check
 	var stat_card := UI.card(Color("#D6F6E3"))
@@ -122,9 +134,7 @@ func _stats_text() -> String:
 
 func _on_toggle(on: bool, key: String) -> void:
 	Game.set_setting(key, on)
-	if key == "challenge_timer":
-		UI.toast("3rd star now needs the time!" if on else "Challenge timer off — relax!", "ui_timer")
-	elif key == "left_hand":
+	if key == "left_hand":
 		UI.toast("Top buttons mirror on the next level.", "ui_hand")
 	elif key == "update_check":
 		if on:

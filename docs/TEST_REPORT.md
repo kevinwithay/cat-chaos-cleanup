@@ -105,3 +105,16 @@ Notes / limits:
 - `UpdateOverlay` release notes summary truncates long GitHub markdown to ~300 plain-text characters; full notes live on the GitHub release page.
 - Portrait 1080-wide fixed design; tested 16:9 (1080×1920) and 19.5:9 (1080×2340); other aspect ratios use the same expand+centre logic.
 - No tablet-specific layout, no iOS/desktop packaging (Android-only per brief).
+
+
+## 7. v0.1.1-m0 — Timed Challenges update (20 Dec 2026) — PASS
+
+Kevyn asked for a timer on the challenges "so she can't take her time". Implemented as real countdown deadlines on every level and Daily Tidy, always on.
+
+- **Built:** `release/CatChaosCleanup-M0.apk` · versionName `0.1.1-m0` · versionCode 3 · 31,000,728 bytes · SHA-256 `9f355e3a69d819907e1ee87bf1d1212283d00e4ab9c5d5817b2c5a1064e9ed34` · permissions unchanged (INTERNET, VIBRATE, REQUEST_INSTALL_PACKAGES).
+- **Data timings** (`data/levels.json`): Tidy Sort limits 34/44/40/55/55/55/65/70/85/78s with par 24/32/28/40/40/40/48/52/64/58s; Sand Block 45/60/75/90/110s with par 32/44/55/66/80s; Shelf Sort 48/60/65s with par 34/44/48s; Clean Swipe 42/52s with par 30/38s; Merge Room 120s with par 85s; Daily Tidy 50s with par 35s.
+- **Behaviour:** countdown shown first in the progress bar (`0:34 · Tidied 3 / 8`), title line shows `3★ par 0:24`, last 10 seconds turn coral and tick softly. At zero the round ends with **Time's up!** (Try Again / Map); no stars are awarded and saved best stars are untouched. Stars: 1★ finish, +1 no hints, +1 under par. Pause/Settings/Debug do **not** stop the clock; backgrounding (Home) pauses it. Settings shows **Timed challenges — ON** as a locked info row with no off switch. Help card and Win overlay messages updated.
+- **Headless self-test:** `217 passed, 0 failed`, zero script errors (`SMOKE_OK`). New checks: limits load from data, timeout at zero, Time's up overlay opens, zero stars on timeout, Try Again restarts a fresh countdown, timeout while paused closes Pause and opens Time's up, saved best stars never removed, clock advances under pause, no `challenge_timer` setting exists, new 4-case star matrix, all 21 levels still cleared under the tightened limits.
+- **Screenshots:** 27 numbered captures regenerated (`screenshots/27_times_up.png` is new; gameplay shots show the countdown + par line); 6 tall 1080×2340 captures refreshed in `docs/design/tall_layout/`.
+- **Retracted deadlock report:** Kevyn's Bookshelf Boogie screenshot (Tidied 10/12) was checked with the solver-style scan: the board had 6 valid swaps (e.g. Art r3c2? / Travel r2c2 swaps, Art↔Mystery columns), so no bug. Shelf Sort still has the real deadlock net: after each cascade a no-move board is reshuffled, and if no valid shuffle exists the remaining items sweep themselves and the level completes. Sand Block keeps its magic sweep. No code change was needed.
+- **Auto-update:** release `v0.1.1-m0` is newer than the installed `v0.1.0-m0` so existing installs are prompted on next launch; release feed/asset verified.

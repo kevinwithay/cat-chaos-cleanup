@@ -1,6 +1,6 @@
 # Asset Manifest — Milestone 0
 
-Generated 2026-12-20T11:55:31+08:00 by `tools/build_data.py` / `tools/apply_assets.py`. Machine-readable copy: `assets/asset_manifest.json` (the game reads `active` from it).
+Generated 2026-12-20T12:52:25+08:00 by `tools/build_data.py` / `tools/apply_assets.py`. Machine-readable copy: `assets/asset_manifest.json` (the game reads `active` from it).
 
 **Gemini status:** 9 of 207 assets are now served from `assets/gemini/` (hi-bit pixel art generated with Gemini in Chrome, processed to the manifest size). The remaining entries are hand-built hi-bit pixel placeholders with matching filenames/sizes and ready prompts in `assets/prompts.md`.
 

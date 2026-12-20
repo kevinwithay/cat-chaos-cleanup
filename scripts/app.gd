@@ -11,6 +11,7 @@ const SCR_DEBUG := "res://scripts/screens/debug_overlay.gd"
 const SCR_CONFIRM := "res://scripts/screens/confirm_overlay.gd"
 const SCR_HOWTO := "res://scripts/screens/howto_overlay.gd"
 const SCR_UPDATE := "res://scripts/screens/update_overlay.gd"
+const SCR_TIMEUP := "res://scripts/screens/time_up_overlay.gd"
 
 var current_screen: Control = null
 var current_screen_name := ""
@@ -26,6 +27,7 @@ var _toast: Control = null
 var _last_back_ms := 0
 var _update_overlay = null
 var _update_prompted := false
+var _time_up_overlay = null
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -135,6 +137,7 @@ func _start_level_data(level: Dictionary, daily: bool) -> void:
 	mode.level = level
 	mode.completed.connect(_on_level_completed)
 	mode.pause_requested.connect(open_pause_overlay)
+	mode.time_up.connect(_on_level_time_up)
 	add_child(mode)
 	current_mode = mode
 	current_screen = mode
@@ -203,6 +206,8 @@ func _close_overlay(ov) -> void:
 		win_overlay = null
 	if ov == _update_overlay:
 		_update_overlay = null
+	if ov == _time_up_overlay:
+		_time_up_overlay = null
 	if is_instance_valid(ov):
 		ov.queue_free()
 	_sync_mode_pause()
@@ -215,6 +220,7 @@ func _close_all_overlays() -> void:
 	pause_overlay = null
 	win_overlay = null
 	_update_overlay = null
+	_time_up_overlay = null
 	_sync_mode_pause()
 
 func _sync_mode_pause() -> void:
@@ -328,6 +334,34 @@ func _refresh_after_debug(msg: String) -> void:
 	else:
 		show_map()
 	show_toast(msg, "ui_star")
+
+# ---------------------------------------------------------------- countdown time-up
+func _on_level_time_up(_level: Dictionary) -> void:
+	if current_mode == null or not is_instance_valid(current_mode):
+		return
+	if not current_mode.timed_out:
+		return
+	_close_all_overlays()
+	var ov = load(SCR_TIMEUP).new()
+	_push_overlay(ov)
+	_time_up_overlay = ov
+	ov.retry_requested.connect(_on_time_up_retry)
+	ov.map_requested.connect(_on_time_up_map)
+
+func _on_time_up_retry() -> void:
+	if is_daily:
+		start_daily()
+	else:
+		var id := str(current_level.get("id", ""))
+		if id == "" and current_mode != null and is_instance_valid(current_mode):
+			id = str(current_mode.level.get("id", ""))
+		if id != "":
+			start_level_by_id(id)
+		else:
+			show_menu()
+
+func _on_time_up_map() -> void:
+	show_map()
 
 # ---------------------------------------------------------------- in-app updater prompts
 func _on_update_available(_release: Dictionary) -> void:
@@ -443,6 +477,8 @@ func _handle_back() -> void:
 		var top = overlays[overlays.size() - 1]
 		if top == win_overlay:
 			_on_win_map()
+		elif top == _time_up_overlay:
+			_on_time_up_map()
 		elif top == pause_overlay:
 			_on_pause_resume()
 		else:

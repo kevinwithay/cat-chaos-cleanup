@@ -357,6 +357,15 @@ func _run_screens() -> void:
 	await _wait(0.55)
 	await shot("25_daily_tidy")
 	await _wait(0.2)
+
+	# 27 time-up screen (countdown hits zero)
+	app.start_level_by_id("tidy_kitchen_2")
+	await _wait(0.55)
+	app.current_mode.elapsed = float(app.current_mode.time_limit) - 0.05
+	await _wait(0.5)
+	await shot("27_times_up")
+	app._on_time_up_map()
+	await _wait(0.25)
 	print("SCREENS_DONE shots written to res://screenshots/")
 
 # ---------------------------------------------------------------- smoke scenario (headless)
@@ -411,6 +420,24 @@ func _run_smoke() -> void:
 		_check(str(e.get("active", "")).begins_with("res://assets/gemini/") and Assets.tex(aid) != null, "Gemini key art active: " + aid)
 	# save file exists on disk
 	_check(FileAccess.file_exists(Game.save_path), "save file written locally")
+
+	# ---- countdown time-up + Try Again (fresh save, no stars awarded)
+	app.start_level_by_id("tidy_kitchen_1")
+	await _wait(0.35)
+	var tum = app.current_mode
+	_check(tum != null and tum.time_limit == 34 and tum.par_time == 24, "countdown limits loaded from level data")
+	tum.elapsed = float(tum.time_limit) - 0.06
+	await _wait(0.45)
+	_check(tum.timed_out and tum.completed_flag, "countdown reaching zero times the level out")
+	_check(app._time_up_overlay != null and is_instance_valid(app._time_up_overlay), "Time's up overlay opens on timeout")
+	_check(Game.stars_for("tidy_kitchen_1") == 0, "timeout awards no stars")
+	_check(app.overlays.size() == 1, "timeout clears any other overlays")
+	app._on_time_up_retry()
+	await _wait(0.35)
+	_check(app.current_mode != null and app.current_mode != tum and str(app.current_mode.level.get("id", "")) == "tidy_kitchen_1" and not app.current_mode.timed_out, "Try Again restarts a fresh countdown")
+	_check(app.overlays.is_empty(), "no overlays remain after Try Again")
+	app.show_map()
+	await _wait(0.2)
 
 	# ---- full 21-level progression loop, next-level flow, 3 stars each
 	var count := Game.levels.size()
@@ -494,25 +521,26 @@ func _run_smoke() -> void:
 		_check(int(app.win_overlay.result.get("stars", 0)) == 2, "hint run earns 2 stars")
 	_check(Game.stars_for("tidy_kitchen_1") == 3, "replay never lowers best stars")
 
-	# ---- star rule matrix
+	# ---- star rule matrix (countdown deadline + par target + hints)
 	var m = tmode
-	Game.set_setting("challenge_timer", false)
+	m.par_time = 30
+	m.time_limit = 45
+	m.timed_out = false
 	m.hints_used = 0
-	m.elapsed = 99.0
-	_check(m.calc_stars() == 3, "stars: timer off, no hints = 3")
+	m.elapsed = 29.0
+	_check(m.calc_stars() == 3, "stars: no hints + under par = 3")
 	m.hints_used = 2
-	_check(m.calc_stars() == 2, "stars: timer off, hints = 2")
-	Game.set_setting("challenge_timer", true)
-	m.par_time = 40
-	m.elapsed = 39.0
-	m.hints_used = 4
-	_check(m.calc_stars() == 3, "stars: timer on, under par = 3 even with hints")
-	m.elapsed = 41.0
+	m.elapsed = 29.0
+	_check(m.calc_stars() == 2, "stars: hint used + under par = 2")
 	m.hints_used = 0
-	_check(m.calc_stars() == 2, "stars: timer on, over par, no hints = 2")
+	m.elapsed = 35.0
+	_check(m.calc_stars() == 2, "stars: no hints + over par = 2")
 	m.hints_used = 1
-	_check(m.calc_stars() == 1, "stars: timer on, over par, hints = 1")
-	Game.set_setting("challenge_timer", false)
+	m.elapsed = 35.0
+	_check(m.calc_stars() == 1, "stars: hint + over par = 1")
+	m.timed_out = true
+	_check(m.calc_stars() == 0, "stars: timed out = 0")
+	m.timed_out = false
 
 	# ---- pause, resume, restart confirm, back button, quit to map, resume timing
 	app.show_map()
@@ -523,14 +551,13 @@ func _run_smoke() -> void:
 	var t0: float = m.elapsed
 	app.open_pause_overlay()
 	await _wait(0.25)
-	_check(app.pause_overlay != null and m._overlay_paused, "pause opens and freezes level timer")
+	_check(app.pause_overlay != null and m._overlay_paused, "pause opens and freezes input")
 	var paused_elapsed: float = m.elapsed
 	await _wait(0.3)
-	_check(absf(m.elapsed - paused_elapsed) < 0.02, "timer does not advance under pause")
+	_check(m.elapsed > paused_elapsed + 0.15, "countdown keeps running under pause (no free thinking time)")
 	app._on_pause_resume()
-	await _wait(0.3)
-	_check(app.pause_overlay == null and not m._overlay_paused, "resume closes pause and unfreezes timer")
-	_check(m.elapsed > paused_elapsed + 0.1, "timer resumes after pause")
+	await _wait(0.2)
+	_check(app.pause_overlay == null and not m._overlay_paused, "resume closes pause and restores input")
 	app.confirm_restart()
 	await _wait(0.2)
 	_check(app.overlays.size() == 1 and m._overlay_paused, "restart asks for confirmation first")
@@ -555,6 +582,20 @@ func _run_smoke() -> void:
 	await _wait(0.3)
 	_check(app.current_screen_name == "map" and app.current_mode == null, "Quit to Map leaves the level cleanly")
 
+	# ---- timeout while paused must interrupt the pause overlay and never remove saved stars
+	app.start_level_by_id("tidy_kitchen_1")
+	await _wait(0.3)
+	var tm2 = app.current_mode
+	app.open_pause_overlay()
+	await _wait(0.12)
+	tm2.elapsed = float(tm2.time_limit) - 0.06
+	await _wait(0.45)
+	_check(app.pause_overlay == null and app._time_up_overlay != null, "timeout while paused closes Pause and opens Time's up")
+	_check(tm2.timed_out and Game.stars_for("tidy_kitchen_1") == 3, "timeout never removes saved best stars")
+	app._on_time_up_map()
+	await _wait(0.25)
+	_check(app.current_screen_name == "map" and app.current_mode == null, "Time's up -> Map leaves the level cleanly")
+
 	# ---- settings toggles, persistence across reload
 	app.show_menu()
 	await _wait(0.3)
@@ -566,11 +607,11 @@ func _run_smoke() -> void:
 	Game.set_setting("sound", false)
 	Game.set_setting("music", false)
 	Game.set_setting("haptics", false)
-	Game.set_setting("challenge_timer", true)
 	Game.set_setting("left_hand", true)
 	Game.reload_save_from_disk()
 	_check(Game.settings.get("sound") == false and Game.settings.get("music") == false and Game.settings.get("haptics") == false, "sound/music/haptics toggles persist")
-	_check(Game.settings.get("challenge_timer") == true and Game.settings.get("left_hand") == true, "timer/left-hand toggles persist")
+	_check(Game.settings.get("left_hand") == true and Game.settings.get("update_check") == true, "left-hand + update-check settings persist")
+	_check(not Game.settings.has("challenge_timer"), "there is no timer-off setting (timed challenges are mandatory)")
 	# left-hand layout HUD builds & plays without error
 	app.start_level_by_id("tidy_kitchen_1")
 	await _wait(0.35)
@@ -580,7 +621,6 @@ func _run_smoke() -> void:
 	Game.set_setting("sound", true)
 	Game.set_setting("music", true)
 	Game.set_setting("haptics", true)
-	Game.set_setting("challenge_timer", false)
 	Game.set_setting("left_hand", false)
 
 	# ---- debug menu actions

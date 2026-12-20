@@ -27,7 +27,7 @@ func _ready() -> void:
 	title.position = Vector2(240, 400)
 	title.size = Vector2(600, 86)
 	add_child(title)
-	var sub := UI.label("The cats will wait. Take your time.", 32, UI.DUSTY, 600, "Pixel")
+	var sub := UI.label("Careful — the clock keeps ticking!", 32, UI.DUSTY, 600, "Pixel")
 	sub.position = Vector2(160, 482)
 	sub.size = Vector2(760, 44)
 	add_child(sub)

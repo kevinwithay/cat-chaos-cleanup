@@ -437,11 +437,28 @@ for i, lv in enumerate(ALL, 1):
     lv["unlock_prev"] = ALL[i - 2]["id"] if i > 1 else None
     lv["next"] = ALL[i]["id"] if i < len(ALL) else None
 
+# Countdown timers: every level and Daily Tidy must be finished before time_limit runs out.
+# par_time is the faster target for the 3rd star (finish under par, with no hints).
+TIME_LIMITS = {
+    # (3-star par time, hard countdown limit) — tuned so dawdling loses, but a focused run is fair.
+    "tidy_kitchen_1": (24, 34), "tidy_kitchen_2": (32, 44), "shelf_1": (34, 48),
+    "tidy_bedroom_1": (28, 40), "sand_1": (32, 45), "tidy_wardrobe_1": (40, 55),
+    "shelf_2": (44, 60), "clean_helmet": (30, 42), "tidy_desk_1": (40, 55),
+    "sand_2": (44, 60), "tidy_bathroom_1": (40, 55), "clean_bathroom": (38, 52),
+    "tidy_storeroom_1": (48, 65), "sand_3": (55, 75), "tidy_yard_1": (52, 70),
+    "shelf_3": (48, 65), "tidy_cafe_1": (64, 85), "tidy_vanity_1": (58, 78),
+    "sand_4": (66, 90), "merge_studio_1": (85, 120), "sand_5": (80, 110),
+}
+for lv in ALL:
+    par, limit = TIME_LIMITS[lv["id"]]
+    lv["par_time"] = par
+    lv["time_limit"] = limit
+
 LEVELS_DOC = {
-    "version": 1, "milestone": 0, "title": "Cat Chaos Cleanup",
+    "version": 2, "milestone": 0, "title": "Cat Chaos Cleanup",
     "generated_at": datetime.now(SGT).isoformat(timespec="seconds"),
     "chapters": CHAPTERS, "levels": ALL, "daily_pools": DAILY_POOLS,
-    "star_rules": {"base": 1, "no_hint_bonus": 1, "third_star_timer_on": "finish within par_time", "third_star_timer_off": "no hints"},
+    "star_rules": {"fail": "timer reaches zero before the level is finished", "base": 1, "no_hint_bonus": 1, "speed_bonus": "finish within par_time", "three_stars": "no hints AND finish within par_time", "pause": "the countdown keeps running under the pause menu; backgrounding the app pauses it"},
     "milestone_content": {"tidy": 10, "sand": 5, "shelf": 3, "clean": 2, "merge_chapters": 1, "total_levels": 21},
 }
 

@@ -2,7 +2,7 @@
  "version": 1,
  "milestone": 0,
  "generated_by": "tools/build_data.py",
- "generated_at": "2026-12-20T11:55:31+08:00",
+ "generated_at": "2026-12-20T12:52:25+08:00",
  "gemini_status": "9 of 207 assets served from assets/gemini; the rest are hi-bit pixel placeholders awaiting prompts.md.",
  "how_to_swap": "Put final PNGs in assets/gemini/<same relative path>, then run: python3 tools/apply_assets.py",
  "counts": {

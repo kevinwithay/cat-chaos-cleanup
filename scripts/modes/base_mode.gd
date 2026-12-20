@@ -5,6 +5,7 @@ extends Control
 
 signal completed(result: Dictionary)
 signal pause_requested
+signal time_up(level: Dictionary)
 
 const HUD_BTN := 128
 
@@ -15,6 +16,8 @@ var hints_used := 0
 var boo_boos := 0
 var elapsed := 0.0
 var par_time := 0
+var time_limit := 0
+var timed_out := false
 var completed_flag := false
 var running := true
 var _overlay_paused := false
@@ -36,6 +39,7 @@ var _title_label: Label
 var _undo_btn: Button
 var _back_btn: Button
 var _last_clock_sec := -1
+var _done_par_time := 0
 var _capture_running := false
 
 func _ready() -> void:
@@ -45,6 +49,9 @@ func _ready() -> void:
 	_mode_setup()
 	cfg = level.get("config", {})
 	par_time = int(level.get("par_time", 0))
+	time_limit = int(level.get("time_limit", par_time * 2 + 10))
+	if time_limit <= 0:
+		time_limit = 60
 	_ba_rect = _get_ba_rect()
 	_build_hud()
 	build_mode()
@@ -118,9 +125,12 @@ func _build_hud() -> void:
 	var sub_text := "Daily Tidy Challenge"
 	if not is_daily:
 		sub_text = "Level %02d · %s" % [int(level.get("index", 0)), str(level.get("mode_name", ""))]
-	var sub := UI.label(sub_text, 27, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, false)
+	if par_time > 0:
+		sub_text += " · 3★ par %s" % UI.fmt_time(par_time)
+	var sub := UI.label(sub_text, 25, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, false)
 	sub.position = Vector2(title_x, 106)
 	sub.size = Vector2(title_w, 40)
+	sub.clip_text = true
 	add_child(sub)
 
 	_progress_ctl = Control.new()
@@ -150,14 +160,16 @@ func _draw_progress_bar() -> void:
 		while nx < fw:
 			c.draw_rect(Rect2(inner.position + Vector2(nx, 10), Vector2(3, inner.size.y - 20)), UI.darken(progress_color, 0.12))
 			nx += 18
-	var txt := _progress_text
-	if bool(Game.settings.get("challenge_timer", false)) and par_time > 0:
-		txt = "%s  ·  %s" % [UI.fmt_time(elapsed), _progress_text]
+	var remain := int(ceil(maxf(0.0, float(time_limit) - elapsed)))
+	var txt := "%s  ·  %s" % [UI.fmt_time(remain), _progress_text]
 	var f := UI.font(30, 700, "Pixel")
 	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
 	var pos := Vector2((w - tw) * 0.5, 35)
+	var urgent := remain <= 10
 	c.draw_string_outline(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 10, UI.VANILLA)
-	c.draw_string(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.INK)
+	c.draw_string(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.DEEP_CORAL if urgent else UI.INK)
+	if urgent and not completed_flag:
+		c.draw_rect(Rect2(0, 0, w, h), UI.DEEP_CORAL, false, 5)
 
 func _set_progress(text: String, ratio: float) -> void:
 	_progress_text = text
@@ -177,12 +189,29 @@ func _can_run() -> bool:
 	return running and not completed_flag and not _overlay_paused and not _app_paused
 
 func _process(delta: float) -> void:
-	if _can_run():
+	# The countdown keeps running while the pause/settings overlays are open, so pausing is not a
+	# free thinking break. Backgrounding the app (Home) sets _app_paused and freezes both game and clock.
+	if running and not completed_flag and not timed_out and not _app_paused:
 		elapsed += delta
-		if int(elapsed) != _last_clock_sec:
-			_last_clock_sec = int(elapsed)
-			if bool(Game.settings.get("challenge_timer", false)) and par_time > 0:
-				_refresh_progress()
+		var remain := maxf(0.0, float(time_limit) - elapsed)
+		var remain_sec := int(ceil(remain))
+		if remain_sec != _last_clock_sec:
+			_last_clock_sec = remain_sec
+			_refresh_progress()
+			if remain_sec <= 10 and remain_sec > 0:
+				Audio.play("tap", 0.82 if remain_sec > 5 else 0.72, -11.0)
+		if elapsed >= float(time_limit):
+			_trigger_time_up()
+
+func _trigger_time_up() -> void:
+	if completed_flag or timed_out:
+		return
+	timed_out = true
+	completed_flag = true
+	running = false
+	elapsed = float(time_limit)
+	_refresh_progress()
+	time_up.emit(level)
 
 func set_overlay_paused(p: bool) -> void:
 	_overlay_paused = p
@@ -216,12 +245,14 @@ func undo() -> void:
 
 # ---- star rules + completion ---------------------------------------------
 func calc_stars() -> int:
-	var timer_on := bool(Game.settings.get("challenge_timer", false)) and par_time > 0
-	if timer_on:
-		if elapsed <= float(par_time):
-			return 3
-		return 2 if hints_used == 0 else 1
-	return 3 if hints_used == 0 else 2
+	if timed_out:
+		return 0
+	var stars := 1
+	if hints_used == 0:
+		stars += 1
+	if par_time > 0 and elapsed <= float(par_time):
+		stars += 1
+	return clampi(stars, 1, 3)
 
 func finish_level() -> void:
 	if completed_flag:
@@ -233,6 +264,7 @@ func finish_level() -> void:
 	await _capture_after()
 	var result := {
 		"level": level, "stars": stars, "elapsed": elapsed, "hints_used": hints_used,
+		"par_time": par_time, "time_limit": time_limit,
 		"before_tex": before_tex, "after_tex": after_tex, "ba_fit": ba_fit, "debug_skip": false,
 	}
 	completed.emit(result)
@@ -249,6 +281,7 @@ func debug_skip() -> void:
 	await _capture_after()
 	var result := {
 		"level": level, "stars": 3, "elapsed": elapsed, "hints_used": hints_used,
+		"par_time": par_time, "time_limit": time_limit,
 		"before_tex": before_tex, "after_tex": after_tex, "ba_fit": ba_fit, "debug_skip": true,
 	}
 	completed.emit(result)

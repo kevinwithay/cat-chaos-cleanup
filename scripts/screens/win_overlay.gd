@@ -167,9 +167,11 @@ func _compute_info(stars: int) -> void:
 	elif bool(result.get("unlocked_next", false)):
 		_info_line = "New room step unlocked!"
 	elif stars == 3:
-		_info_line = "Perfection! Three shiny stars."
+		_info_line = "Perfection! Speedy and hint-free."
 	elif int(result.get("hints_used", 0)) > 0:
-		_info_line = "Nice tidy! No hints next time = 3 stars."
+		_info_line = "Nice tidy! No hints + beat par for 3 stars."
+	elif float(result.get("elapsed", 0.0)) > float(result.get("par_time", 0)):
+		_info_line = "So close! Beat %s for the third star." % UI.fmt_time(float(result.get("par_time", 0)))
 	else:
 		_info_line = "Lovely work! Replay any time."
 	if new_best and bool(result.get("debug_skip", false)):
