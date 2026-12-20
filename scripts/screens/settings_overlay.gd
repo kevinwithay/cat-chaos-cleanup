@@ -113,7 +113,7 @@ func _ready() -> void:
 	debug_btn.pressed.connect(_on_debug)
 	add_child(debug_btn)
 
-	var f1 := UI.label("Cat Chaos Cleanup  ·  v%s  ·  21 levels" % [Updater.current_version()], 27, UI.INK, 600, "Pixel")
+	var f1 := UI.label("Cat Chaos Cleanup  ·  v%s  ·  100 levels" % [Updater.current_version()], 27, UI.INK, 600, "Pixel")
 	f1.position = Vector2(104, 1480)
 	f1.size = Vector2(872, 36)
 	f1.modulate = Color(1, 1, 1, 0.8)
@@ -130,7 +130,8 @@ func _ready() -> void:
 
 func _stats_text() -> String:
 	var streak := int(Game.daily.get("streak", 0))
-	return "%d / %d  ·  Streak %d" % [Game.total_stars(), Game.max_stars(), streak]
+	var pages := Game.total_story_pages()
+	return "%d / %d ★  ·  Story %d / 100" % [Game.total_stars(), Game.max_stars(), pages]
 
 func _on_toggle(on: bool, key: String) -> void:
 	Game.set_setting(key, on)

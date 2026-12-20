@@ -32,11 +32,11 @@ func _ready() -> void:
 	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(logo)
 
-	var sub := UI.label("A cosy hi-bit tidy-up with three chaotic cats", 36, UI.INK, 600, "Pixel")
+	var sub := UI.label("A cosy hi-bit story with three chaotic street cats", 34, UI.INK, 600, "Pixel")
 	sub.position = Vector2(60, 738)
 	sub.size = Vector2(960, 52)
 	add_child(sub)
-	var badge := UI.label("MILESTONE 0  ·  PLAYTEST BUILD", 24, UI.INK, 700, "Press")
+	var badge := UI.label("THE ADVENTURES OF A STREET CAT  ·  100 PUZZLES", 24, UI.INK, 700, "Press")
 	badge.position = Vector2(140, 806)
 	badge.size = Vector2(800, 40)
 	add_child(badge)

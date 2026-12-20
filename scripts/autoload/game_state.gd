@@ -3,7 +3,7 @@ extends Node
 
 signal settings_changed(key: String, value: Variant)
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 var save_path := "user://cat_chaos_save.json"
 var backup_path := "user://cat_chaos_save.backup.json"
@@ -17,6 +17,10 @@ var _doc: Dictionary = {}
 var levels: Array = []
 var chapters: Array = []
 var daily_pools: Array = []
+var story_title := "The Adventures of a Street Cat"
+var story_chapters: Array = []
+var story_pages: Array = []
+var _story_doc: Dictionary = {}
 var level_index: Dictionary = {}
 var chapter_index: Dictionary = {}
 
@@ -50,12 +54,66 @@ func _load_levels() -> void:
 	levels = _doc.get("levels", [])
 	chapters = _doc.get("chapters", [])
 	daily_pools = _doc.get("daily_pools", [])
+	story_title = str(_doc.get("story_title", "The Adventures of a Street Cat"))
+	_load_story()
 	level_index.clear()
 	for i in levels.size():
 		level_index[str(levels[i]["id"])] = i
 	chapter_index.clear()
 	for i in chapters.size():
 		chapter_index[str(chapters[i]["id"])] = i
+
+func _load_story() -> void:
+	var f := FileAccess.open("res://data/story.json", FileAccess.READ)
+	if f == null:
+		push_warning("data/story.json is missing")
+		story_chapters = []; story_pages = []
+		return
+	var parsed = JSON.parse_string(f.get_as_text())
+	if not (parsed is Dictionary):
+		push_warning("data/story.json could not be parsed")
+		return
+	_story_doc = parsed
+	story_title = str(parsed.get("title", story_title))
+	story_chapters = parsed.get("chapters", [])
+	story_pages = parsed.get("pages", [])
+
+func get_story_page(page_index: int) -> Dictionary:
+	if page_index >= 1 and page_index <= story_pages.size():
+		return story_pages[page_index - 1]
+	return {}
+
+func get_story_chapter(chapter_index_1: int) -> Dictionary:
+	if chapter_index_1 >= 1 and chapter_index_1 <= story_chapters.size():
+		return story_chapters[chapter_index_1 - 1]
+	return {}
+
+func has_story_page(level_id: String) -> bool:
+	return bool(data.get("story_pages", {}).get(level_id, false))
+
+func total_story_pages() -> int:
+	var n := 0
+	for k in data.get("story_pages", {}).keys():
+		if bool(data["story_pages"][k]):
+			n += 1
+	return n
+
+func total_collectibles() -> int:
+	var n := 0
+	for k in data.get("collectibles", {}).keys():
+		if bool(data["collectibles"][k]):
+			n += 1
+	return n
+
+func latest_story_page_index() -> int:
+	for i in range(story_pages.size() - 1, -1, -1):
+		if has_story_page(str(story_pages[i].get("level_id", ""))):
+			return int(story_pages[i].get("index", i + 1))
+	return 0
+
+func is_story_page_unlocked(page_index: int) -> bool:
+	var p := get_story_page(page_index)
+	return (not p.is_empty()) and has_story_page(str(p["level_id"]))
 
 func get_level(id: String) -> Dictionary:
 	if level_index.has(id):
@@ -97,6 +155,7 @@ func _default_data() -> Dictionary:
 		"stars": {},
 		"settings": {"sound": true, "music": true, "haptics": true, "left_hand": false, "update_check": true},
 		"daily": {"last_completed": "", "streak": 0, "best_streak": 0, "history": {}},
+		"story_pages": {}, "collectibles": {},
 		"intro_seen": false,
 	}
 
@@ -144,6 +203,17 @@ func _normalize(raw: Dictionary) -> Dictionary:
 		if rd.get("history") is Dictionary:
 			for k in rd["history"].keys():
 				d["daily"]["history"][str(k)] = clampi(int(rd["history"][k]), 1, 3)
+	if raw.get("story_pages") is Dictionary:
+		for k in raw["story_pages"].keys():
+			if bool(raw["story_pages"][k]): d["story_pages"][str(k)] = true
+	if raw.get("collectibles") is Dictionary:
+		for k in raw["collectibles"].keys():
+			if bool(raw["collectibles"][k]): d["collectibles"][str(k)] = true
+	# Migration: anyone with saved stars from an older build already earned that story page + collectible.
+	for k in d["stars"].keys():
+		if level_index.has(str(k)):
+			d["story_pages"][str(k)] = true
+			d["collectibles"][str(k)] = true
 	d["intro_seen"] = bool(raw.get("intro_seen", false))
 	return d
 
@@ -275,6 +345,16 @@ func complete_level(level: Dictionary, stars_earned: int, _info: Dictionary = {}
 			stars[id] = earned
 			res["improved"] = true
 		res["best"] = stars_for(id)
+		res["new_story"] = false
+		res["story_page"] = int(level.get("index", 0))
+		res["collectible_id"] = "col_%03d" % int(level.get("index", 0))
+		if old == 0 and earned >= 1:
+			var pages: Dictionary = data["story_pages"]
+			var cols: Dictionary = data["collectibles"]
+			if not bool(pages.get(id, false)) or not bool(cols.get(id, false)):
+				pages[id] = true
+				cols[id] = true
+				res["new_story"] = true
 		var nid := str(level.get("next", ""))
 		res["next_id"] = nid
 		if old == 0 and earned >= 1 and nid != "":
@@ -371,4 +451,6 @@ func debug_reset_progress() -> void:
 	daily = {"last_completed": "", "streak": 0, "best_streak": 0, "history": {}}
 	data["daily"] = daily
 	data["stars"] = stars
+	data["story_pages"] = {}
+	data["collectibles"] = {}
 	save_game()

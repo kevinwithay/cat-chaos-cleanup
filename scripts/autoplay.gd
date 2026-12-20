@@ -261,6 +261,16 @@ func _run_screens() -> void:
 	var ok := await _solve_tidy(app.current_mode, false, "05_tidy_playing", 7)
 	if ok:
 		await _after_overlay("06_tidy_win", true)
+		app.win_overlay._on_primary()
+		await _wait(3.4)
+		await shot("28_story_reward")
+		app._story_overlay._book_btn.pressed.emit()
+		await _wait(0.45)
+		await shot("29_story_book")
+		app._handle_back()
+		await _wait(0.35)
+		app._story_overlay.next_requested.emit()
+		await _wait(0.3)
 
 	# 07-08 Sand Block (Yoongi reveal)
 	app.start_level_by_id("sand_2")
@@ -325,9 +335,9 @@ func _run_screens() -> void:
 	await _wait(0.25)
 
 	# 26 update prompt (preview with a fake newer release; real prompt appears automatically when GitHub has a newer tag)
-	Updater.available = {"version": "0.2.0", "tag": "v0.2.0", "name": "Cat Chaos Cleanup v0.2.0",
-		"notes": "- 100 levels across the whole house\n- New cat outfits and wallpapers\n- Fresh room backgrounds from Gemini\n- Smoother Clean Swipe foam",
-		"page_url": "https://github.com/kevinwithay/cat-chaos-cleanup/releases", "apk_url": "https://github.com/kevinwithay/cat-chaos-cleanup/releases/download/v0.2.0/CatChaosCleanup.apk", "size": 31457280, "published_at": ""}
+	Updater.available = {"version": "0.3.0", "tag": "v0.3.0", "name": "Cat Chaos Cleanup v0.3.0",
+		"notes": "- 100 levels and 10 story beats in The Adventures of a Street Cat\n- Every first clear unlocks a story page + collectible\n- Full Gemini art pass: rooms, items, story art and makeovers",
+		"page_url": "https://github.com/kevinwithay/cat-chaos-cleanup/releases", "apk_url": "https://github.com/kevinwithay/cat-chaos-cleanup/releases/download/v0.3.0/CatChaosCleanup-M0.apk", "size": 31457280, "published_at": ""}
 	app._update_overlay = null
 	app._update_prompted = false
 	app.open_update_overlay()
@@ -439,15 +449,30 @@ func _run_smoke() -> void:
 	app.show_map()
 	await _wait(0.2)
 
-	# ---- full 21-level progression loop, next-level flow, 3 stars each
+	# ---- story book starts locked (fresh save)
+	app.show_menu()
+	await _wait(0.2)
+	app.open_story_book()
+	await _wait(0.25)
+	_check(app._story_overlay != null and app._story_overlay.mode == "book" and app._story_overlay._page_title.text == "No story pages yet", "Story Book shows a friendly locked state before any page is unlocked")
+	_check(app._story_overlay._prev_btn.disabled and app._story_overlay._next_btn.disabled, "locked Story Book disables Prev/Next")
+	app._handle_back()
+	await _wait(0.3)
+	_check(app._story_overlay == null and app.current_screen_name == "menu", "Back closes the Story Book cleanly")
+	Game.reload_save_from_disk()
+
+	# ---- full 100-level story progression loop: every first clear -> Story Page reward -> next level
 	var count := Game.levels.size()
-	_check(count == 21, "21 test levels loaded")
+	_check(count == 100, "100 test levels loaded")
+	_check(Game.story_pages.size() == 100 and Game.story_chapters.size() == 10, "story data loaded: 100 pages, 10 chapters")
+	_check(Game.max_stars() == 300, "300 stars available across 100 levels")
+	var chapter_titles := {}
 	for i in count:
 		var lv: Dictionary = Game.levels[i]
 		var lid := str(lv["id"])
 		_check(Game.is_unlocked(lid), "unlocked: %s" % lid)
 		app.start_level_by_id(lid)
-		await _wait(0.28)
+		await _wait(0.26)
 		var mode = app.current_mode
 		_check(mode != null and str(mode.level.get("id", "")) == lid, "started: %s" % lid)
 		if mode == null:
@@ -456,20 +481,69 @@ func _run_smoke() -> void:
 		_check(ok, "win overlay: %s" % lid)
 		if app.win_overlay != null and is_instance_valid(app.win_overlay):
 			_check(int(app.win_overlay.result.get("stars", 0)) == 3, "3 stars (no hints): %s" % lid)
+			_check(app.win_overlay._has_story and app.win_overlay._primary_btn.text == "Story Page", "first clear shows Story Page button: %s" % lid)
 		_check(Game.stars_for(lid) == 3, "stars saved: %s" % lid)
-		if i + 1 < count:
-			var nid := str(Game.levels[i + 1]["id"])
-			_check(Game.is_unlocked(nid), "next unlocked: %s" % nid)
-			app._on_win_next()
-			await _wait(0.28)
-			_check(str(app.current_level.get("id", "")) == nid, "Next Level button goes to: %s" % nid)
-	_check(Game.total_stars() == Game.max_stars(), "all 63 stars collected")
-	_check(str(app.current_level.get("id", "")) == str(Game.levels[count - 1]["id"]) and app.win_overlay != null, "last level stays on win overlay")
+		_check(Game.has_story_page(lid), "story page unlocked: %s" % lid)
+		_check(Game.total_story_pages() == i + 1 and Game.total_collectibles() == i + 1, "story + collectible count: %d" % (i + 1))
+		if app.win_overlay == null or not is_instance_valid(app.win_overlay):
+			continue
+		# Win overlay primary opens the Story Page reward card on top of the win overlay.
+		app.win_overlay._on_primary()
+		await _wait(0.22)
+		_check(app._story_overlay != null and app._story_overlay.mode == "reward" and app._story_overlay.page_index == i + 1, "story reward opens: %s" % lid)
+		if app._story_overlay != null:
+			_check(app._story_overlay._title_lbl.text == "Story Page Unlocked!" and app._story_overlay._new_badge.visible, "reward card flags NEW page: %s" % lid)
+			if i % 10 == 0:
+				var ch_i := i / 10 + 1
+				var sp := Game.get_story_page(i + 1)
+				var chd := Game.get_story_chapter(ch_i)
+				chapter_titles[ch_i] = str(chd.get("title", ""))
+				_check(str(sp.get("title", "")) != "" and str(sp.get("text", "")) != "" and app._story_overlay._chapter_lbl.text == "Chapter %d · %s" % [ch_i, str(chd.get("title", ""))], "chapter %d story beat page: %s" % [ch_i, str(sp.get("title", ""))])
+				_check(app._story_overlay._page_title.text == str(sp.get("title", "")) and app._story_overlay._col_name.text == str(sp["collectible"]["name"]), "reward card shows page title + collectible name: %s" % str(sp.get("title", "")))
+			# Try the Story Book from the reward card once; closing returns to the reward card.
+			if i == 0:
+				app._story_overlay._book_btn.pressed.emit()
+				await _wait(0.22)
+				_check(app._story_overlay != null and app._story_overlay.mode == "book" and app._story_overlay.page_index == 1, "Story Book opens from the reward card at page 1")
+				_check(app._story_overlay._primary_btn == null and app._story_overlay._prev_btn.disabled and app._story_overlay._next_btn.disabled, "Story Book page 1 with only page 1 unlocked: Prev + Next disabled")
+				app._story_overlay._on_next()
+				await _wait(0.15)
+				_check(app._story_overlay.page_index == 1, "Story Book cannot page past the newest unlocked page")
+				app._close_overlay(app._story_overlay)
+				await _wait(0.15)
+				_check(app._story_overlay != null and app._story_overlay.mode == "reward" and app._story_overlay.page_index == 1, "closing the Story Book returns to the reward card")
+			if i + 1 < count:
+				var nid := str(Game.levels[i + 1]["id"])
+				_check(Game.is_unlocked(nid), "next unlocked: %s" % nid)
+				app._story_overlay.next_requested.emit()
+				await _wait(0.28)
+				_check(str(app.current_level.get("id", "")) == nid and app._story_overlay == null and app.win_overlay == null, "Story Page Next Level goes to: %s" % nid)
+			else:
+				app._story_overlay.next_requested.emit()
+				await _wait(0.3)
+				_check(app.current_screen_name == "map" and app.current_mode == null and app._story_overlay == null, "final Story Page returns to the map")
+	_check(Game.total_stars() == Game.max_stars(), "all 300 stars collected")
+	_check(chapter_titles.size() == 10 and chapter_titles[1] == "The Back-Alley Trio" and chapter_titles[10] == "Forever Home", "all 10 story beats reached across 100 levels")
 
-	# reload save from disk mid-test and verify stars persist
+	# reload save from disk and verify stars + story pages persist
 	Game.reload_save_from_disk()
-	_check(Game.total_stars() == 63, "save reload keeps 63 stars")
+	_check(Game.total_stars() == 300, "save reload keeps 300 stars")
 	_check(Game.total_stars() == Game.max_stars(), "max stars helper matches")
+	_check(Game.total_story_pages() == 100 and Game.total_collectibles() == 100, "save reload keeps 100 story pages + 100 collectibles")
+	# Story Book from the map opens at the latest page and pages backward/forward through unlocked pages
+	app.open_story_book()
+	await _wait(0.25)
+	_check(app._story_overlay != null and app._story_overlay.mode == "book" and app._story_overlay.page_index == 100, "Story Book opens at latest unlocked page (100)")
+	_check(not app._story_overlay._prev_btn.disabled and app._story_overlay._next_btn.disabled, "Story Book page 100: Prev enabled, Next disabled")
+	app._story_overlay._on_prev()
+	await _wait(0.15)
+	_check(app._story_overlay.page_index == 99 and app._story_overlay._text_lbl.text == str(Game.get_story_page(99).get("text", "")), "Story Book Prev shows page 99 text")
+	app._story_overlay._on_next()
+	await _wait(0.15)
+	_check(app._story_overlay.page_index == 100 and app._story_overlay._next_btn.disabled, "Story Book Next returns to page 100 (Next disabled again)")
+	app._close_overlay(app._story_overlay)
+	await _wait(0.2)
+	_check(app._story_overlay == null, "Story Book closes from the map")
 
 	# ---- daily tidy challenge + streak continuity
 	app.show_map()

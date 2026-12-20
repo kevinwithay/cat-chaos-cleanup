@@ -8,7 +8,7 @@ const MODES := [
 	["ui_mode_sand", "Sand Block", "Tap 3+ matching sand blocks to dig up the surprise.", "#B9F2E2"],
 	["ui_mode_shelf", "Shelf Sort", "Tap two things to swap them, then line up 3.", "#FFD9C2"],
 	["ui_mode_clean", "Clean Swipe", "Rub the stains with your finger until they sparkle.", "#CFE8FF"],
-	["ui_mode_merge", "Merge Room", "Open the Goodie Box and merge matching pairs to make over the studio.", "#E5D4FF"],
+	["ui_mode_merge", "Merge Room", "Merge matching pairs to make over the room.", "#E5D4FF"],
 ]
 
 func _ready() -> void:
@@ -58,11 +58,11 @@ func _ready() -> void:
 		dl.z_index = 2
 		dl.modulate = Color(1, 1, 1, 0.84)
 		add_child(dl)
-		y += 142.0
+		y += 134.0
 
 	var note := UI.card(Color("#FFF0B8"))
 	note.position = Vector2(104, y + 6)
-	note.size = Vector2(872, 214)
+	note.size = Vector2(872, 356)
 	note.z_index = 1
 	add_child(note)
 	var star := UI.icon_rect("ui_star", 62)
@@ -75,12 +75,12 @@ func _ready() -> void:
 	n1.size = Vector2(600, 48)
 	n1.z_index = 2
 	add_child(n1)
-	var n2 := UI.label("Every level and Daily Tidy has a countdown. Time runs out = try again, no stars lost.\nFinish = 1 star  ·  no hints = +1 star  ·  beat par time = +1 star. Pausing does not stop the clock; leaving the app does.", 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
-	n2.position = Vector2(130, y + 82)
-	n2.size = Vector2(820, 116)
+	var n2 := UI.label("Every level and Daily Tidy has a countdown. Time runs out = try again, no stars lost.\nFinish = 1 star  ·  no hints = +1 star  ·  beat par time = +1 star. Pausing does not stop the clock; leaving the app does.\nEvery first clear unlocks a story page + collectible. Every 10 rooms opens a new story beat on the map.", 25, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, true)
+	n2.position = Vector2(130, y + 78)
+	n2.size = Vector2(820, 250)
 	n2.z_index = 2
 	add_child(n2)
-	y += 240.0
+	y += 382.0
 
 	var ok := UI.button("Got it!", "ui_check", UI.MINT, Vector2(872, 128), 46, 76)
 	ok.position = Vector2(104, y + 12)

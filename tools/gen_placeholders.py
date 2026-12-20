@@ -225,6 +225,87 @@ def clean_art(e):
         p.arc((292, 206, 480, 400), 200, 250, fill=lighten(SKY, 0.72), width=24)
         for x, y, r, c in [(116, 310, 24, GOLD), (790, 410, 20, CORAL), (780, 690, 22, GOLD), (110, 700, 18, MINT)]:
             p.poly(star_points(x, y, r, r * 0.34, 4), fill=c, outline=INK, width=7)
+    elif obj == "bike":
+        p.ellipse((90, 742, 810, 856), fill=hexrgb(INK, 34))
+        # wheels
+        for cx in (260, 640):
+            p.circle(cx, 660, 150, fill=CREAM, outline=INK, width=22)
+            p.circle(cx, 660, 116, fill=None, outline="#B9ACBF", width=10)
+            p.circle(cx, 660, 34, fill=GOLD, outline=INK, width=12)
+            for k in range(8):
+                ang = k * math.pi / 4
+                p.line([(cx + math.cos(ang) * 36, 660 + math.sin(ang) * 36), (cx + math.cos(ang) * 112, 660 + math.sin(ang) * 112)], fill="#B9ACBF", width=5)
+        # frame
+        p.line([(260, 660), (400, 470), (560, 470), (640, 660)], fill=INK, width=34)
+        p.line([(260, 660), (400, 470), (560, 470), (640, 660)], fill=CORAL, width=16)
+        p.line([(400, 470), (460, 660), (260, 660)], fill=INK, width=30)
+        p.line([(400, 470), (460, 660), (260, 660)], fill=MINT, width=14)
+        p.line([(560, 470), (460, 660)], fill=INK, width=30)
+        p.line([(560, 470), (460, 660)], fill=SKY, width=14)
+        p.line([(560, 470), (590, 392)], fill=INK, width=26)
+        p.line([(560, 470), (590, 392)], fill=GOLD, width=12)
+        p.rrect((560, 360, 674, 386), 12, fill=INK)
+        p.rrect((572, 420, 640, 444), 10, fill=INK)
+        p.circle(460, 660, 42, fill=GOLD, outline=INK, width=14)
+        p.poly(star_points(210, 290, 30, 13), fill=GOLD, outline=INK, width=8)
+        p.poly(star_points(760, 250, 24, 10), fill=CORAL, outline=INK, width=8)
+        p.circle(124, 420, 22, fill=SKY, outline=INK, width=8)
+        p.circle(790, 520, 16, fill=MINT, outline=INK, width=7)
+    elif obj == "boots":
+        p.ellipse((110, 746, 790, 852), fill=hexrgb(INK, 34))
+        for bx, col in ((230, BUTTER), (470, CORAL)):
+            p.rrect((bx, 292, bx + 190, 660), 44, fill=col, outline=INK, width=20)
+            p.rrect((bx + 38, 316, bx + 152, 360), 18, fill=lighten(col, 0.5), outline=INK, width=10)
+            p.rrect((bx - 8, 610, bx + 300, 760), 48, fill=INK, outline=INK, width=16)
+            p.rrect((bx, 622, bx + 280, 728), 36, fill=col, outline=INK, width=12)
+            p.rrect((bx - 8, 746, bx + 300, 804), 28, fill=CREAM, outline=INK, width=16)
+            for dx in range(0, 180, 36):
+                p.line([(bx + 26 + dx, 632), (bx + 44 + dx, 716)], fill=lighten(col, 0.62), width=10)
+        # shoelaces
+        for bx in (230, 470):
+            for k in range(4):
+                y = 398 + k * 50
+                p.line([(bx + 36, y), (bx + 156, y + 24)], fill=INK, width=12)
+                p.line([(bx + 156, y), (bx + 36, y + 24)], fill=CREAM, width=6)
+        for x, y, r, c in [(120, 240, 26, GOLD), (800, 320, 22, SKY), (810, 610, 20, CORAL), (96, 580, 18, MINT)]:
+            p.poly(star_points(x, y, r, r * 0.34, 4), fill=c, outline=INK, width=7)
+    elif obj == "window":
+        p.ellipse((90, 744, 810, 856), fill=hexrgb(INK, 34))
+        p.rrect((170, 150, 730, 750), 44, fill=SKY, outline=INK, width=24)
+        # sky + clouds in glass
+        for cx, cy, rr in ((300, 340, 66), (372, 322, 74), (446, 350, 58)):
+            p.circle(cx, cy, rr, fill="#FFFFFF", outline=INK, width=10)
+        p.poly(star_points(590, 268, 34, 14), fill=GOLD, outline=INK, width=8)
+        p.rect((186, 438, 714, 470), fill=CREAM, outline=INK, width=14)
+        p.rect((436, 164, 464, 736), fill=CREAM, outline=INK, width=14)
+        p.rrect((130, 724, 770, 790), 26, fill="mint" if False else "#E7C9A0", outline=INK, width=20)
+        # sparkles on glass
+        for x, y, r, c in ((242, 236, 18, "#FFFFFF"), (640, 576, 20, "#FFFFFF"), (352, 590, 14, "#FFF3D6"), (624, 350, 16, "#FFFFFF")):
+            p.poly(star_points(x, y, r, r * 0.34, 4), fill=c, outline=INK, width=5)
+        for x, y, r, c in [(100, 300, 24, GOLD), (804, 260, 22, CORAL), (806, 650, 20, SKY), (98, 650, 18, MINT)]:
+            p.poly(star_points(x, y, r, r * 0.34, 4), fill=c, outline=INK, width=7)
+    elif obj == "sink":
+        p.ellipse((100, 750, 800, 856), fill=hexrgb(INK, 34))
+        # cabinet
+        p.rrect((180, 520, 720, 804), 34, fill="#BFE7F1", outline=INK, width=22)
+        p.rrect((230, 566, 430, 758), 20, fill="#DDF4FA", outline=INK, width=14)
+        p.rrect((470, 566, 670, 758), 20, fill="#DDF4FA", outline=INK, width=14)
+        p.circle(404, 660, 16, fill=GOLD, outline=INK, width=10)
+        p.circle(496, 660, 16, fill=GOLD, outline=INK, width=10)
+        # basin
+        p.ellipse((150, 372, 750, 618), fill="#FFFDF8", outline=INK, width=22)
+        p.ellipse((222, 408, 678, 566), fill=SKY, outline=INK, width=16)
+        p.ellipse((300, 446, 430, 500), fill="#FFFFFF")
+        # tap
+        p.line([(450, 398), (450, 240), (576, 240), (576, 304)], fill=INK, width=40)
+        p.line([(450, 398), (450, 240), (576, 240), (576, 304)], fill=GOLD, width=20)
+        p.rrect((420, 360, 480, 414), 16, fill=GOLD, outline=INK, width=14)
+        # bubbles + sparkles
+        for bx, by, br in ((262, 280, 56), (344, 232, 66), (640, 320, 48), (704, 250, 36), (198, 198, 36)):
+            p.circle(bx, by, br, fill="#FFFFFF", outline=INK, width=12)
+            p.arc((bx - br * 0.5, by - br * 0.5, bx + br * 0.5, by + br * 0.5), 200, 260, fill=SKY, width=8)
+        for x, y, r, c in [(118, 560, 22, GOLD), (792, 560, 22, CORAL), (790, 186, 18, SKY)]:
+            p.poly(star_points(x, y, r, r * 0.34, 4), fill=c, outline=INK, width=7)
     else:  # bathroom
         p.ellipse((90, 744, 810, 856), fill=hexrgb(INK, 34))
         # tiled mat
@@ -260,9 +341,13 @@ def clean_art(e):
 
 
 # ------------------------------------------------------------------ merge stage
-def merge_stage_art(stage, label, w=960, h=460):
+def merge_stage_art(stage, label, w=960, h=460, variant="studio"):
     p = Pen(w, h, 1, 0.5)
-    wall = "#F1E6FA"; floor = "#E6C2E2"; floor_y = h * 0.67
+    palettes = {"studio": ("#F1E6FA", "#E6C2E2", ROSE), "kitchen": ("#FFF2C9", "#F1D3A6", CORAL),
+                "bedroom": ("#E7E0FF", "#D9C3EE", SKY_DARK), "garden": ("#DFF6E4", "#C7E7C0", TEAL),
+                "home": ("#FFEAD9", "#ECC9A8", CORAL)}
+    wall, floor, curtain_col = palettes.get("kitchen" if "kitchen" in variant else "bedroom" if "bedroom" in variant else "garden" if "garden" in variant else "home" if "home" in variant else "studio", palettes["studio"])
+    floor_y = h * 0.67
     p.rect((0, 0, w, floor_y), fill=wall)
     for gy in range(34, int(floor_y) - 24, 64):
         for gx in range(34 + (0 if (gy // 64) % 2 == 0 else 32), w, 64):
@@ -273,7 +358,7 @@ def merge_stage_art(stage, label, w=960, h=460):
     p.rect((0, floor_y - 18, w, floor_y + 6), fill=CREAM)
     p.line([(0, floor_y - 18), (w, floor_y - 18)], fill=INK, width=8)
     # window
-    v._window(p, 84, 62, 196, 156, curtain=ROSE if stage >= 1 else "#D9CFE0")
+    v._window(p, 84, 62, 196, 156, curtain=curtain_col if stage >= 1 else "#D9CFE0")
     # bare bulb / garland
     if stage >= 1:
         p.line([(330, 26), (w - 60, 46)], fill=INK, width=5)
@@ -438,6 +523,15 @@ def draw_icon(p: Pen, kind: str, fill: str):
         p.line([(100, 28), (28, 100)], fill=INK, width=28)
         p.line([(28, 28), (100, 100)], fill=fill, width=14)
         p.line([(100, 28), (28, 100)], fill=fill, width=14)
+    elif kind == "story":
+        # open story book with bookmark
+        p.poly([(10, 34), (60, 44), (60, 104), (10, 94)], fill=fill, outline=INK, width=9)
+        p.poly([(118, 34), (68, 44), (68, 104), (118, 94)], fill=lighten(fill, 0.18), outline=INK, width=9)
+        p.line([(64, 46), (64, 106)], fill=INK, width=10)
+        p.rrect((74, 56, 106, 62), 3, fill="#FFF7E0")
+        p.rrect((74, 72, 100, 78), 3, fill="#FFF7E0")
+        p.rrect((22, 56, 48, 62), 3, fill="#FFF7E0")
+        p.poly([(88, 28), (98, 28), (98, 56), (93, 50), (88, 56)], fill=CORAL, outline=INK, width=5)
     elif kind == "info":
         p.circle(64, 64, 50, fill=fill, outline=INK, width=9)
         p.circle(64, 36, 8, fill=INK)
@@ -490,6 +584,84 @@ def icon_art(e):
     return v.pixelize(p.finish(), 128, 128)
 
 
+# ------------------------------------------------------------------ story art placeholders
+STORY_PAL = [
+    ("#FFE7A8", "#D98A2B", "The Back-Alley Trio"), ("#FFE0CC", "#E58C5A", "A Window Full of Warmth"),
+    ("#DFF6EE", "#3E9C8B", "The Kitchen Heist"), ("#EDE2FF", "#8B6BB1", "Bedroom Whiskers"),
+    ("#DCEEFF", "#4C86C9", "Rain on the Roof"), ("#FFE4EA", "#D06682", "Café Crumbs"),
+    ("#DFF7E8", "#3E9C8B", "The Little Garden"), ("#FFE9CF", "#D98A2B", "A Door Left Open"),
+    ("#E7DEFF", "#7455B8", "The Night Before Home"), ("#FFE1E8", "#C94F6D", "Forever Home"),
+]
+
+def story_art(e):
+    m = e["meta"]
+    if m.get("cover", False):
+        w, h = 1200, 600
+        p = Pen(w, h, 1, 0.5)
+        for i, (c, y) in enumerate([("#FFD45C", 0), ("#FFB98A", 120), ("#B79BFF", 240), ("#7FE3C0", 360), ("#7CC7FF", 480)]):
+            p.rect((0, y, w, y + 120), fill=c)
+            for gx in range(0, w, 24):
+                p.rect((gx, y, gx + 12, y + 12), fill=lighten(c, 0.28))
+        p.rrect((80, 70, 1120, 530), 40, fill=CREAM, outline=INK, width=18)
+        title = "The Adventures of a Street Cat"
+        f1 = fnt(56, "Bold", "Fredoka", p.s, 96)
+        p.text((w / 2, 170), "The Adventures of", f1, fill=INK, anchor="mm")
+        p.text((w / 2, 252), "a Street Cat", f1, fill=CORAL, anchor="mm", stroke=8, stroke_fill=INK)
+        # three cat faces
+        for k, col in enumerate((BUTTER, "#4B3B4F", "#A9B2C7")):
+            cx = 380 + k * 220; cy = 400
+            p.poly([(cx - 82, cy - 42), (cx - 70, cy - 112), (cx - 22, cy - 72)], fill=col, outline=INK, width=10)
+            p.poly([(cx + 82, cy - 42), (cx + 70, cy - 112), (cx + 22, cy - 72)], fill=col, outline=INK, width=10)
+            p.circle(cx, cy, 84, fill=col, outline=INK, width=12)
+            p.circle(cx - 30, cy - 8, 12, fill=INK); p.circle(cx + 30, cy - 8, 12, fill=INK)
+            p.poly([(cx - 12, cy + 16), (cx + 12, cy + 16), (cx, cy + 30)], fill=CORAL, outline=INK, width=6)
+            p.line([(cx - 46, cy + 25), (cx - 86, cy + 14)], fill=INK, width=6)
+            p.line([(cx + 46, cy + 25), (cx + 86, cy + 14)], fill=INK, width=6)
+        sub = fnt(28, "Bold", "Fredoka", p.s, 96)
+        p.text((w / 2, 500), "100 puzzles · 10 story beats · one cosy home", sub, fill=INK, anchor="mm")
+        return v.pixelize(p.finish(), w, h)
+    ci = int(m.get("chapter", 0))
+    bg, accent, title = STORY_PAL[ci % len(STORY_PAL)]
+    w, h = 960, 540
+    p = Pen(w, h, 1, 0.5)
+    # sky/wall bands with checker dither
+    for i, c in enumerate((bg, lighten(bg, 0.12), lighten(bg, 0.24))):
+        y0 = int(h * 0.68 * i / 3); y1 = int(h * 0.68 * (i + 1) / 3)
+        p.rect((0, y0, w, y1), fill=c)
+    for gy in range(16, int(h * 0.66), 32):
+        for gx in range(16 + (0 if (gy // 32) % 2 else 16), w, 32):
+            p.rect((gx, gy, gx + 8, gy + 8), fill=lighten(bg, 0.34))
+    # floor
+    p.rect((0, int(h * 0.68), w, h), fill="#EACCA8")
+    for gy in range(int(h * 0.68) + 30, h, 44):
+        p.line([(0, gy), (w, gy)], fill="#D8B58E", width=6)
+    p.rect((0, int(h * 0.68) - 12, w, int(h * 0.68) + 10), fill=CREAM, outline=INK, width=8)
+    # big window / glow
+    v._window(p, 96, 80, 230, 190, curtain=accent)
+    p.circle(620, 160, 92, fill=lighten("#FFE7A8", 0.25), outline=INK, width=10)
+    p.rrect((520, 212, 720, 246), 12, fill=accent, outline=INK, width=8)
+    # floor rug
+    p.ellipse((240, 392, 780, 514), fill=lighten(accent, 0.56), outline=INK, width=9)
+    p.ellipse((312, 420, 708, 492), fill=None, outline=CREAM, width=9)
+    # three cats as stylised faces peeking
+    for k, col in enumerate((BUTTER, "#4B3B4F", "#A9B2C7")):
+        cx = 292 + k * 188; cy = 330 + (k % 2) * 10
+        p.poly([(cx - 64, cy - 28), (cx - 56, cy - 88), (cx - 18, cy - 54)], fill=col, outline=INK, width=9)
+        p.poly([(cx + 64, cy - 28), (cx + 56, cy - 88), (cx + 18, cy - 54)], fill=col, outline=INK, width=9)
+        p.circle(cx, cy, 66, fill=col, outline=INK, width=10)
+        p.circle(cx - 24, cy - 8, 10, fill=INK); p.circle(cx + 24, cy - 8, 10, fill=INK)
+        p.poly([(cx - 10, cy + 10), (cx + 10, cy + 10), (cx, cy + 22)], fill=CORAL, outline=INK, width=5)
+        p.line([(cx - 36, cy + 22), (cx - 68, cy + 12)], fill=INK, width=5)
+        p.line([(cx + 36, cy + 22), (cx + 68, cy + 12)], fill=INK, width=5)
+    # title ribbon
+    f = fnt(34, "Bold", "Fredoka", p.s, 96)
+    p.rrect((40, 448, 620, 520), 22, fill=CREAM, outline=INK, width=9)
+    p.rrect((54, 460, 170, 508), 14, fill=accent, outline=INK, width=7)
+    p.text((112, 484), f"CH {ci+1}", fnt(26, "Bold", "Fredoka", p.s, 96), fill=CREAM, anchor="mm")
+    p.text((190, 484), title, f, fill=INK, anchor="lm")
+    return v.pixelize(p.finish(), w, h)
+
+
 # ------------------------------------------------------------------ dispatcher
 def generate(e, cats=None):
     kind = e["kind"]; aid = e["id"]
@@ -520,7 +692,9 @@ def generate(e, cats=None):
     if kind == "clean_object":
         return clean_art(e)
     if kind == "merge_stage":
-        return merge_stage_art(e["meta"]["stage"], e["meta"]["label"], 960, 460)
+        return merge_stage_art(e["meta"]["stage"], e["meta"]["label"], 960, 460, e["id"])
+    if kind == "story_art":
+        return story_art(e)
     if kind == "icon":
         return icon_art(e)
     raise ValueError(f"unknown kind {kind} for {aid}")

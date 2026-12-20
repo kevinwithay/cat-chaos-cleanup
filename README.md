@@ -1,12 +1,12 @@
-# Cat Chaos Cleanup — Milestone 0 playtest build
+# Cat Chaos Cleanup — The Adventures of a Street Cat (v0.2.0-m0)
 
-A cosy hi-bit pixel-art tidy-up game for Nora. Three chaotic cats — **Kairi** (blonde British Shorthair), **Flash** (black tortoiseshell chaos agent) and **Yoongi** (grey tortoiseshell sleepyhead) — wreck each room; Nora tidies it with one thumb.
+A cosy hi-bit pixel-art tidy-up **story adventure** for Nora. Three street cats — **Kairi** (blonde British Shorthair), **Flash** (black tortoiseshell chaos agent) and **Yoongi** (grey tortoiseshell sleepyhead) — are looking for a home. Nora tidies the house with one thumb; every puzzle she helps them with moves their story forward.
 
-- **Platform:** Android (portrait), built with Godot 4.8 stable + GDScript, GL Compatibility renderer.
-- **Current APK (v0.1.1-m0 Timed Challenges):** [`release/CatChaosCleanup-M0.apk`](release/CatChaosCleanup-M0.apk) (~30 MB, arm64-v8a, signed for sideload testing). First built as Milestone 0 (`v0.1.0-m0`), updated with always-on challenge countdowns.
-- **Screenshots:** [`screenshots/`](screenshots) — 27 numbered 1080×1920 captures, including the countdown HUD and Time’s up screen (desktop 1080×1920 logical + tall 1080×2340 layout in `docs/design/tall_layout/`; Android emulator captures in `docs/design/android/`).
-- **GitHub:** <https://github.com/kevinwithay/cat-chaos-cleanup> (public) with releases `v0.1.1-m0` (current) and `v0.1.0-m0`.
-- **Playtest status:** Milestone 0 complete + Timed Challenges update ready for Nora to play. Full 100-level / asset-pass build waits for her feedback.
+- **Platform:** Android (portrait), Godot 4.8 stable + GDScript, GL Compatibility renderer.
+- **Current APK (v0.2.0-m0 — 100 levels + Story):** [`release/CatChaosCleanup-M0.apk`](release/CatChaosCleanup-M0.apk) (32,566,062 bytes / ~32.6 MB, arm64-v8a, signed for sideload testing).
+- **Screenshots:** [`screenshots/`](screenshots) — 29 numbered 1080×1920 captures (desktop 1080×1920 logical + tall 1080×2340 layout in `docs/design/tall_layout/`; Android emulator captures in `docs/design/android/`).
+- **GitHub:** <https://github.com/kevinwithay/cat-chaos-cleanup> (public) — releases `v0.2.0-m0` (current), `v0.1.1-m0`, `v0.1.0-m0`.
+- **Playtest status:** Full 100-level story version + art pass ready for Nora. Existing `v0.1.0-m0` / `v0.1.1-m0` installs update in-app.
 
 ---
 
@@ -20,19 +20,27 @@ One thumb, a countdown on every challenge, no energy, no paywalls, no forced ads
 | Dig sand (Sand Block) | Tap a block that touches 2+ same-colour blocks (3+ group) to clear them; blocks above fall down. Tap a group under 3 = gentle wiggle. |
 | Swap shelf items (Shelf Sort) | Tap one item, tap another. Match 3+ in a row/column to clear them. Cascades fall automatically. |
 | Scrub clean (Clean Swipe) | Rub a finger over mud/soap/dust blobs. Foam bursts when a blob pops. Reach 95% and the rest rinses itself. |
-| Merge room (Merge Room) | Tap **Open Goodie Box** for new tier-1 items, tap two identical items to merge them up a tier, deliver the three wishes to finish the studio makeover. |
+| Merge room (Merge Room) | Tap **Open Goodie Box** for new tier-1 items, tap two identical items to merge them up a tier, deliver the three wishes to finish the room makeover. |
 | Hint (💡) | Top HUD. Unlimited; plays one helpful move. |
 | Undo (↶) | Top HUD. Reverts the last placement / clear / swap / scrub stroke / merge. |
 | Restart (↻) | Top HUD. Asks before restarting; stars are safe. |
 | Pause | Top-left button or Android Back. Resume / Restart / Settings / Quit to Map / Debug. The countdown keeps running while Pause is open, so pausing is not a free break. |
+| Story Book | Book button on the Main Menu and Map (and on the Story Page reward card). Read every unlocked page + collectible. |
 | Settings | Menu gear or pause → Settings. |
 
-**Timed challenges (v0.1.1-m0)**
+### Story & rewards
 
-- **Every level and Daily Tidy starts with a countdown.** The HUD shows `time left · progress`; the title line shows the 3★ par time. Time limits are tuned to keep it challenging: Tidy Sort 34–85s (6–20 items), Sand Block 45–110s, Shelf Sort 48–65s, Clean Swipe 42/52s, Merge Room 120s, Daily Tidy 50s. Times live in `data/levels.json` (`time_limit`, `par_time`).
-- **Run out of time and the round ends:** a gentle **Time’s up!** screen gives **Try Again** or **Map**. No stars are awarded for that attempt, and your saved best stars are never removed.
-- **The clock keeps running while Pause (or Settings/Debug opened from Pause) is on screen.** Leaving the app with Home/backgrounding pauses the clock along with the game.
-- **Last 10 seconds:** the countdown text turns coral and ticks each second.
+- **The Adventures of a Street Cat** is told across **10 chapters (story beats) × 10 levels**. Each 10 levels is a new story beat, shown as its own chapter card on the map.
+- **First clear of any level unlocks its Story Page + a collectible keepsake** (100 pages, 100 collectibles; saved locally). The Win screen becomes **Story Page** on a first clear: tap it to read the illustrated page and see the collectible, then **Next Level** or **Map**. Replays earn no duplicate reward and go straight back to **Next Level**.
+- **Story Book** opens at the latest unlocked page on the menu/map and lets you page backward/forward through unlocked pages only. With no pages yet it shows a friendly locked cover.
+- Old saves from `v0.1.x` keep their stars, and every level with saved stars gets its matching Story Page + collectible automatically on first load.
+
+### Timed challenges (always on)
+
+- **Every level and Daily Tidy starts with a countdown.** The HUD leads with `time left · progress`; the title line shows the 3★ par (`Level 01 · Tidy Sort · 3★ par 0:24`). Last 10 seconds turn coral and tick once per second.
+- **Run out of time and the round ends:** a gentle **Time’s up!** screen gives **Try Again** (fresh countdown) or **Map**. No stars are awarded for that attempt, and saved best stars are never removed.
+- **Pause is not a free break:** the clock keeps running while Pause / Settings / Debug opened from Pause are on screen. Leaving the app with Home/backgrounding pauses the clock with the game.
+- **No timer-off switch.** Settings shows a locked **Timed challenges — ON** row.
 
 **Stars**
 
@@ -41,55 +49,57 @@ One thumb, a countdown on every challenge, no energy, no paywalls, no forced ads
 - **3★** finish before time runs out, with no hints, **and** within the level's par time.
 - Daily Tidy stars are recorded per date; repeats never lower your best. A timeout awards nothing and never lowers your best.
 
-**Daily Tidy Challenge** — seeded from the date, 3 rooms from a theme pool and 9 surprise items. Completing it on consecutive days grows a streak (`last_completed`, `streak`, `best_streak`, last 90 days of history).
+**Daily Tidy Challenge** — seeded from the date, 3 zones from a theme pool and 9 surprise items, 50s countdown / 35s par. Completing it on consecutive days grows a streak (`last_completed`, `streak`, `best_streak`, last 90 days of history).
 
 **Debug menu** (Settings → Debug menu, or Pause → Debug menu): Skip current level (grants 3★ and opens the win screen), Unlock all levels, Give 3★ to all, Lock all levels. Changes save immediately.
 
-**Settings:** Sound, Music, Haptics, **Timed challenges — always ON (info row, no off switch)**, Left-hand layout (mirrors the top HUD buttons on the next level), Auto-update check, Check now, Reset progress, Debug menu.
+**Settings:** Sound, Music, Haptics, **Timed challenges — always ON (info row)**, Left-hand layout (mirrors the top HUD buttons on the next level), Auto-update check, Check now, Reset progress, Debug menu.
 
 ---
 
-## 2. What is in Milestone 0
+## 2. What is in v0.2.0
 
-| Mode | M0 levels | Where in the house path | M0 features |
-|---|---|---|---|
-| Tidy Sort | 10 | Kitchen 1, 2; Bedroom 4; Wardrobe 6; Study 9; Bathroom 11; Storeroom 13; Yard 15; Café 17; Vanity 18 | 6 → 20 items, 3 → 5 zones, drag & drop, decoy-free gentle bounce, slot snap, per-zone progress, unlimited hint, undo, before/after bin tray reveal |
-| Sand Block | 5 | Bedroom 5; Bathroom 10; Storeroom 14; Studio 19, 21 | 6×7 → 9×10 grids, 3 → 6 colours, flood-fill groups of 3+, gravity, procedural sand-sheet cover so the picture stays hidden, magic sweep on deadlock (always finishable), undo, hidden reveal artwork |
-| Shelf Sort | 3 | Kitchen 3; Study 7; Café 16 | 4×4 and 4×5 shelves, 3–4 types (food, books, cosmetics), verify-by-solver generated boards, tap-swap, match-3+, gravity + cascades, auto-shuffle deadlock protection, undo, hint, target count to win |
-| Clean Swipe | 2 | Study 8 (Helmet Splash); Bathroom 12 (Sparkle Bathroom) | 34 / 42 procedural weighted blobs, four grime kinds, brush ring + foam bursts, live % clean, rubber-stamp undo snapshots, magic sponge hint, auto-rinse final 5% |
-| Merge Room | 1 chapter (3 wishes) | Studio 20 | 5×4 board, 3 chains × 3 tiers (lamp, plant, cushion), unlimited Goodie Box (no energy or generator cooldowns; the level countdown still applies), merge → deliver wishes → 4-stage studio makeover preview, undo, hint, before/after preview reveal |
+| Mode | Levels | Features |
+|---|---|---|
+| Tidy Sort | 40 | 6 → 30 items, 3 → 5 zones, 10 room themes (Kitchen, Bedroom, Wardrobe, Study Desk, Bathroom, Storeroom, Service Yard, Café, Vanity, Toy Room). Drag & drop, gentle bounce, slot snap, per-bin progress, hint, undo, before/after reveal. |
+| Sand Block | 25 | 6×7 → 9×10 grids, 3 → 6 colours, flood-fill groups of 3+, gravity, procedural sand cover, magic sweep on deadlock (always finishable), undo, hidden reveal artwork. |
+| Shelf Sort | 20 | 4×4, 4×5, 5×4 and 5×5 shelves, 3–4 types (food, books, cosmetics), verify-by-solver boards, tap-swap, match-3+, cascades, auto-shuffle + sweep deadlock protection, undo, hint, target count to win. |
+| Clean Swipe | 10 | 34 → 42 procedural weighted blobs, four grime kinds, six clean base objects (helmet, bathroom, bike, boots, window, sink), brush ring + foam bursts, live % clean, rubber-stamp undo snapshots, magic sponge hint, auto-rinse final 5%. |
+| Merge Room | 5 chapters (3 wishes each) | Studio, Kitchen, Bedroom, Garden and Forever Home makeovers. 5×4 board, 3 chains × 3 tiers (lamp, plant, cushion), unlimited Goodie Box (no energy/cooldowns; the level countdown still applies), merge → deliver wishes → 4-stage makeover preview, undo, hint. |
 
-**Total: 21 levels, 7 chapters × 3 nodes, 63 stars.** All 21 levels are reachable and finishable from a fresh save in real order; every mode is reachable from the house map. Every level and Daily Tidy runs on a countdown (`time_limit`) with a faster 3★ par target (`par_time`).
+**Total: 100 levels, 10 chapters (story beats) × 10 nodes, 300 stars, 100 story pages + 100 collectibles.** All 100 levels are reachable and finishable from a fresh save in real order; every mode is reachable from the map. Every level and Daily Tidy runs on a countdown (`time_limit`) with a faster 3★ par target (`par_time`): Tidy Sort 34–116s (par 24–84s), Sand Block 45–114s (par 32–82s), Shelf Sort 48–65s (par 34–48s), Clean Swipe 42–54s (par 30–39s), Merge Room 120–146s (par 85–104s), Daily Tidy 50s (par 35s).
 
-**Flow:** Splash → Main menu → Level map → Play → Win overlay (celebration art, star pops, before/after slider, Next Level / Replay / Map) → next level unlocks → save/load → settings → daily → debug.
+**Flow:** Splash → Main Menu → House Map (10 story-beat chapter cards, 10 level nodes each) → Play → Win overlay (celebration, star pops, before/after slider) → **Story Page reward** on first clear (illustration, 2–4 sentence page, collectible) → Next Level / Story Book / Map → save/load → settings → daily → debug.
 
-**Save data:** `user://cat_chaos_save.json` (local only, with `.backup.json` fallback). Contains `stars`, `settings`, `daily`, `intro_seen`. Writes on every change and on pause/close. No account, chat, analytics, ads, or tracking. The only network use is the GitHub update check/download described below.
+**Save data:** `user://cat_chaos_save.json` (local only, with `.backup.json` fallback). Contains `stars`, `settings`, `daily`, `story_pages`, `collectibles`, `intro_seen`. Writes on every change and on pause/close. No account, chat, analytics, ads, or tracking. The only network use is the GitHub update check/download described below.
 
 ---
 
 ## 3. Art direction + asset status
 
-The look pivoted to **hi-bit 16-bit pixel art** after Kevyn's feedback: crisp pixels, rich 32-colour palette, 3-tone shading, stepped deep-plum outlines, chamfered pixel windows, banded dithered backdrops, pixel fonts (Pixelify Sans + Press Start 2P). Full rules: [`docs/design/STYLE_GUIDE.md`](docs/design/STYLE_GUIDE.md).
+Hi-bit 16-bit pixel art: crisp visible pixels, rich 32-colour palette, stepped deep-plum outlines, chamfered pixel windows, banded dithered backdrops, pixel fonts (Pixelify Sans + Press Start 2P). Full rules: [`docs/design/STYLE_GUIDE.md`](docs/design/STYLE_GUIDE.md).
 
-**Gemini-generated key art (live in the build, generated in Kevyn's Chrome via gemini.google.com after direct API quota was exhausted):**
+**Gemini full art pass (generated in Kevyn's Chrome via gemini.google.com, then cropped/chroma-keyed, 32-colour quantised and pixel-grid down/upscaled by `tools/process_art_v2.py`):**
 
-| Asset | Manifest id | Final file |
-|---|---|---|
-| Kairi hero sprite (pixel art) | `cat_kairi` | `assets/gemini/cat_kairi.png` |
-| Flash hero sprite | `cat_flash` | `assets/gemini/cat_flash.png` |
-| Yoongi hero sprite | `cat_yoongi` | `assets/gemini/cat_yoongi.png` |
-| Logo wordmark “Cat Chaos Cleanup” | `logo_title` | `assets/gemini/logo_title.png` |
-| Hero messy living room (menu) | `bg_hero_room` | `assets/gemini/bg_hero_room.png` |
-| Level-complete celebration (“Hooray!”) | `art_celebration` | `assets/gemini/art_celebration.png` |
-| Sand reveal pictures (derived from the cats) | `reveal_kairi`, `reveal_yoongi`, `reveal_flash` | `assets/gemini/reveals/…` |
+| Group | Manifest entries | Gemini-active | Notes |
+|---|---|---|---|
+| Cats, logo, menu hero room, celebration | 6 | 6 | Original approved key art (cached from v0.1.0; never redesigned) |
+| Story illustrations (cover + 10 chapters) | 11 | 11 | Generated on the three approved cat references |
+| Room backgrounds (Tidy Sort) | 9 | 9 | 1008×820, inner frame trimmed, 3× pixel grid |
+| Tidy + Shelf item icons | 140 | 140 | 8× 4×4 chroma-keyed sheets + 1× 4×3 shelf sheet |
+| Sand block tiles | 6 | 6 | 3×2 chroma-keyed sheet, 160×160 |
+| Clean Swipe base objects | 6 | 6 | 900×900 transparent, custom hatched per object |
+| Merge Room items | 9 | 9 | 3×3 chroma-keyed sheet, 256×256 |
+| Merge Room final makeovers (`*_3`) | 5 | 5 | 960×460 final stage art for all 5 chapters |
+| Reveals (derived cat reveals + gem + cake) | 5 | 5 | 3 derived from approved cats + 2 Gemini pictures |
+| UI icons | 27 | 26 | 1× `ui_mode_shelf` stays on the hi-bit vector fallback (Gemini's shelf lost its thin books under chroma key) |
+| Merge Room earlier stages (`*_0`, `*_1`, `*_2`) | 15 | 0 | Intentional hi-bit pixel vector stage previews (empty → partial makeover) |
 
-**Still hand-built hi-bit pixel placeholders (198 assets, same relative paths + exact manifest sizes as their future Gemini replacements):** 9 Tidy room backgrounds, 140 item tiles (128 Tidy + 12 Shelf), 6 sand block tiles, 2 other Sand reveals (gem, cake), 2 Clean Swipe base objects (helmet, bathroom), 9 Merge items, 4 Merge studio stages, 26 UI icons. Every placeholder is a proper pixel asset, clearly labelled where relevant.
+**Result: 223 of 239 manifest assets are Gemini or derived-Gemini art**; the 16 non-Gemini entries are the 15 earlier makeover-stage previews and the 1 shelf UI icon, all proper hi-bit pixel art. See `assets/asset_manifest.json` / `docs/design/ASSET_MANIFEST.md` for every entry's active path, size and prompt id.
 
-- **Approval sheet:** [`docs/design/contact_sheet_M0.png`](docs/design/contact_sheet_M0.png) — approve the three locked cat designs + logo before any further packs are generated.
-- **Prompt log + outputs:** [`assets/prompts.md`](assets/prompts.md) — exact prompts P01–P06 used (and their Gemini downloads), plus ready prompt templates for every remaining room, item set, Clean object, Merge stage and icon.
-- **Manifest:** [`assets/asset_manifest.json`](assets/asset_manifest.json) / [`docs/design/ASSET_MANIFEST.md`](docs/design/ASSET_MANIFEST.md) — the game always reads each entry's `active` path.
+- **Prompts + outputs:** [`assets/prompts.md`](assets/prompts.md), job lists in `tools/`, raw outputs archived under `assets/gemini/raw/` (excluded from the APK via `.gdignore`).
+- **Manifest:** [`assets/asset_manifest.json`](assets/asset_manifest.json) / [`docs/design/ASSET_MANIFEST.md`](docs/design/ASSET_MANIFEST.md). The game always reads each entry's `active` path.
 - **Swap art without touching code:** drop the final PNG at its `assets/gemini/...` target with the listed size, then run `python3 tools/apply_assets.py`. It validates sizes and flips `active` + `status`.
-- **Raw Gemini downloads:** `assets/gemini/raw/*_raw.jpg` (excluded from the APK via `.gdignore`), processed by `python3 tools/process_gemini.py`.
 
 ---
 
@@ -99,24 +109,17 @@ The app checks the public GitHub Releases feed (`kevinwithay/cat-chaos-cleanup`)
 
 1. `Updater` (autoload) GETs the releases feed, picks the newest non-draft release that has a `.apk` asset, and compares its version with the installed `application/config/version`.
 2. If newer, the **Update available!** pixel prompt appears over the menu/map with the release notes.
-3. **Update now** downloads the APK into `user://updates/` inside the app with a visible progress bar, then calls `OS.shell_open(absolute_apk_path)`. Godot's Android runtime exposes the file through its FileProvider and Android's package installer asks to update the app (first time may ask to allow installs from Cat Chaos Cleanup).
+3. **Update now** downloads the APK into `user://updates/` inside the app with a visible progress bar, then calls `OS.shell_open(absolute_apk_path)`. Android's package installer asks to update the app.
 4. **Later** closes the prompt for this launch. Settings → **Check** asks again on demand.
 5. Download URLs are restricted to `https://github.com/kevinwithay/cat-chaos-cleanup/releases/download/...`. No other network requests exist.
 
-> The APK is signed with the local Android debug keystore so sideload updates work now. For a wider release, swap in Kevyn's release keystore in `export_presets.cfg` — updates require the same signing key as the installed app.
+> The APK is signed with the local Android debug keystore so sideload updates work. Updates require the same signing key as the installed app. Release notes are truncated in the in-app prompt (~300 chars), so `docs/releases/*.md` starts with short bullets.
 
 **Shipping the next version**
 
 1. Bump `application/config/version` in `project.godot` and `version/name` + `version/code` in `export_presets.cfg`.
-2. Build: `godot --headless --path . --import && godot --headless --path . --export-release Android release/CatChaosCleanup-M0.apk` (rename per version).
-3. Commit + tag, then:
-   ```bash
-   gh release create vX.Y.Z release/<apk> --repo kevinwithay/cat-chaos-cleanup \
-     --title "Cat Chaos Cleanup vX.Y.Z" --notes "What's new…"
-   ```
-   Installed copies find the release on their next launch (or Settings → Check) and update in-app.
-
-GitHub repo setup lives in `tools/github_release.sh` (placeholder-safe helper; see the handoff notes for the exact commands used).
+2. Build: `godot --headless --path . --import && godot --headless --path . --export-release Android release/CatChaosCleanup-M0.apk`.
+3. Commit + push, then `./tools/github_release.sh vX.Y.Z release/CatChaosCleanup-M0.apk docs/releases/vX.Y.Z.md`.
 
 ---
 
@@ -127,40 +130,43 @@ Cat Chaos Cleanup/
 ├─ project.godot, export_presets.cfg, icon.png
 ├─ scenes/main.tscn                  # single root Control -> scripts/app.gd
 ├─ scripts/
-│  ├─ app.gd                         # navigation, overlays, toasts, back handling, updater prompts
+│  ├─ app.gd                         # navigation, overlays, story reward flow, toasts, back handling, updater prompts
 │  ├─ autoplay.gd                    # headless smoke test + screenshot capture driver
 │  ├─ autoload/ assets.gd game_state.gd audio.gd updater.gd ui.gd
 │  ├─ modes/ base_mode.gd tidy_sort.gd tidy_zone_card.gd sand_block.gd shelf_sort.gd
 │  │         clean_canvas.gd clean_swipe.gd merge_room.gd
 │  ├─ screens/ splash_screen.gd main_menu.gd level_map.gd win_overlay.gd pause_overlay.gd
 │  │            settings_overlay.gd debug_overlay.gd confirm_overlay.gd howto_overlay.gd update_overlay.gd
+│  │            time_up_overlay.gd story_overlay.gd
 │  └─ ui/ card.gd effects_layer.gd ba_slider.gd toggle_switch.gd level_node.gd
-├─ data/levels.json                  # 21 levels, 7 chapters, daily pools, star rules (data-driven)
+├─ data/levels.json                  # 100 levels, 10 chapters, daily pools, star rules (data-driven)
+├─ data/story.json                   # "The Adventures of a Street Cat": 10 chapters, 100 pages, 100 collectibles
 ├─ assets/
 │  ├─ asset_manifest.json            # id -> active / placeholder / gemini / size / status / prompt id
-│  ├─ gemini/ (+ raw/, reveals/)     # final Gemini art active in the build
-│  ├─ placeholders/                  # 198 pixel placeholders, same paths + sizes as final slots
+│  ├─ gemini/ (+ raw/, rooms/, items/, sand/, clean/, ui/, merge/, story/, reveals/)
+│  ├─ placeholders/                  # hi-bit pixel fallbacks, same paths + sizes as final slots
 │  ├─ prompts.md, audio/, fonts/
-├─ tools/                            # build_data.py, gen_placeholders.py, gen_audio.py,
-│                                    # process_gemini.py, apply_assets.py, build_prompts.py,
-│                                    # build_contact_sheet.py, vector_art.py
-├─ docs/design/                      # STYLE_GUIDE.md, contact_sheet_M0.png, ASSET_MANIFEST.md
-├─ screenshots/                      # 01–27 numbered captures
+├─ tools/                            # build_data.py, build_campaign.py, build_story.py, gen_placeholders.py,
+│                                    # gen_audio.py, process_gemini.py, process_art_v2.py, gemini_run.py,
+│                                    # apply_assets.py, build_prompts.py, build_contact_sheet.py, vector_art.py
+├─ docs/design/                      # STYLE_GUIDE.md, contact_sheet_M0.png, ASSET_MANIFEST.md, tall_layout/, android/
+├─ docs/releases/v0.2.0-m0.md        # release notes
+├─ screenshots/                      # 01–29 numbered captures
 └─ release/CatChaosCleanup-M0.apk
 ```
 
-**Adding levels = data, not code.** `data/levels.json` drives order, chapters, unlocks, titles, star par times, and each mode's config (zones/items, sand grids, shelf grids, clean blobs, merge chains/goals). `tools/build_data.py` is the source of truth that generated the M0 JSON and manifest; shelf boards were verified by a DFS solver before being written.
+**Adding/changing levels = data, not code.** `data/levels.json` drives order, chapters, unlocks, titles, timers and each mode's config. `tools/build_data.py` is the source of truth for the original 21 levels; `tools/build_campaign.py` rebuilds that base and expands it to the verified 100-level campaign (shelf boards generated and solved by DFS before being written); `tools/build_story.py` writes `data/story.json`.
 
 ---
 
 ## 6. Verification
 
-- **Headless self-test** — `godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke` → **217 checks passed, 0 failed, 0 script errors** (see `docs/TEST_REPORT.md`): countdown limits loaded, timeout opens Time’s up with zero stars, Try Again starts a fresh countdown, timeout while paused closes Pause and never removes saved best stars; full 21-level progression in true house order with real mode logic under the tightened timers; Next Level flow; 3★ each; save/reload; Daily Tidy + streak; hint + undo (2★); new star matrix (no hints + under par = 3, hint or over par = 2, both = 1, timed out = 0); pause lets the clock run; restart confirm; Android back debounce; quit-to-map; settings persistence; left-hand layout; all debug actions; updater semver + release picker.
-- **Screenshot run** — `godot --path . --resolution 540x960 -- --fresh-save --test-save --no-update-check --autoplay=screens` captured 27 states (including `27_times_up.png`); 1080×1920 logical, upscaled 2× from the 540×960 window. Layout was also captured at 1080×2340 logical (`--resolution 432x936 --autoplay=tall`) for the tall-phone layout.
-- **Android emulator (Pixel 5 AVD, Android 16 / API 36, arm64-v8a, 1080×2340):** release APK installed and launched, full-screen layout fills 1080×2340 with no black bars, real adb touch drag placed Cheese into Fridge, wrong-zone drag bounced back, undo worked, unlimited hints completed the level to a 2★ win overlay, Next Level opened Fridge Fiesta, Home + relaunch resumed cleanly, no fatal/log errors. Android Back opening Pause was verified after adding a 320 ms debounce for the duplicate back notification.
-- **Updater:** release feed + APK flow verified on the emulator with an older-version test build (see `docs/TEST_REPORT.md`).
+- **Headless self-test** — `godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke` → **1306 checks passed, 0 failed, 0 script errors** (see `docs/TEST_REPORT.md`): locked Story Book state + back close; all 100 levels played in real order with real mode logic under the countdown; each first clear opens the Win overlay with **Story Page**, opens the illustrated reward card with the right page/collectible, blocks paging past the newest unlocked page, closes the Story Book back to the reward, and continues to the next level; all 10 chapter story beats reached; 300 stars, 100 story pages + 100 collectibles saved and reloaded; Story Book paging at page 100; Daily Tidy + streak; hint + undo (2★); star matrix; pause lets the clock run; timeout while paused never removes stars; restart confirm; Android back debounce; quit-to-map; settings persistence; left-hand layout; debug actions; updater semver + release picker.
+- **Screenshot run** — `godot --path . --resolution 540x960 -- --fresh-save --test-save --no-update-check --autoplay=screens` captured 29 states including `28_story_reward.png` and `29_story_book.png`; layout also captured at 1080×2340 logical (`--resolution 432x936 --autoplay=tall`).
+- **Android emulator (Pixel 5 AVD, Android 16 / API 36, arm64-v8a, 1080×2340):** v0.1.1-m0 installed; real in-app update flow v0.1.0-m0 → v0.1.1-m0 verified; countdown + Time’s up verified on device. v0.2.0-m0 update will be verified on the same emulator before hand-off.
+- **Art pass:** 223 / 239 manifest entries active from Gemini-derived art (see §3); all 100 levels solved in the smoke run with those assets active.
 
-Known issues / notes are listed in `docs/TEST_REPORT.md` and the handoff message: the 198 placeholders are intentional until the Gemini asset pass; APK uses the debug signing key; update install requires the “install unknown apps” confirmation on first use; no iOS/desktop packaging is in scope (Android only per brief).
+Known notes: APK uses the debug signing key; update install requires the “install unknown apps” confirmation on first use; no iOS/desktop packaging (Android only per brief). The 15 earlier Merge stage previews and one shelf icon stay on intentional hi-bit vector fallbacks.
 
 ---
 
@@ -168,28 +174,33 @@ Known issues / notes are listed in `docs/TEST_REPORT.md` and the handoff message
 
 ```bash
 # 1. Regenerate data + placeholders + audio (optional; committed outputs already exist)
-python3 tools/build_data.py
-python3 tools/gen_placeholders.py
+python3 tools/build_campaign.py          # rebuilds 21-level base, expands to 100 levels (runs build_data + apply_assets)
+python3 tools/build_story.py             # writes data/story.json (10 chapters, 100 pages, 100 collectibles)
+python3 tools/gen_placeholders.py        # hi-bit fallbacks, including story art / new clean + merge stages
 python3 tools/gen_audio.py
-python3 tools/apply_assets.py
-# 2. Import + run tests (needs Godot 4.8 and the Android export template)
+python3 tools/apply_assets.py            # flips active paths for every processed Gemini PNG
+# 2. Optional: regenerate Gemini art in Chrome (needs browse relay + logged-in Gemini)
+#    python3 tools/gemini_run.py jobs.json <tab>   -> writes <name>.b64 in the temp root
+#    python3 tools/process_art_v2.py all            -> decodes + quantises + pixel-grid writes assets/gemini/
+# 3. Import + tests (needs Godot 4.8 and the Android export template)
 godot --headless --path . --import
 godot --headless --path . -- --fresh-save --test-save --no-update-check --autoplay=smoke
-# 3. Export the signed release APK
+# 4. Export the signed release APK
 godot --headless --path . --export-release Android release/CatChaosCleanup-M0.apk
 ```
 
-Android toolchain on this Mac: SDK at `/opt/homebrew/share/android-commandlinetools` (platforms android-36/37, build-tools 36.1.0 installed for Godot), Temurin JDK 17 in `~/Library/Application Support/Godot/jdk17`, export templates `android_debug.apk` / `android_release.apk` in `~/Library/Application Support/Godot/export_templates/4.8.stable`, debug keystore in `~/Library/Application Support/Godot/keystores/debug.keystore`.
+Android toolchain on this Mac: SDK at `/opt/homebrew/share/android-commandlinetools` (platforms android-36/37, build-tools 36.1.0), Temurin JDK 17 in `~/Library/Application Support/Godot/jdk17`, export templates `android_debug.apk` / `android_release.apk` in `~/Library/Application Support/Godot/export_templates/4.8.stable`, debug keystore in `~/Library/Application Support/Godot/keystores/debug.keystore`.
 
 ## 8. Credits + licences
 
-- Game design/code/placeholder pixel art: built for Kevyn (`kevinwithay`) with OpenCode, 20 Dec 2026.
-- Gemini key art: generated in Kevyn's Chrome via gemini.google.com; prompts and raw outputs archived in `assets/prompts.md` and `assets/gemini/raw/`.
+- Game design/code/level design/story/direction: built for Kevyn (`kevinwithay`) with OpenCode, 20 Dec 2026.
+- Gemini art: generated in Kevyn's Chrome via gemini.google.com (Nano Banana 3), using the approved cat sprites as references for the story illustrations; prompts and raw outputs archived in `assets/prompts.md` and `assets/gemini/raw/`.
 - Fonts: **Pixelify Sans** and **Press Start 2P**, SIL Open Font License (licence texts in `assets/fonts/OFL-*.txt`).
 - All SFX + the looping music bed are synthesised locally by `tools/gen_audio.py` (no third-party samples).
 - Names Kairi (blonde British Shorthair), Flash (black tortoiseshell) and Yoongi (grey tortoiseshell) are the project's own character names.
 
-## 9. Next milestones (after playtest feedback)
+## 9. Next (after Nora's playtest)
 
-1. **Asset pass (after contact-sheet approval):** generate the remaining rooms, item sets, sand blocks, reveals, Clean objects, Merge items/stages and optional icons with Gemini (in Chrome, same prompts/style), replace placeholders via `apply_assets.py`, re-capture the contact sheet.
-2. **Full build:** scale to 100+ levels using the data templates (40 Tidy Sort, 25 Sand Block, 20 Shelf Sort, 10 Clean Swipe, 5 Merge Room chapters + daily pool expansion), add room unlocks/cosmetics/wallpapers/furniture rewards, multi-pose cat art, deeper SFX pass, final APK + release notes.
+1. Tune any timers / difficulty from her first 100-level runs (all timers are plain data in `data/levels.json`).
+2. Replace the 15 earlier Merge makeover stage previews and `ui_mode_shelf` if desired.
+3. Collect her feedback for the next story arc / extra chapters, outfits and room decoration rewards.

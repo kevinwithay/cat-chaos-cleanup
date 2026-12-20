@@ -2,6 +2,7 @@ extends Control
 ## Win celebration: Gemini celebration art, popping stars, before/after slider, next/replay/map.
 
 signal next_requested
+signal story_requested
 signal replay_requested
 signal map_requested
 signal home_requested
@@ -18,9 +19,11 @@ var result: Dictionary = {}
 var _star_nodes: Array[TextureRect] = []
 var _star_row_center := Vector2(540, 690)
 var _unlock_label: Label
+var _primary_btn: Button
 var _info_line := ""
 var _is_daily := false
 var _has_next := false
+var _has_story := false
 var _next_id := ""
 var _animated := false
 
@@ -40,6 +43,7 @@ func _ready() -> void:
 	_is_daily = bool(level.get("is_daily", false))
 	_next_id = str(level.get("next", ""))
 	_has_next = (not _is_daily) and _next_id != ""
+	_has_story = (not _is_daily) and bool(result.get("new_story", false))
 	var stars := int(result.get("stars", 1))
 
 	# pixel window panel
@@ -128,13 +132,18 @@ func _ready() -> void:
 	add_child(_unlock_label)
 	_compute_info(stars)
 
-	# primary button
+	# primary button: a first clear leads into the story page reward first
 	var primary_text := "Next Level" if _has_next else "Back to Map"
 	var primary_icon := "ui_play" if _has_next else "ui_home"
-	var primary := UI.button(primary_text, primary_icon, UI.MINT, Vector2(860, 152), 50, 84)
-	primary.position = Vector2(110, 1448)
-	primary.pressed.connect(_on_primary)
-	add_child(primary)
+	var primary_col := UI.MINT
+	if _has_story:
+		primary_text = "Story Page"
+		primary_icon = "ui_story"
+		primary_col = UI.GOLD
+	_primary_btn = UI.button(primary_text, primary_icon, primary_col, Vector2(860, 152), 50, 84)
+	_primary_btn.position = Vector2(110, 1448)
+	_primary_btn.pressed.connect(_on_primary)
+	add_child(_primary_btn)
 
 	# secondary row
 	var replay := UI.button("Replay", "ui_restart", UI.BUTTER, Vector2(418, 124), 40, 72)
@@ -176,10 +185,15 @@ func _compute_info(stars: int) -> void:
 		_info_line = "Lovely work! Replay any time."
 	if new_best and bool(result.get("debug_skip", false)):
 		_info_line = "Debug skip · stars granted"
+	if _has_story:
+		_info_line = "New story page + collectible unlocked!"
+		_unlock_label.modulate = Color(UI.CORAL.r, UI.CORAL.g, UI.CORAL.b, 1.0)
 	_unlock_label.text = _info_line
 
 func _on_primary() -> void:
-	if _has_next:
+	if _has_story:
+		story_requested.emit()
+	elif _has_next:
 		next_requested.emit()
 	else:
 		map_requested.emit()

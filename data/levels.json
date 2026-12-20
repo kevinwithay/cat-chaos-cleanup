@@ -1,71 +1,249 @@
 {
- "version": 2,
- "milestone": 0,
+ "version": 3,
+ "milestone": 1,
  "title": "Cat Chaos Cleanup",
- "generated_at": "2026-12-20T12:52:25+08:00",
+ "story_title": "The Adventures of a Street Cat",
+ "generated_at": "2026-12-20T13:18:32+08:00",
  "chapters": [
   {
-   "id": "kitchen",
-   "name": "Sunny Kitchen",
-   "subtitle": "Cereal bandits struck here.",
-   "color": "#FFE39A",
-   "accent": "#FFB86B",
-   "icon": "ui_mode_tidy",
-   "bg": "#FFF1CF"
-  },
-  {
-   "id": "bedroom",
-   "name": "Dreamy Bedroom",
-   "subtitle": "Socks everywhere. Everywhere.",
-   "color": "#D9C4F5",
-   "accent": "#B79BEB",
+   "id": "ch01",
+   "index": 1,
+   "name": "The Back-Alley Trio",
+   "subtitle": "Three street cats, one cardboard box.",
+   "color": "#FFD45C",
+   "accent": "#D98A2B",
    "icon": "ui_mode_sand",
-   "bg": "#F2EAFC"
+   "bg": "#FFF1CF",
+   "story_art": "story_ch0",
+   "level_ids": [
+    "tidy_kitchen_1",
+    "tidy_kitchen_2",
+    "tidy_bedroom_1",
+    "tidy_wardrobe_1",
+    "shelf_1",
+    "shelf_2",
+    "sand_1",
+    "sand_2",
+    "sand_3",
+    "clean_helmet"
+   ],
+   "story_summary": "Behind the café, Kairi, Flash and Yoongi share a soggy cardboard box and a lot of big feelings."
   },
   {
-   "id": "study",
-   "name": "Study & Entry",
-   "subtitle": "Books, boots and a muddy helmet.",
-   "color": "#A9E5D1",
-   "accent": "#3E9C8B",
-   "icon": "ui_mode_shelf",
-   "bg": "#E9F8F1"
-  },
-  {
-   "id": "bathroom",
-   "name": "Bubble Bathroom",
-   "subtitle": "Foam on the mirror, mud on the mat.",
-   "color": "#B9DFFF",
-   "accent": "#5A9ED6",
-   "icon": "ui_mode_clean",
-   "bg": "#EAF4FF"
-  },
-  {
-   "id": "storeroom",
-   "name": "Storeroom & Yard",
-   "subtitle": "Boxes, bikes and balcony plants.",
+   "id": "ch02",
+   "index": 2,
+   "name": "A Window Full of Warmth",
+   "subtitle": "A golden light and a kind pair of hands.",
    "color": "#FFD0B3",
    "accent": "#E58C5A",
    "icon": "ui_mode_tidy",
-   "bg": "#FFF0E5"
+   "bg": "#FFF0E5",
+   "story_art": "story_ch1",
+   "level_ids": [
+    "tidy_desk_1",
+    "tidy_bathroom_1",
+    "tidy_storeroom_1",
+    "tidy_yard_1",
+    "shelf_3",
+    "shelf_c02_2",
+    "sand_4",
+    "sand_5",
+    "clean_bathroom",
+    "merge_studio_1"
+   ],
+   "story_summary": "A golden window and a kind pair of hands make the three street cats wonder if there is room for them inside."
   },
   {
-   "id": "cafe",
-   "name": "Café & Vanity",
-   "subtitle": "Crumbs at the counter, glitter at the mirror.",
+   "id": "ch03",
+   "index": 3,
+   "name": "The Kitchen Heist",
+   "subtitle": "Flash meets a cereal box. Chaos follows.",
+   "color": "#A9E5D1",
+   "accent": "#3E9C8B",
+   "icon": "ui_mode_shelf",
+   "bg": "#E9F8F1",
+   "story_art": "story_ch2",
+   "level_ids": [
+    "tidy_cafe_1",
+    "tidy_vanity_1",
+    "tidy_c03_03",
+    "tidy_c03_04",
+    "shelf_02",
+    "shelf_03",
+    "sand_01",
+    "sand_02",
+    "sand_03",
+    "clean_01"
+   ],
+   "story_summary": "Flash discovers the kitchen, a cereal box takes the blame, and the trio learns that tidying together is faster than tidying alone."
+  },
+  {
+   "id": "ch04",
+   "index": 4,
+   "name": "Bedroom Whiskers",
+   "subtitle": "Yoongi tries every cushion in the house.",
+   "color": "#D9C4F5",
+   "accent": "#8B6BB1",
+   "icon": "ui_mode_sand",
+   "bg": "#F2EAFC",
+   "story_art": "story_ch3",
+   "level_ids": [
+    "tidy_c04_01",
+    "tidy_c04_02",
+    "tidy_c04_03",
+    "tidy_c04_04",
+    "shelf_04",
+    "shelf_05",
+    "sand_04",
+    "sand_05",
+    "clean_02",
+    "merge_kitchen_1"
+   ],
+   "story_summary": "Yoongi tests every cushion, Flash builds a blanket mountain, and Kairi discovers that making a bed can be a team sport."
+  },
+  {
+   "id": "ch05",
+   "index": 5,
+   "name": "Rain on the Roof",
+   "subtitle": "A storm, a storeroom and three dry blankets.",
+   "color": "#B9DFFF",
+   "accent": "#5A9ED6",
+   "icon": "ui_mode_clean",
+   "bg": "#EAF4FF",
+   "story_art": "story_ch4",
+   "level_ids": [
+    "tidy_c05_01",
+    "tidy_c05_02",
+    "tidy_c05_03",
+    "tidy_c05_04",
+    "shelf_06",
+    "shelf_07",
+    "sand_06",
+    "sand_07",
+    "sand_08",
+    "clean_03"
+   ],
+   "story_summary": "A storm floods the alley, so the cats shelter in Nora's storeroom and turn a dusty mountain of boxes into a dry little camp."
+  },
+  {
+   "id": "ch06",
+   "index": 6,
+   "name": "Café Crumbs",
+   "subtitle": "The trio becomes the talk of the café.",
    "color": "#FFB7C5",
    "accent": "#E06A85",
    "icon": "ui_mode_merge",
-   "bg": "#FFF0F3"
+   "bg": "#FFF0F3",
+   "story_art": "story_ch5",
+   "level_ids": [
+    "tidy_c06_01",
+    "tidy_c06_02",
+    "tidy_c06_03",
+    "tidy_c06_04",
+    "shelf_08",
+    "shelf_09",
+    "sand_09",
+    "sand_10",
+    "clean_04",
+    "merge_bedroom_1"
+   ],
+   "story_summary": "Nora's café opens for the morning rush and the trio learns that helping customers can be delicious, chaotic and very loud."
   },
   {
-   "id": "studio",
-   "name": "Dream Studio",
-   "subtitle": "The big makeover finale.",
-   "color": "#E3D4F7",
-   "accent": "#8B6BB1",
+   "id": "ch07",
+   "index": 7,
+   "name": "The Little Garden",
+   "subtitle": "Muddy paws, new sprouts, fresh starts.",
+   "color": "#B9F0DA",
+   "accent": "#3E9C8B",
+   "icon": "ui_mode_shelf",
+   "bg": "#E9F8F1",
+   "story_art": "story_ch6",
+   "level_ids": [
+    "tidy_c07_01",
+    "tidy_c07_02",
+    "tidy_c07_03",
+    "tidy_c07_04",
+    "shelf_10",
+    "shelf_11",
+    "sand_11",
+    "sand_12",
+    "sand_13",
+    "clean_05"
+   ],
+   "story_summary": "A patch of sunlight behind the café becomes a tiny garden, and three cats discover that plants and paws can be friends."
+  },
+  {
+   "id": "ch08",
+   "index": 8,
+   "name": "A Door Left Open",
+   "subtitle": "Nobody says stay. Nobody leaves.",
+   "color": "#FFD9A0",
+   "accent": "#D98A2B",
+   "icon": "ui_mode_tidy",
+   "bg": "#FFF4DE",
+   "story_art": "story_ch7",
+   "level_ids": [
+    "tidy_c08_01",
+    "tidy_c08_02",
+    "tidy_c08_03",
+    "tidy_c08_04",
+    "shelf_12",
+    "shelf_13",
+    "sand_14",
+    "sand_15",
+    "clean_06",
+    "merge_garden_1"
+   ],
+   "story_summary": "Neighbours start to notice the tidy café and its three helpers, and Nora's door stays open a little wider every day."
+  },
+  {
+   "id": "ch09",
+   "index": 9,
+   "name": "The Night Before Home",
+   "subtitle": "One last mess before the big day.",
+   "color": "#D4BEFF",
+   "accent": "#7455B8",
+   "icon": "ui_mode_sand",
+   "bg": "#F3EDFC",
+   "story_art": "story_ch8",
+   "level_ids": [
+    "tidy_c09_01",
+    "tidy_c09_02",
+    "tidy_c09_03",
+    "tidy_c09_04",
+    "shelf_14",
+    "shelf_15",
+    "sand_16",
+    "sand_17",
+    "sand_18",
+    "clean_07"
+   ],
+   "story_summary": "One last room, one last mess and a long quiet night. Tomorrow, Nora has a very special surprise for three street cats."
+  },
+  {
+   "id": "ch10",
+   "index": 10,
+   "name": "Forever Home",
+   "subtitle": "Three bowls, three beds, one family.",
+   "color": "#FFC4CF",
+   "accent": "#C94F6D",
    "icon": "ui_mode_merge",
-   "bg": "#F3EDFC"
+   "bg": "#FFF0F3",
+   "story_art": "story_ch9",
+   "level_ids": [
+    "tidy_c10_01",
+    "tidy_c10_02",
+    "tidy_c10_03",
+    "tidy_c10_04",
+    "shelf_16",
+    "shelf_17",
+    "sand_19",
+    "sand_20",
+    "clean_08",
+    "merge_home_1"
+   ],
+   "story_summary": "The living room is finished, the door is open, and three former street cats finally have a place to call their own."
   }
  ],
  "levels": [
@@ -131,10 +309,11 @@
     ]
    },
    "index": 1,
-   "chapter": "kitchen",
-   "unlock_prev": null,
+   "chapter": "ch01",
+   "unlock_prev": "",
    "next": "tidy_kitchen_2",
-   "time_limit": 34
+   "time_limit": 34,
+   "story_page": 1
   },
   {
    "id": "tidy_kitchen_2",
@@ -213,65 +392,11 @@
     ]
    },
    "index": 2,
-   "chapter": "kitchen",
+   "chapter": "ch01",
    "unlock_prev": "tidy_kitchen_1",
-   "next": "shelf_1",
-   "time_limit": 44
-  },
-  {
-   "id": "shelf_1",
-   "mode": "shelf",
-   "mode_name": "Shelf Sort",
-   "title": "Pantry Shuffle",
-   "room": "Kitchen",
-   "par_time": 34,
-   "coach": "Tap two goodies to swap them. Line up 3!",
-   "config": {
-    "rows": 4,
-    "cols": 4,
-    "theme": "food",
-    "shelf_name": "Sweet treats",
-    "target_clear": 9,
-    "seed": 31,
-    "types": [
-     {
-      "art": "shelf_cupcake",
-      "name": "Cupcake",
-      "color": "#FFB7C5",
-      "symbol": "cupcake"
-     },
-     {
-      "art": "shelf_donut",
-      "name": "Donut",
-      "color": "#FFD0B3",
-      "symbol": "donut"
-     },
-     {
-      "art": "shelf_cookie",
-      "name": "Cookie",
-      "color": "#FFE39A",
-      "symbol": "cookie"
-     },
-     {
-      "art": "shelf_macaron",
-      "name": "Macaron",
-      "color": "#D9C4F5",
-      "symbol": "macaron"
-     }
-    ],
-    "grid": [
-     "0011",
-     "1200",
-     "2012",
-     "2200"
-    ],
-    "verified_solution_nodes": 4
-   },
-   "index": 3,
-   "chapter": "kitchen",
-   "unlock_prev": "tidy_kitchen_2",
    "next": "tidy_bedroom_1",
-   "time_limit": 48
+   "time_limit": 44,
+   "story_page": 2
   },
   {
    "id": "tidy_bedroom_1",
@@ -344,41 +469,12 @@
      }
     ]
    },
-   "index": 4,
-   "chapter": "bedroom",
-   "unlock_prev": "shelf_1",
-   "next": "sand_1",
-   "time_limit": 40
-  },
-  {
-   "id": "sand_1",
-   "mode": "sand",
-   "mode_name": "Sand Block",
-   "title": "Sock Drawer Dig",
-   "room": "Sock Drawer",
-   "par_time": 32,
-   "coach": "Somebody buried the sock drawer in sand!",
-   "config": {
-    "cols": 6,
-    "rows": 7,
-    "colors": 3,
-    "reveal": "reveal_kairi",
-    "grid": [
-     "112110",
-     "221211",
-     "110111",
-     "101002",
-     "210100",
-     "101221",
-     "010011"
-    ],
-    "bg": "#FFE9B8"
-   },
-   "index": 5,
-   "chapter": "bedroom",
-   "unlock_prev": "tidy_bedroom_1",
+   "index": 3,
+   "chapter": "ch01",
+   "unlock_prev": "tidy_kitchen_2",
    "next": "tidy_wardrobe_1",
-   "time_limit": 45
+   "time_limit": 40,
+   "story_page": 3
   },
   {
    "id": "tidy_wardrobe_1",
@@ -476,11 +572,68 @@
      }
     ]
    },
-   "index": 6,
-   "chapter": "bedroom",
-   "unlock_prev": "sand_1",
+   "index": 4,
+   "chapter": "ch01",
+   "unlock_prev": "tidy_bedroom_1",
+   "next": "shelf_1",
+   "time_limit": 55,
+   "story_page": 4
+  },
+  {
+   "id": "shelf_1",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Pantry Shuffle",
+   "room": "Kitchen",
+   "par_time": 34,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 4,
+    "cols": 4,
+    "theme": "food",
+    "shelf_name": "Sweet treats",
+    "target_clear": 9,
+    "seed": 31,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "0011",
+     "1200",
+     "2012",
+     "2200"
+    ],
+    "verified_solution_nodes": 4
+   },
+   "index": 5,
+   "chapter": "ch01",
+   "unlock_prev": "tidy_wardrobe_1",
    "next": "shelf_2",
-   "time_limit": 55
+   "time_limit": 48,
+   "story_page": 5
   },
   {
    "id": "shelf_2",
@@ -531,11 +684,108 @@
     ],
     "verified_solution_nodes": 3
    },
+   "index": 6,
+   "chapter": "ch01",
+   "unlock_prev": "shelf_1",
+   "next": "sand_1",
+   "time_limit": 60,
+   "story_page": 6
+  },
+  {
+   "id": "sand_1",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Sock Drawer Dig",
+   "room": "Sock Drawer",
+   "par_time": 32,
+   "coach": "Somebody buried the sock drawer in sand!",
+   "config": {
+    "cols": 6,
+    "rows": 7,
+    "colors": 3,
+    "reveal": "reveal_kairi",
+    "grid": [
+     "112110",
+     "221211",
+     "110111",
+     "101002",
+     "210100",
+     "101221",
+     "010011"
+    ],
+    "bg": "#FFE9B8"
+   },
    "index": 7,
-   "chapter": "study",
-   "unlock_prev": "tidy_wardrobe_1",
+   "chapter": "ch01",
+   "unlock_prev": "shelf_2",
+   "next": "sand_2",
+   "time_limit": 45,
+   "story_page": 7
+  },
+  {
+   "id": "sand_2",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Bubble Hideout",
+   "room": "Bubble Hideout",
+   "par_time": 44,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 7,
+    "rows": 8,
+    "colors": 4,
+    "reveal": "reveal_yoongi",
+    "grid": [
+     "2120330",
+     "2131133",
+     "2011313",
+     "0301032",
+     "2023120",
+     "1310303",
+     "1220100",
+     "3003210"
+    ],
+    "bg": "#D3EAFF"
+   },
+   "index": 8,
+   "chapter": "ch01",
+   "unlock_prev": "sand_1",
+   "next": "sand_3",
+   "time_limit": 60,
+   "story_page": 8
+  },
+  {
+   "id": "sand_3",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Storeroom Secrets",
+   "room": "Storeroom",
+   "par_time": 55,
+   "coach": "Bigger sand piles, four colours. Keep digging!",
+   "config": {
+    "cols": 7,
+    "rows": 9,
+    "colors": 4,
+    "reveal": "reveal_gem",
+    "grid": [
+     "2301332",
+     "0201101",
+     "1233130",
+     "0223313",
+     "1011101",
+     "2033232",
+     "0200030",
+     "0100201",
+     "3103330"
+    ],
+    "bg": "#FFE0C7"
+   },
+   "index": 9,
+   "chapter": "ch01",
+   "unlock_prev": "sand_2",
    "next": "clean_helmet",
-   "time_limit": 60
+   "time_limit": 75,
+   "story_page": 9
   },
   {
    "id": "clean_helmet",
@@ -565,11 +815,12 @@
      0.46
     ]
    },
-   "index": 8,
-   "chapter": "study",
-   "unlock_prev": "shelf_2",
+   "index": 10,
+   "chapter": "ch01",
+   "unlock_prev": "sand_3",
    "next": "tidy_desk_1",
-   "time_limit": 42
+   "time_limit": 42,
+   "story_page": 10
   },
   {
    "id": "tidy_desk_1",
@@ -667,42 +918,12 @@
      }
     ]
    },
-   "index": 9,
-   "chapter": "study",
+   "index": 11,
+   "chapter": "ch02",
    "unlock_prev": "clean_helmet",
-   "next": "sand_2",
-   "time_limit": 55
-  },
-  {
-   "id": "sand_2",
-   "mode": "sand",
-   "mode_name": "Sand Block",
-   "title": "Bubble Hideout",
-   "room": "Bubble Hideout",
-   "par_time": 44,
-   "coach": "Tap 3+ touching blocks of the same colour to dig.",
-   "config": {
-    "cols": 7,
-    "rows": 8,
-    "colors": 4,
-    "reveal": "reveal_yoongi",
-    "grid": [
-     "2120330",
-     "2131133",
-     "2011313",
-     "0301032",
-     "2023120",
-     "1310303",
-     "1220100",
-     "3003210"
-    ],
-    "bg": "#D3EAFF"
-   },
-   "index": 10,
-   "chapter": "bathroom",
-   "unlock_prev": "tidy_desk_1",
    "next": "tidy_bathroom_1",
-   "time_limit": 60
+   "time_limit": 55,
+   "story_page": 11
   },
   {
    "id": "tidy_bathroom_1",
@@ -800,45 +1021,12 @@
      }
     ]
    },
-   "index": 11,
-   "chapter": "bathroom",
-   "unlock_prev": "sand_2",
-   "next": "clean_bathroom",
-   "time_limit": 55
-  },
-  {
-   "id": "clean_bathroom",
-   "mode": "clean",
-   "mode_name": "Clean Swipe",
-   "title": "Sparkle Bathroom",
-   "room": "Bubble Bathroom",
-   "par_time": 38,
-   "coach": "Scrub every soap cloud until the room sparkles.",
-   "config": {
-    "object_art": "clean_bathroom",
-    "object_name": "Bathtub",
-    "blob_count": 42,
-    "seed": 97,
-    "target": 0.95,
-    "bg": "#FFE0C7",
-    "blob_kinds": [
-     "soap",
-     "soap",
-     "dust",
-     "mud"
-    ],
-    "rect": [
-     0.2,
-     0.27,
-     0.6,
-     0.48
-    ]
-   },
    "index": 12,
-   "chapter": "bathroom",
-   "unlock_prev": "tidy_bathroom_1",
+   "chapter": "ch02",
+   "unlock_prev": "tidy_desk_1",
    "next": "tidy_storeroom_1",
-   "time_limit": 52
+   "time_limit": 55,
+   "story_page": 12
   },
   {
    "id": "tidy_storeroom_1",
@@ -957,42 +1145,11 @@
     ]
    },
    "index": 13,
-   "chapter": "storeroom",
-   "unlock_prev": "clean_bathroom",
-   "next": "sand_3",
-   "time_limit": 65
-  },
-  {
-   "id": "sand_3",
-   "mode": "sand",
-   "mode_name": "Sand Block",
-   "title": "Storeroom Secrets",
-   "room": "Storeroom",
-   "par_time": 55,
-   "coach": "Bigger sand piles, four colours. Keep digging!",
-   "config": {
-    "cols": 7,
-    "rows": 9,
-    "colors": 4,
-    "reveal": "reveal_gem",
-    "grid": [
-     "2301332",
-     "0201101",
-     "1233130",
-     "0223313",
-     "1011101",
-     "2033232",
-     "0200030",
-     "0100201",
-     "3103330"
-    ],
-    "bg": "#FFE0C7"
-   },
-   "index": 14,
-   "chapter": "storeroom",
-   "unlock_prev": "tidy_storeroom_1",
+   "chapter": "ch02",
+   "unlock_prev": "tidy_bathroom_1",
    "next": "tidy_yard_1",
-   "time_limit": 75
+   "time_limit": 65,
+   "story_page": 13
   },
   {
    "id": "tidy_yard_1",
@@ -1110,11 +1267,12 @@
      }
     ]
    },
-   "index": 15,
-   "chapter": "storeroom",
-   "unlock_prev": "sand_3",
+   "index": 14,
+   "chapter": "ch02",
+   "unlock_prev": "tidy_storeroom_1",
    "next": "shelf_3",
-   "time_limit": 70
+   "time_limit": 70,
+   "story_page": 14
   },
   {
    "id": "shelf_3",
@@ -1165,11 +1323,314 @@
     ],
     "verified_solution_nodes": 4
    },
-   "index": 16,
-   "chapter": "cafe",
+   "index": 15,
+   "chapter": "ch02",
    "unlock_prev": "tidy_yard_1",
+   "next": "shelf_c02_2",
+   "time_limit": 65,
+   "story_page": 15
+  },
+  {
+   "id": "shelf_c02_2",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Pantry Shuffle II",
+   "room": "Kitchen",
+   "par_time": 36,
+   "time_limit": 50,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 4,
+    "cols": 4,
+    "theme": "food",
+    "shelf_name": "Snack Stack",
+    "target_clear": 9,
+    "seed": 230,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "1201",
+     "0121",
+     "1002",
+     "1101"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch02",
+   "index": 16,
+   "story_page": 16,
+   "next": "sand_4",
+   "unlock_prev": "shelf_3"
+  },
+  {
+   "id": "sand_4",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Café Crunch",
+   "room": "Café Counter",
+   "par_time": 66,
+   "coach": "Five colours now. Look for big groups first.",
+   "config": {
+    "cols": 8,
+    "rows": 9,
+    "colors": 5,
+    "reveal": "reveal_cake",
+    "grid": [
+     "04041324",
+     "24142023",
+     "22022044",
+     "10104330",
+     "03004333",
+     "24413144",
+     "01311130",
+     "43033404",
+     "34323410"
+    ],
+    "bg": "#FFD7DE"
+   },
+   "index": 17,
+   "chapter": "ch02",
+   "unlock_prev": "shelf_c02_2",
+   "next": "sand_5",
+   "time_limit": 90,
+   "story_page": 17
+  },
+  {
+   "id": "sand_5",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Studio Finale",
+   "room": "Dream Studio",
+   "par_time": 80,
+   "coach": "The big dig! Six colours, one very happy Flash.",
+   "config": {
+    "cols": 9,
+    "rows": 10,
+    "colors": 6,
+    "reveal": "reveal_flash",
+    "grid": [
+     "030445414",
+     "424401515",
+     "222421010",
+     "132150545",
+     "131540234",
+     "351114033",
+     "530202520",
+     "311302511",
+     "553021545",
+     "301212433"
+    ],
+    "bg": "#E3D4F7"
+   },
+   "index": 18,
+   "chapter": "ch02",
+   "unlock_prev": "sand_4",
+   "next": "clean_bathroom",
+   "time_limit": 110,
+   "story_page": 18
+  },
+  {
+   "id": "clean_bathroom",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Sparkle Bathroom",
+   "room": "Bubble Bathroom",
+   "par_time": 38,
+   "coach": "Scrub every soap cloud until the room sparkles.",
+   "config": {
+    "object_art": "clean_bathroom",
+    "object_name": "Bathtub",
+    "blob_count": 42,
+    "seed": 97,
+    "target": 0.95,
+    "bg": "#FFE0C7",
+    "blob_kinds": [
+     "soap",
+     "soap",
+     "dust",
+     "mud"
+    ],
+    "rect": [
+     0.2,
+     0.27,
+     0.6,
+     0.48
+    ]
+   },
+   "index": 19,
+   "chapter": "ch02",
+   "unlock_prev": "sand_5",
+   "next": "merge_studio_1",
+   "time_limit": 52,
+   "story_page": 19
+  },
+  {
+   "id": "merge_studio_1",
+   "mode": "merge",
+   "mode_name": "Merge Room",
+   "title": "Studio Glow-Up",
+   "room": "Dream Studio",
+   "par_time": 85,
+   "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
+   "config": {
+    "cols": 5,
+    "rows": 4,
+    "chapter_name": "Chapter 1 · Cosy Studio",
+    "stages": [
+     "merge_studio_0",
+     "merge_studio_1",
+     "merge_studio_2",
+     "merge_studio_3"
+    ],
+    "stage_names": [
+     "Empty Room",
+     "Warm Glow",
+     "Leafy Corner",
+     "Cosy Studio"
+    ],
+    "chains": [
+     {
+      "id": "lamp",
+      "name": "Lamp",
+      "color": "#FFE39A",
+      "tiers": [
+       {
+        "name": "Tea Light",
+        "art": "merge_lamp_1"
+       },
+       {
+        "name": "Table Lamp",
+        "art": "merge_lamp_2"
+       },
+       {
+        "name": "Floor Lamp",
+        "art": "merge_lamp_3"
+       }
+      ]
+     },
+     {
+      "id": "plant",
+      "name": "Plant",
+      "color": "#A9E5D1",
+      "tiers": [
+       {
+        "name": "Sprout",
+        "art": "merge_plant_1"
+       },
+       {
+        "name": "Fern",
+        "art": "merge_plant_2"
+       },
+       {
+        "name": "Monstera",
+        "art": "merge_plant_3"
+       }
+      ]
+     },
+     {
+      "id": "cushion",
+      "name": "Cushion",
+      "color": "#FFB7C5",
+      "tiers": [
+       {
+        "name": "Pillow",
+        "art": "merge_cushion_1"
+       },
+       {
+        "name": "Cushion",
+        "art": "merge_cushion_2"
+       },
+       {
+        "name": "Armchair",
+        "art": "merge_cushion_3"
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "chain": "lamp",
+      "tier": 3,
+      "label": "Floor Lamp"
+     },
+     {
+      "chain": "plant",
+      "tier": 3,
+      "label": "Monstera"
+     },
+     {
+      "chain": "cushion",
+      "tier": 3,
+      "label": "Armchair"
+     }
+    ],
+    "start_items": [
+     {
+      "cell": 5,
+      "chain": "lamp",
+      "tier": 1
+     },
+     {
+      "cell": 8,
+      "chain": "plant",
+      "tier": 1
+     },
+     {
+      "cell": 11,
+      "chain": "cushion",
+      "tier": 1
+     },
+     {
+      "cell": 14,
+      "chain": "lamp",
+      "tier": 1
+     }
+    ],
+    "box_cycle": [
+     "plant",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "lamp",
+     "lamp",
+     "plant",
+     "cushion"
+    ]
+   },
+   "index": 20,
+   "chapter": "ch02",
+   "unlock_prev": "clean_bathroom",
    "next": "tidy_cafe_1",
-   "time_limit": 65
+   "time_limit": 120,
+   "story_page": 20
   },
   {
    "id": "tidy_cafe_1",
@@ -1312,11 +1773,12 @@
      }
     ]
    },
-   "index": 17,
-   "chapter": "cafe",
-   "unlock_prev": "shelf_3",
+   "index": 21,
+   "chapter": "ch03",
+   "unlock_prev": "merge_studio_1",
    "next": "tidy_vanity_1",
-   "time_limit": 85
+   "time_limit": 85,
+   "story_page": 21
   },
   {
    "id": "tidy_vanity_1",
@@ -1449,67 +1911,1050 @@
      }
     ]
    },
-   "index": 18,
-   "chapter": "cafe",
+   "index": 22,
+   "chapter": "ch03",
    "unlock_prev": "tidy_cafe_1",
-   "next": "sand_4",
-   "time_limit": 78
+   "next": "tidy_c03_03",
+   "time_limit": 78,
+   "story_page": 22
   },
   {
-   "id": "sand_4",
+   "id": "tidy_c03_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Kitchen Sort Sprint",
+   "room": "Kitchen",
+   "par_time": 33,
+   "time_limit": 46,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_kitchen",
+    "theme": "kitchen",
+    "zones": [
+     {
+      "id": "pantry",
+      "label": "Pantry",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fridge",
+      "label": "Fridge",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "sink",
+      "label": "Sink",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     },
+     {
+      "art": "item_cheese",
+      "label": "Cheese",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_cereal",
+      "label": "Cereal",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_pasta",
+      "label": "Pasta",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_milk",
+      "label": "Milk",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_yogurt",
+      "label": "Yogurt",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_rice",
+      "label": "Rice",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_strawberry",
+      "label": "Berry",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_banana",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     }
+    ]
+   },
+   "chapter": "ch03",
+   "index": 23,
+   "story_page": 23,
+   "next": "tidy_c03_04",
+   "unlock_prev": "tidy_vanity_1"
+  },
+  {
+   "id": "tidy_c03_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bedroom Sort Sprint",
+   "room": "Bedroom",
+   "par_time": 40,
+   "time_limit": 55,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     }
+    ]
+   },
+   "chapter": "ch03",
+   "index": 24,
+   "story_page": 24,
+   "next": "shelf_02",
+   "unlock_prev": "tidy_c03_03"
+  },
+  {
+   "id": "shelf_02",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Sweet Shop Sort",
+   "room": "Study & Entry",
+   "par_time": 37,
+   "time_limit": 51,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 4,
+    "cols": 4,
+    "theme": "books",
+    "shelf_name": "Sweet Shop Sort",
+    "target_clear": 9,
+    "seed": 247,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "1101",
+     "1021",
+     "0100",
+     "0120"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch03",
+   "index": 25,
+   "story_page": 25,
+   "next": "shelf_03",
+   "unlock_prev": "tidy_c03_04"
+  },
+  {
+   "id": "shelf_03",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Cupcake Row",
+   "room": "Vanity",
+   "par_time": 37,
+   "time_limit": 52,
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "config": {
+    "rows": 4,
+    "cols": 4,
+    "theme": "cosmetics",
+    "shelf_name": "Cupcake Row",
+    "target_clear": 9,
+    "seed": 264,
+    "types": [
+     {
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
+     },
+     {
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
+     },
+     {
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
+     },
+     {
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
+     }
+    ],
+    "grid": [
+     "2121",
+     "0210",
+     "2001",
+     "0110"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch03",
+   "index": 26,
+   "story_page": 26,
+   "next": "sand_01",
+   "unlock_prev": "shelf_02"
+  },
+  {
+   "id": "sand_01",
    "mode": "sand",
    "mode_name": "Sand Block",
-   "title": "Café Crunch",
-   "room": "Café Counter",
-   "par_time": 66,
-   "coach": "Five colours now. Look for big groups first.",
+   "title": "Alley Dust",
+   "room": "Sand Pit",
+   "par_time": 33,
+   "time_limit": 46,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
    "config": {
-    "cols": 8,
-    "rows": 9,
-    "colors": 5,
-    "reveal": "reveal_cake",
+    "cols": 6,
+    "rows": 7,
+    "colors": 3,
+    "reveal": "reveal_kairi",
     "grid": [
-     "04041324",
-     "24142023",
-     "22022044",
-     "10104330",
-     "03004333",
-     "24413144",
-     "01311130",
-     "43033404",
-     "34323410"
+     "112021",
+     "001021",
+     "020201",
+     "201002",
+     "210020",
+     "001202",
+     "200020"
     ],
-    "bg": "#FFD7DE"
+    "bg": "#FFE9B8"
    },
-   "index": 19,
-   "chapter": "studio",
-   "unlock_prev": "tidy_vanity_1",
-   "next": "merge_studio_1",
-   "time_limit": 90
+   "chapter": "ch03",
+   "index": 27,
+   "story_page": 27,
+   "next": "sand_02",
+   "unlock_prev": "shelf_03"
   },
   {
-   "id": "merge_studio_1",
+   "id": "sand_02",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Box Spring Dig",
+   "room": "Sand Pit",
+   "par_time": 39,
+   "time_limit": 54,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 6,
+    "rows": 8,
+    "colors": 3,
+    "reveal": "reveal_yoongi",
+    "grid": [
+     "121021",
+     "001201",
+     "101102",
+     "120011",
+     "101202",
+     "102011",
+     "012200",
+     "002022"
+    ],
+    "bg": "#FFF1D6"
+   },
+   "chapter": "ch03",
+   "index": 28,
+   "story_page": 28,
+   "next": "sand_03",
+   "unlock_prev": "sand_01"
+  },
+  {
+   "id": "sand_03",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Puddle Sand",
+   "room": "Sand Pit",
+   "par_time": 46,
+   "time_limit": 64,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 7,
+    "rows": 8,
+    "colors": 4,
+    "reveal": "reveal_flash",
+    "grid": [
+     "3322312",
+     "1120331",
+     "3211002",
+     "1312231",
+     "1000121",
+     "3302002",
+     "0100111",
+     "2201220"
+    ],
+    "bg": "#D3EAFF"
+   },
+   "chapter": "ch03",
+   "index": 29,
+   "story_page": 29,
+   "next": "clean_01",
+   "unlock_prev": "sand_02"
+  },
+  {
+   "id": "clean_01",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Bike Bell Shine",
+   "room": "Clean Corner",
+   "par_time": 33,
+   "time_limit": 46,
+   "coach": "Rub the dirt away with your finger. Foam is a good sign!",
+   "config": {
+    "object_art": "clean_bike",
+    "object_name": "Bike",
+    "blob_count": 36,
+    "seed": 401,
+    "target": 0.95,
+    "bg": "#D3EAFF",
+    "blob_kinds": [
+     "mud",
+     "mud",
+     "dust",
+     "leaf"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch03",
+   "index": 30,
+   "story_page": 30,
+   "next": "tidy_c04_01",
+   "unlock_prev": "sand_03"
+  },
+  {
+   "id": "tidy_c04_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Wardrobe Sort Sprint",
+   "room": "Wardrobe",
+   "par_time": 32,
+   "time_limit": 44,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_wardrobe",
+    "theme": "wardrobe",
+    "zones": [
+     {
+      "id": "tops",
+      "label": "Tops",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "bottoms",
+      "label": "Bottoms",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "shoes",
+      "label": "Shoes",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_shorts",
+      "label": "Shorts",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_jacket",
+      "label": "Jacket",
+      "zone": "tops"
+     },
+     {
+      "art": "item_boots",
+      "label": "Boots",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_sweater",
+      "label": "Sweater",
+      "zone": "tops"
+     },
+     {
+      "art": "item_skirt",
+      "label": "Skirt",
+      "zone": "bottoms"
+     }
+    ]
+   },
+   "chapter": "ch04",
+   "index": 31,
+   "story_page": 31,
+   "next": "tidy_c04_02",
+   "unlock_prev": "clean_01"
+  },
+  {
+   "id": "tidy_c04_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Study Desk Sort Sprint",
+   "room": "Study Desk",
+   "par_time": 33,
+   "time_limit": 46,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_desk",
+    "theme": "desk",
+    "zones": [
+     {
+      "id": "study_books",
+      "label": "Books",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "art",
+      "label": "Art",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "tech",
+      "label": "Tech",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "snacks",
+      "label": "Snacks",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_mouse",
+      "label": "Mouse",
+      "zone": "tech"
+     },
+     {
+      "art": "item_sketchpad",
+      "label": "Sketchpad",
+      "zone": "art"
+     },
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_cookie",
+      "label": "Cookie",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_notebook",
+      "label": "Notebook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_charger",
+      "label": "Charger",
+      "zone": "tech"
+     },
+     {
+      "art": "item_paints",
+      "label": "Paints",
+      "zone": "art"
+     },
+     {
+      "art": "item_granola",
+      "label": "Granola",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_dictionary",
+      "label": "Dictionary",
+      "zone": "study_books"
+     }
+    ]
+   },
+   "chapter": "ch04",
+   "index": 32,
+   "story_page": 32,
+   "next": "tidy_c04_03",
+   "unlock_prev": "tidy_c04_01"
+  },
+  {
+   "id": "tidy_c04_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bathroom Sort Sprint",
+   "room": "Bathroom",
+   "par_time": 40,
+   "time_limit": 55,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_bathroom",
+    "theme": "bathroom",
+    "zones": [
+     {
+      "id": "bath",
+      "label": "Bathtub",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "vanity",
+      "label": "Vanity",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "cabinet",
+      "label": "Cabinet",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_comb",
+      "label": "Comb",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_brush",
+      "label": "Scrub Brush",
+      "zone": "bath"
+     },
+     {
+      "art": "item_lotion",
+      "label": "Lotion",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_loofah",
+      "label": "Loofah",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_soap",
+      "label": "Soap",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_bathmat",
+      "label": "Bath Mat",
+      "zone": "laundry"
+     }
+    ]
+   },
+   "chapter": "ch04",
+   "index": 33,
+   "story_page": 33,
+   "next": "tidy_c04_04",
+   "unlock_prev": "tidy_c04_02"
+  },
+  {
+   "id": "tidy_c04_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Storeroom Sort Sprint",
+   "room": "Storeroom",
+   "par_time": 33,
+   "time_limit": 46,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_storeroom",
+    "theme": "storeroom",
+    "zones": [
+     {
+      "id": "holiday",
+      "label": "Holiday",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "garden",
+      "label": "Garden",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_ornaments",
+      "label": "Ornaments",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_lights",
+      "label": "Fairy Lights",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_duster",
+      "label": "Duster",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_screws",
+      "label": "Screws",
+      "zone": "tools"
+     },
+     {
+      "art": "item_hammer",
+      "label": "Hammer",
+      "zone": "tools"
+     },
+     {
+      "art": "item_detergent",
+      "label": "Detergent",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_trowel",
+      "label": "Trowel",
+      "zone": "garden"
+     },
+     {
+      "art": "item_seeds",
+      "label": "Seeds",
+      "zone": "garden"
+     },
+     {
+      "art": "item_tape",
+      "label": "Tape",
+      "zone": "tools"
+     },
+     {
+      "art": "item_wrapping",
+      "label": "Wrapping",
+      "zone": "holiday"
+     }
+    ]
+   },
+   "chapter": "ch04",
+   "index": 34,
+   "story_page": 34,
+   "next": "shelf_04",
+   "unlock_prev": "tidy_c04_03"
+  },
+  {
+   "id": "shelf_04",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Story Time Sort",
+   "room": "Kitchen",
+   "par_time": 38,
+   "time_limit": 53,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "food",
+    "shelf_name": "Story Time Sort",
+    "target_clear": 12,
+    "seed": 281,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "02203",
+     "31021",
+     "03011",
+     "03203"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch04",
+   "index": 35,
+   "story_page": 35,
+   "next": "shelf_05",
+   "unlock_prev": "tidy_c04_04"
+  },
+  {
+   "id": "shelf_05",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Novel Ideas",
+   "room": "Study & Entry",
+   "par_time": 39,
+   "time_limit": 54,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "books",
+    "shelf_name": "Novel Ideas",
+    "target_clear": 12,
+    "seed": 298,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "33032",
+     "33223",
+     "01101",
+     "11233"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch04",
+   "index": 36,
+   "story_page": 36,
+   "next": "sand_04",
+   "unlock_prev": "shelf_04"
+  },
+  {
+   "id": "sand_04",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Window Box Dig",
+   "room": "Sand Pit",
+   "par_time": 53,
+   "time_limit": 74,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 7,
+    "rows": 9,
+    "colors": 4,
+    "reveal": "reveal_gem",
+    "grid": [
+     "1301300",
+     "0012310",
+     "3131132",
+     "3010210",
+     "1330213",
+     "2200121",
+     "1131212",
+     "3031122",
+     "0311233"
+    ],
+    "bg": "#E6F1FF"
+   },
+   "chapter": "ch04",
+   "index": 37,
+   "story_page": 37,
+   "next": "sand_05",
+   "unlock_prev": "shelf_05"
+  },
+  {
+   "id": "sand_05",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Kitchen Crumb Dig",
+   "room": "Sand Pit",
+   "par_time": 49,
+   "time_limit": 68,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 7,
+    "rows": 9,
+    "colors": 4,
+    "reveal": "reveal_cake",
+    "grid": [
+     "0303213",
+     "0122122",
+     "0332301",
+     "3001010",
+     "0322310",
+     "3230130",
+     "2113001",
+     "2000233",
+     "3202231"
+    ],
+    "bg": "#FFE0C7"
+   },
+   "chapter": "ch04",
+   "index": 38,
+   "story_page": 38,
+   "next": "clean_02",
+   "unlock_prev": "sand_04"
+  },
+  {
+   "id": "clean_02",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Boot Buddy Scrub",
+   "room": "Clean Corner",
+   "par_time": 36,
+   "time_limit": 50,
+   "coach": "Scrub every speck until it sparkles. Watch the clock!",
+   "config": {
+    "object_art": "clean_boots",
+    "object_name": "Boots",
+    "blob_count": 38,
+    "seed": 412,
+    "target": 0.95,
+    "bg": "#FFE0C7",
+    "blob_kinds": [
+     "mud",
+     "mud",
+     "mud",
+     "leaf"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch04",
+   "index": 39,
+   "story_page": 39,
+   "next": "merge_kitchen_1",
+   "unlock_prev": "sand_05"
+  },
+  {
+   "id": "merge_kitchen_1",
    "mode": "merge",
    "mode_name": "Merge Room",
-   "title": "Studio Glow-Up",
-   "room": "Dream Studio",
-   "par_time": 85,
+   "title": "Kitchen Nook",
+   "room": "Kitchen Nook",
+   "par_time": 86,
+   "time_limit": 124,
    "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
    "config": {
     "cols": 5,
     "rows": 4,
-    "chapter_name": "Chapter 1 · Cosy Studio",
+    "chapter_name": "Makeover · Kitchen Nook",
     "stages": [
-     "merge_studio_0",
-     "merge_studio_1",
-     "merge_studio_2",
-     "merge_studio_3"
+     "merge_kitchen_0",
+     "merge_kitchen_1",
+     "merge_kitchen_2",
+     "merge_kitchen_3"
     ],
     "stage_names": [
-     "Empty Room",
-     "Warm Glow",
-     "Leafy Corner",
-     "Cosy Studio"
+     "Empty Nook",
+     "Warm Shelf",
+     "Plant & Pots",
+     "Kitchen Nook"
     ],
     "chains": [
      {
@@ -1610,58 +3055,5289 @@
      }
     ],
     "box_cycle": [
+     "lamp",
      "plant",
+     "cushion",
+     "plant",
+     "lamp",
      "cushion",
      "lamp",
      "plant",
      "cushion",
-     "lamp",
-     "plant",
      "cushion",
      "lamp",
-     "lamp",
-     "plant",
-     "cushion"
+     "plant"
     ]
    },
-   "index": 20,
-   "chapter": "studio",
-   "unlock_prev": "sand_4",
-   "next": "sand_5",
-   "time_limit": 120
+   "chapter": "ch04",
+   "index": 40,
+   "story_page": 40,
+   "next": "tidy_c05_01",
+   "unlock_prev": "clean_02"
   },
   {
-   "id": "sand_5",
+   "id": "tidy_c05_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Service Yard Sort Sprint",
+   "room": "Service Yard",
+   "par_time": 43,
+   "time_limit": 60,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_yard",
+    "theme": "yard",
+    "zones": [
+     {
+      "id": "plants",
+      "label": "Plants",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "bins",
+      "label": "Recycling",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_wateringcan",
+      "label": "Watering Can",
+      "zone": "plants"
+     },
+     {
+      "art": "item_fertilizer",
+      "label": "Plant Food",
+      "zone": "plants"
+     },
+     {
+      "art": "item_cactus",
+      "label": "Cactus",
+      "zone": "plants"
+     },
+     {
+      "art": "item_hose",
+      "label": "Hose",
+      "zone": "tools"
+     },
+     {
+      "art": "item_bottle",
+      "label": "Bottle",
+      "zone": "bins"
+     },
+     {
+      "art": "item_fernpot",
+      "label": "Fern Pot",
+      "zone": "plants"
+     },
+     {
+      "art": "item_bucket_yard",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_dustpan",
+      "label": "Dustpan",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_broom",
+      "label": "Broom",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_trowel_yard",
+      "label": "Trowel",
+      "zone": "tools"
+     },
+     {
+      "art": "item_rake",
+      "label": "Rake",
+      "zone": "tools"
+     },
+     {
+      "art": "item_gloves_yard",
+      "label": "Gloves",
+      "zone": "tools"
+     },
+     {
+      "art": "item_can",
+      "label": "Can",
+      "zone": "bins"
+     },
+     {
+      "art": "item_cardboard",
+      "label": "Cardboard",
+      "zone": "bins"
+     }
+    ]
+   },
+   "chapter": "ch05",
+   "index": 41,
+   "story_page": 41,
+   "next": "tidy_c05_02",
+   "unlock_prev": "merge_kitchen_1"
+  },
+  {
+   "id": "tidy_c05_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Café Sort Sprint",
+   "room": "Café",
+   "par_time": 40,
+   "time_limit": 55,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_cafe",
+    "theme": "cafe",
+    "zones": [
+     {
+      "id": "cups",
+      "label": "Cups",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee Bar",
+      "color": "#A9E5D1"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_banana_cafe",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_latte",
+      "label": "Latte",
+      "zone": "cups"
+     },
+     {
+      "art": "item_muffin",
+      "label": "Muffin",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_berries",
+      "label": "Berries",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_croissant",
+      "label": "Croissant",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_cappuccino",
+      "label": "Cappuccino",
+      "zone": "cups"
+     },
+     {
+      "art": "item_bagel",
+      "label": "Bagel",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_syrup",
+      "label": "Syrup",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_teacup",
+      "label": "Teacup",
+      "zone": "cups"
+     },
+     {
+      "art": "item_grinder",
+      "label": "Grinder",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_coffee_beans",
+      "label": "Coffee Beans",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_lemon",
+      "label": "Lemon",
+      "zone": "fruit"
+     }
+    ]
+   },
+   "chapter": "ch05",
+   "index": 42,
+   "story_page": 42,
+   "next": "tidy_c05_03",
+   "unlock_prev": "tidy_c05_01"
+  },
+  {
+   "id": "tidy_c05_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Vanity Sort Sprint",
+   "room": "Vanity",
+   "par_time": 33,
+   "time_limit": 46,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_vanity",
+    "theme": "vanity",
+    "zones": [
+     {
+      "id": "makeup",
+      "label": "Makeup",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "hair",
+      "label": "Hair",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "skincare",
+      "label": "Skincare",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "nails",
+      "label": "Nails",
+      "color": "#B9DFFF"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_blush",
+      "label": "Blush",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_hairdryer",
+      "label": "Hairdryer",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairbrush",
+      "label": "Hairbrush",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairpins",
+      "label": "Hair Pins",
+      "zone": "hair"
+     },
+     {
+      "art": "item_eyeshadow",
+      "label": "Eyeshadow",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_nailfile",
+      "label": "Nail File",
+      "zone": "nails"
+     },
+     {
+      "art": "item_lipstick",
+      "label": "Lipstick",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_serum",
+      "label": "Serum",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_facemask",
+      "label": "Face Mask",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_nailpolish",
+      "label": "Nail Polish",
+      "zone": "nails"
+     }
+    ]
+   },
+   "chapter": "ch05",
+   "index": 43,
+   "story_page": 43,
+   "next": "tidy_c05_04",
+   "unlock_prev": "tidy_c05_02"
+  },
+  {
+   "id": "tidy_c05_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Toy Room Sort Sprint",
+   "room": "Toy Room",
+   "par_time": 40,
+   "time_limit": 55,
+   "coach": "Drag each thing to its matching home.",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     }
+    ]
+   },
+   "chapter": "ch05",
+   "index": 44,
+   "story_page": 44,
+   "next": "shelf_06",
+   "unlock_prev": "tidy_c05_03"
+  },
+  {
+   "id": "shelf_06",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Page Turner",
+   "room": "Vanity",
+   "par_time": 39,
+   "time_limit": 54,
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "cosmetics",
+    "shelf_name": "Page Turner",
+    "target_clear": 12,
+    "seed": 315,
+    "types": [
+     {
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
+     },
+     {
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
+     },
+     {
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
+     },
+     {
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
+     }
+    ],
+    "grid": [
+     "32033",
+     "02100",
+     "11010",
+     "21102"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch05",
+   "index": 45,
+   "story_page": 45,
+   "next": "shelf_07",
+   "unlock_prev": "tidy_c05_04"
+  },
+  {
+   "id": "shelf_07",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Bookworm Bounce",
+   "room": "Kitchen",
+   "par_time": 40,
+   "time_limit": 55,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "food",
+    "shelf_name": "Bookworm Bounce",
+    "target_clear": 12,
+    "seed": 332,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "21220",
+     "12203",
+     "30033",
+     "23322"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch05",
+   "index": 46,
+   "story_page": 46,
+   "next": "sand_06",
+   "unlock_prev": "shelf_06"
+  },
+  {
+   "id": "sand_06",
    "mode": "sand",
    "mode_name": "Sand Block",
-   "title": "Studio Finale",
-   "room": "Dream Studio",
-   "par_time": 80,
-   "coach": "The big dig! Six colours, one very happy Flash.",
+   "title": "Cereal Dust",
+   "room": "Sand Pit",
+   "par_time": 50,
+   "time_limit": 70,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 7,
+    "rows": 9,
+    "colors": 4,
+    "reveal": "reveal_kairi",
+    "grid": [
+     "0213311",
+     "2232323",
+     "3121210",
+     "2110211",
+     "2002303",
+     "2230210",
+     "1311023",
+     "3333321",
+     "2310300"
+    ],
+    "bg": "#FFE8D2"
+   },
+   "chapter": "ch05",
+   "index": 47,
+   "story_page": 47,
+   "next": "sand_07",
+   "unlock_prev": "shelf_07"
+  },
+  {
+   "id": "sand_07",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Cushion Crumbs",
+   "room": "Sand Pit",
+   "par_time": 52,
+   "time_limit": 72,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 7,
+    "rows": 9,
+    "colors": 4,
+    "reveal": "reveal_yoongi",
+    "grid": [
+     "3022110",
+     "1222000",
+     "2011030",
+     "0220202",
+     "1301011",
+     "0223031",
+     "3230333",
+     "0133020",
+     "1232323"
+    ],
+    "bg": "#F3E8FF"
+   },
+   "chapter": "ch05",
+   "index": 48,
+   "story_page": 48,
+   "next": "sand_08",
+   "unlock_prev": "sand_06"
+  },
+  {
+   "id": "sand_08",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Under-Bed Sand",
+   "room": "Sand Pit",
+   "par_time": 62,
+   "time_limit": 86,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 8,
+    "rows": 9,
+    "colors": 5,
+    "reveal": "reveal_flash",
+    "grid": [
+     "33041401",
+     "43043224",
+     "04122421",
+     "32403220",
+     "11411332",
+     "11121313",
+     "14041314",
+     "40400230",
+     "33323034"
+    ],
+    "bg": "#FFE0C7"
+   },
+   "chapter": "ch05",
+   "index": 49,
+   "story_page": 49,
+   "next": "clean_03",
+   "unlock_prev": "sand_07"
+  },
+  {
+   "id": "clean_03",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Window Wonder",
+   "room": "Clean Corner",
+   "par_time": 35,
+   "time_limit": 48,
+   "coach": "Rub the dirt away with your finger. Foam is a good sign!",
+   "config": {
+    "object_art": "clean_window",
+    "object_name": "Window",
+    "blob_count": 36,
+    "seed": 423,
+    "target": 0.95,
+    "bg": "#FFF1D6",
+    "blob_kinds": [
+     "dust",
+     "dust",
+     "soap",
+     "leaf"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch05",
+   "index": 50,
+   "story_page": 50,
+   "next": "tidy_c06_01",
+   "unlock_prev": "sand_08"
+  },
+  {
+   "id": "tidy_c06_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Kitchen Big Tidy",
+   "room": "Kitchen",
+   "par_time": 49,
+   "time_limit": 68,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_kitchen",
+    "theme": "kitchen",
+    "zones": [
+     {
+      "id": "pantry",
+      "label": "Pantry",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fridge",
+      "label": "Fridge",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "sink",
+      "label": "Sink",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_strawberry",
+      "label": "Berry",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_orange",
+      "label": "Orange",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     },
+     {
+      "art": "item_milk",
+      "label": "Milk",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_cereal",
+      "label": "Cereal",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_banana",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_beans",
+      "label": "Beans",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_banana",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_yogurt",
+      "label": "Yogurt",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_pasta",
+      "label": "Pasta",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     },
+     {
+      "art": "item_rice",
+      "label": "Rice",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_butter",
+      "label": "Butter",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     },
+     {
+      "art": "item_cheese",
+      "label": "Cheese",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     }
+    ]
+   },
+   "chapter": "ch06",
+   "index": 51,
+   "story_page": 51,
+   "next": "tidy_c06_02",
+   "unlock_prev": "clean_03"
+  },
+  {
+   "id": "tidy_c06_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bedroom Big Tidy",
+   "room": "Bedroom",
+   "par_time": 53,
+   "time_limit": 74,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     }
+    ]
+   },
+   "chapter": "ch06",
+   "index": 52,
+   "story_page": 52,
+   "next": "tidy_c06_03",
+   "unlock_prev": "tidy_c06_01"
+  },
+  {
+   "id": "tidy_c06_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Wardrobe Big Tidy",
+   "room": "Wardrobe",
+   "par_time": 49,
+   "time_limit": 68,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_wardrobe",
+    "theme": "wardrobe",
+    "zones": [
+     {
+      "id": "tops",
+      "label": "Tops",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "bottoms",
+      "label": "Bottoms",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "shoes",
+      "label": "Shoes",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "accessories",
+      "label": "Accessories",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_sunglasses",
+      "label": "Shades",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_sweater",
+      "label": "Sweater",
+      "zone": "tops"
+     },
+     {
+      "art": "item_mittens",
+      "label": "Mittens",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_slippers",
+      "label": "Slippers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_cap",
+      "label": "Cap",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_skirt",
+      "label": "Skirt",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_boots",
+      "label": "Boots",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_shorts",
+      "label": "Shorts",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_jacket",
+      "label": "Jacket",
+      "zone": "tops"
+     },
+     {
+      "art": "item_cap",
+      "label": "Cap",
+      "zone": "accessories"
+     }
+    ]
+   },
+   "chapter": "ch06",
+   "index": 53,
+   "story_page": 53,
+   "next": "tidy_c06_04",
+   "unlock_prev": "tidy_c06_02"
+  },
+  {
+   "id": "tidy_c06_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Study Desk Big Tidy",
+   "room": "Study Desk",
+   "par_time": 43,
+   "time_limit": 60,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_desk",
+    "theme": "desk",
+    "zones": [
+     {
+      "id": "study_books",
+      "label": "Books",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "art",
+      "label": "Art",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "tech",
+      "label": "Tech",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "snacks",
+      "label": "Snacks",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_notebook",
+      "label": "Notebook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_cracker_snack",
+      "label": "Crackers",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_paints",
+      "label": "Paints",
+      "zone": "art"
+     },
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_cookie",
+      "label": "Cookie",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_headphones",
+      "label": "Headphones",
+      "zone": "tech"
+     },
+     {
+      "art": "item_granola",
+      "label": "Granola",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_sketchpad",
+      "label": "Sketchpad",
+      "zone": "art"
+     },
+     {
+      "art": "item_charger",
+      "label": "Charger",
+      "zone": "tech"
+     },
+     {
+      "art": "item_mouse",
+      "label": "Mouse",
+      "zone": "tech"
+     },
+     {
+      "art": "item_dictionary",
+      "label": "Dictionary",
+      "zone": "study_books"
+     }
+    ]
+   },
+   "chapter": "ch06",
+   "index": 54,
+   "story_page": 54,
+   "next": "shelf_08",
+   "unlock_prev": "tidy_c06_03"
+  },
+  {
+   "id": "shelf_08",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Glow-Up Row",
+   "room": "Study & Entry",
+   "par_time": 41,
+   "time_limit": 56,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 4,
+    "cols": 5,
+    "theme": "books",
+    "shelf_name": "Glow-Up Row",
+    "target_clear": 12,
+    "seed": 349,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "22010",
+     "03213",
+     "21031",
+     "10030"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch06",
+   "index": 55,
+   "story_page": 55,
+   "next": "shelf_09",
+   "unlock_prev": "tidy_c06_04"
+  },
+  {
+   "id": "shelf_09",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Lipstick Lineup",
+   "room": "Vanity",
+   "par_time": 41,
+   "time_limit": 57,
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "config": {
+    "rows": 5,
+    "cols": 4,
+    "theme": "cosmetics",
+    "shelf_name": "Lipstick Lineup",
+    "target_clear": 12,
+    "seed": 366,
+    "types": [
+     {
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
+     },
+     {
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
+     },
+     {
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
+     },
+     {
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
+     }
+    ],
+    "grid": [
+     "0301",
+     "3321",
+     "0133",
+     "0012",
+     "1101"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch06",
+   "index": 56,
+   "story_page": 56,
+   "next": "sand_09",
+   "unlock_prev": "shelf_08"
+  },
+  {
+   "id": "sand_09",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Pillow Drift",
+   "room": "Sand Pit",
+   "par_time": 58,
+   "time_limit": 80,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 8,
+    "rows": 9,
+    "colors": 5,
+    "reveal": "reveal_gem",
+    "grid": [
+     "42401342",
+     "32003033",
+     "12231400",
+     "00442340",
+     "01200422",
+     "04441002",
+     "31204430",
+     "00440004",
+     "22443243"
+    ],
+    "bg": "#FFD7DE"
+   },
+   "chapter": "ch06",
+   "index": 57,
+   "story_page": 57,
+   "next": "sand_10",
+   "unlock_prev": "shelf_09"
+  },
+  {
+   "id": "sand_10",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Sock Sand",
+   "room": "Sand Pit",
+   "par_time": 59,
+   "time_limit": 82,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 8,
+    "rows": 9,
+    "colors": 5,
+    "reveal": "reveal_cake",
+    "grid": [
+     "44022234",
+     "03132124",
+     "42214231",
+     "31140001",
+     "14323141",
+     "42444044",
+     "40003432",
+     "13311034",
+     "43304331"
+    ],
+    "bg": "#FFE6EA"
+   },
+   "chapter": "ch06",
+   "index": 58,
+   "story_page": 58,
+   "next": "clean_04",
+   "unlock_prev": "sand_09"
+  },
+  {
+   "id": "clean_04",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Sink Sparkle",
+   "room": "Clean Corner",
+   "par_time": 36,
+   "time_limit": 50,
+   "coach": "Scrub every speck until it sparkles. Watch the clock!",
+   "config": {
+    "object_art": "clean_sink",
+    "object_name": "Sink",
+    "blob_count": 40,
+    "seed": 434,
+    "target": 0.95,
+    "bg": "#E6F1FA",
+    "blob_kinds": [
+     "soap",
+     "soap",
+     "dust",
+     "mud"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch06",
+   "index": 59,
+   "story_page": 59,
+   "next": "merge_bedroom_1",
+   "unlock_prev": "sand_10"
+  },
+  {
+   "id": "merge_bedroom_1",
+   "mode": "merge",
+   "mode_name": "Merge Room",
+   "title": "Bedroom Snug",
+   "room": "Bedroom Snug",
+   "par_time": 88,
+   "time_limit": 128,
+   "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
+   "config": {
+    "cols": 5,
+    "rows": 4,
+    "chapter_name": "Makeover · Bedroom Snug",
+    "stages": [
+     "merge_bedroom_0",
+     "merge_bedroom_1",
+     "merge_bedroom_2",
+     "merge_bedroom_3"
+    ],
+    "stage_names": [
+     "Bare Corner",
+     "Soft Rug",
+     "Story Lamp",
+     "Bedroom Snug"
+    ],
+    "chains": [
+     {
+      "id": "lamp",
+      "name": "Lamp",
+      "color": "#FFE39A",
+      "tiers": [
+       {
+        "name": "Tea Light",
+        "art": "merge_lamp_1"
+       },
+       {
+        "name": "Table Lamp",
+        "art": "merge_lamp_2"
+       },
+       {
+        "name": "Floor Lamp",
+        "art": "merge_lamp_3"
+       }
+      ]
+     },
+     {
+      "id": "plant",
+      "name": "Plant",
+      "color": "#A9E5D1",
+      "tiers": [
+       {
+        "name": "Sprout",
+        "art": "merge_plant_1"
+       },
+       {
+        "name": "Fern",
+        "art": "merge_plant_2"
+       },
+       {
+        "name": "Monstera",
+        "art": "merge_plant_3"
+       }
+      ]
+     },
+     {
+      "id": "cushion",
+      "name": "Cushion",
+      "color": "#FFB7C5",
+      "tiers": [
+       {
+        "name": "Pillow",
+        "art": "merge_cushion_1"
+       },
+       {
+        "name": "Cushion",
+        "art": "merge_cushion_2"
+       },
+       {
+        "name": "Armchair",
+        "art": "merge_cushion_3"
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "chain": "lamp",
+      "tier": 3,
+      "label": "Floor Lamp"
+     },
+     {
+      "chain": "plant",
+      "tier": 3,
+      "label": "Monstera"
+     },
+     {
+      "chain": "cushion",
+      "tier": 3,
+      "label": "Armchair"
+     }
+    ],
+    "start_items": [
+     {
+      "cell": 5,
+      "chain": "lamp",
+      "tier": 1
+     },
+     {
+      "cell": 8,
+      "chain": "plant",
+      "tier": 1
+     },
+     {
+      "cell": 11,
+      "chain": "cushion",
+      "tier": 1
+     },
+     {
+      "cell": 14,
+      "chain": "lamp",
+      "tier": 1
+     }
+    ],
+    "box_cycle": [
+     "lamp",
+     "plant",
+     "cushion",
+     "plant",
+     "lamp",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "cushion",
+     "lamp",
+     "plant"
+    ]
+   },
+   "chapter": "ch06",
+   "index": 60,
+   "story_page": 60,
+   "next": "tidy_c07_01",
+   "unlock_prev": "clean_04"
+  },
+  {
+   "id": "tidy_c07_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bathroom Big Tidy",
+   "room": "Bathroom",
+   "par_time": 53,
+   "time_limit": 74,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_bathroom",
+    "theme": "bathroom",
+    "zones": [
+     {
+      "id": "bath",
+      "label": "Bathtub",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "vanity",
+      "label": "Vanity",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "cabinet",
+      "label": "Cabinet",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_bathmat",
+      "label": "Bath Mat",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_soap",
+      "label": "Soap",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_comb",
+      "label": "Comb",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_lotion",
+      "label": "Lotion",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_loofah",
+      "label": "Loofah",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_brush",
+      "label": "Scrub Brush",
+      "zone": "bath"
+     }
+    ]
+   },
+   "chapter": "ch07",
+   "index": 61,
+   "story_page": 61,
+   "next": "tidy_c07_02",
+   "unlock_prev": "merge_bedroom_1"
+  },
+  {
+   "id": "tidy_c07_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Storeroom Big Tidy",
+   "room": "Storeroom",
+   "par_time": 49,
+   "time_limit": 68,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_storeroom",
+    "theme": "storeroom",
+    "zones": [
+     {
+      "id": "holiday",
+      "label": "Holiday",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "garden",
+      "label": "Garden",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_detergent",
+      "label": "Detergent",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_bucket",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_wrapping",
+      "label": "Wrapping",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_seeds",
+      "label": "Seeds",
+      "zone": "garden"
+     },
+     {
+      "art": "item_hammer",
+      "label": "Hammer",
+      "zone": "tools"
+     },
+     {
+      "art": "item_ornaments",
+      "label": "Ornaments",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_trowel",
+      "label": "Trowel",
+      "zone": "garden"
+     },
+     {
+      "art": "item_seeds",
+      "label": "Seeds",
+      "zone": "garden"
+     },
+     {
+      "art": "item_ornaments",
+      "label": "Ornaments",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_lights",
+      "label": "Fairy Lights",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_hammer",
+      "label": "Hammer",
+      "zone": "tools"
+     },
+     {
+      "art": "item_detergent",
+      "label": "Detergent",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_screws",
+      "label": "Screws",
+      "zone": "tools"
+     },
+     {
+      "art": "item_duster",
+      "label": "Duster",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_gloves",
+      "label": "Gloves",
+      "zone": "garden"
+     },
+     {
+      "art": "item_tape",
+      "label": "Tape",
+      "zone": "tools"
+     }
+    ]
+   },
+   "chapter": "ch07",
+   "index": 62,
+   "story_page": 62,
+   "next": "tidy_c07_03",
+   "unlock_prev": "tidy_c07_01"
+  },
+  {
+   "id": "tidy_c07_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Service Yard Big Tidy",
+   "room": "Service Yard",
+   "par_time": 59,
+   "time_limit": 82,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_yard",
+    "theme": "yard",
+    "zones": [
+     {
+      "id": "plants",
+      "label": "Plants",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "bins",
+      "label": "Recycling",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_gloves_yard",
+      "label": "Gloves",
+      "zone": "tools"
+     },
+     {
+      "art": "item_bottle",
+      "label": "Bottle",
+      "zone": "bins"
+     },
+     {
+      "art": "item_dustpan",
+      "label": "Dustpan",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_rake",
+      "label": "Rake",
+      "zone": "tools"
+     },
+     {
+      "art": "item_fertilizer",
+      "label": "Plant Food",
+      "zone": "plants"
+     },
+     {
+      "art": "item_rake",
+      "label": "Rake",
+      "zone": "tools"
+     },
+     {
+      "art": "item_hose",
+      "label": "Hose",
+      "zone": "tools"
+     },
+     {
+      "art": "item_wateringcan",
+      "label": "Watering Can",
+      "zone": "plants"
+     },
+     {
+      "art": "item_bottle",
+      "label": "Bottle",
+      "zone": "bins"
+     },
+     {
+      "art": "item_cardboard",
+      "label": "Cardboard",
+      "zone": "bins"
+     },
+     {
+      "art": "item_bucket_yard",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_cactus",
+      "label": "Cactus",
+      "zone": "plants"
+     },
+     {
+      "art": "item_can",
+      "label": "Can",
+      "zone": "bins"
+     },
+     {
+      "art": "item_bucket_yard",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_trowel_yard",
+      "label": "Trowel",
+      "zone": "tools"
+     },
+     {
+      "art": "item_wateringcan",
+      "label": "Watering Can",
+      "zone": "plants"
+     },
+     {
+      "art": "item_paper",
+      "label": "Paper",
+      "zone": "bins"
+     },
+     {
+      "art": "item_scrubbie",
+      "label": "Scrubbie",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_broom",
+      "label": "Broom",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_fernpot",
+      "label": "Fern Pot",
+      "zone": "plants"
+     }
+    ]
+   },
+   "chapter": "ch07",
+   "index": 63,
+   "story_page": 63,
+   "next": "tidy_c07_04",
+   "unlock_prev": "tidy_c07_02"
+  },
+  {
+   "id": "tidy_c07_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Café Big Tidy",
+   "room": "Café",
+   "par_time": 49,
+   "time_limit": 68,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_cafe",
+    "theme": "cafe",
+    "zones": [
+     {
+      "id": "cups",
+      "label": "Cups",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee Bar",
+      "color": "#A9E5D1"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_lemon",
+      "label": "Lemon",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_tart",
+      "label": "Tart",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_croissant",
+      "label": "Croissant",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_bagel",
+      "label": "Bagel",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_grinder",
+      "label": "Grinder",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_peach",
+      "label": "Peach",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_berries",
+      "label": "Berries",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_glass",
+      "label": "Glass",
+      "zone": "cups"
+     },
+     {
+      "art": "item_banana_cafe",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_syrup",
+      "label": "Syrup",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_latte",
+      "label": "Latte",
+      "zone": "cups"
+     },
+     {
+      "art": "item_muffin",
+      "label": "Muffin",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_cocoa",
+      "label": "Cocoa",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_cappuccino",
+      "label": "Cappuccino",
+      "zone": "cups"
+     },
+     {
+      "art": "item_coffee_beans",
+      "label": "Coffee Beans",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_teacup",
+      "label": "Teacup",
+      "zone": "cups"
+     }
+    ]
+   },
+   "chapter": "ch07",
+   "index": 64,
+   "story_page": 64,
+   "next": "shelf_10",
+   "unlock_prev": "tidy_c07_03"
+  },
+  {
+   "id": "shelf_10",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Perfume Parade",
+   "room": "Kitchen",
+   "par_time": 42,
+   "time_limit": 58,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 5,
+    "cols": 4,
+    "theme": "food",
+    "shelf_name": "Perfume Parade",
+    "target_clear": 12,
+    "seed": 383,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "2033",
+     "2012",
+     "3320",
+     "0110",
+     "1212"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch07",
+   "index": 65,
+   "story_page": 65,
+   "next": "shelf_11",
+   "unlock_prev": "tidy_c07_04"
+  },
+  {
+   "id": "shelf_11",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Makeup Match",
+   "room": "Study & Entry",
+   "par_time": 42,
+   "time_limit": 59,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 5,
+    "cols": 4,
+    "theme": "books",
+    "shelf_name": "Makeup Match",
+    "target_clear": 12,
+    "seed": 400,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "3113",
+     "3112",
+     "2231",
+     "1002",
+     "0203"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch07",
+   "index": 66,
+   "story_page": 66,
+   "next": "sand_11",
+   "unlock_prev": "shelf_10"
+  },
+  {
+   "id": "sand_11",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Dry Blanket Dig",
+   "room": "Sand Pit",
+   "par_time": 60,
+   "time_limit": 84,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 8,
+    "rows": 9,
+    "colors": 5,
+    "reveal": "reveal_kairi",
+    "grid": [
+     "24243034",
+     "20001014",
+     "11404230",
+     "34044043",
+     "44202242",
+     "41432213",
+     "21014213",
+     "40303011",
+     "02332221"
+    ],
+    "bg": "#FFE9B8"
+   },
+   "chapter": "ch07",
+   "index": 67,
+   "story_page": 67,
+   "next": "sand_12",
+   "unlock_prev": "shelf_11"
+  },
+  {
+   "id": "sand_12",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Storeroom Sandfall",
+   "room": "Sand Pit",
+   "par_time": 68,
+   "time_limit": 94,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 8,
+    "rows": 10,
+    "colors": 5,
+    "reveal": "reveal_yoongi",
+    "grid": [
+     "43110420",
+     "22424223",
+     "30211034",
+     "00313241",
+     "43140014",
+     "34330140",
+     "20431131",
+     "23104233",
+     "24130040",
+     "32214323"
+    ],
+    "bg": "#FFF1D6"
+   },
+   "chapter": "ch07",
+   "index": 68,
+   "story_page": 68,
+   "next": "sand_13",
+   "unlock_prev": "sand_11"
+  },
+  {
+   "id": "sand_13",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Crate Crumbs",
+   "room": "Sand Pit",
+   "par_time": 63,
+   "time_limit": 88,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 8,
+    "rows": 10,
+    "colors": 5,
+    "reveal": "reveal_flash",
+    "grid": [
+     "23000144",
+     "21432120",
+     "32033033",
+     "43213023",
+     "23230430",
+     "04044030",
+     "30243102",
+     "32344443",
+     "02002331",
+     "14442440"
+    ],
+    "bg": "#D3EAFF"
+   },
+   "chapter": "ch07",
+   "index": 69,
+   "story_page": 69,
+   "next": "clean_05",
+   "unlock_prev": "sand_12"
+  },
+  {
+   "id": "clean_05",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Bike Helmet Scrub",
+   "room": "Clean Corner",
+   "par_time": 36,
+   "time_limit": 50,
+   "coach": "Rub the dirt away with your finger. Foam is a good sign!",
+   "config": {
+    "object_art": "clean_helmet",
+    "object_name": "Helmet",
+    "blob_count": 38,
+    "seed": 445,
+    "target": 0.95,
+    "bg": "#D9F2C8",
+    "blob_kinds": [
+     "mud",
+     "mud",
+     "dust",
+     "leaf"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch07",
+   "index": 70,
+   "story_page": 70,
+   "next": "tidy_c08_01",
+   "unlock_prev": "sand_13"
+  },
+  {
+   "id": "tidy_c08_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Vanity Big Tidy",
+   "room": "Vanity",
+   "par_time": 53,
+   "time_limit": 74,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_vanity",
+    "theme": "vanity",
+    "zones": [
+     {
+      "id": "makeup",
+      "label": "Makeup",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "hair",
+      "label": "Hair",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "skincare",
+      "label": "Skincare",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "nails",
+      "label": "Nails",
+      "color": "#B9DFFF"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_nailpolish",
+      "label": "Nail Polish",
+      "zone": "nails"
+     },
+     {
+      "art": "item_sunscreen",
+      "label": "Sunscreen",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_blush",
+      "label": "Blush",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_moisturizer",
+      "label": "Moisturizer",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_clippers",
+      "label": "Clippers",
+      "zone": "nails"
+     },
+     {
+      "art": "item_mascara",
+      "label": "Mascara",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_serum",
+      "label": "Serum",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_lipstick",
+      "label": "Lipstick",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_nailpolish",
+      "label": "Nail Polish",
+      "zone": "nails"
+     },
+     {
+      "art": "item_eyeshadow",
+      "label": "Eyeshadow",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_hairbrush",
+      "label": "Hairbrush",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairbrush",
+      "label": "Hairbrush",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairdryer",
+      "label": "Hairdryer",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairpins",
+      "label": "Hair Pins",
+      "zone": "hair"
+     },
+     {
+      "art": "item_facemask",
+      "label": "Face Mask",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_nailfile",
+      "label": "Nail File",
+      "zone": "nails"
+     },
+     {
+      "art": "item_hairpins",
+      "label": "Hair Pins",
+      "zone": "hair"
+     },
+     {
+      "art": "item_lipstick",
+      "label": "Lipstick",
+      "zone": "makeup"
+     }
+    ]
+   },
+   "chapter": "ch08",
+   "index": 71,
+   "story_page": 71,
+   "next": "tidy_c08_02",
+   "unlock_prev": "clean_05"
+  },
+  {
+   "id": "tidy_c08_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Toy Room Big Tidy",
+   "room": "Toy Room",
+   "par_time": 49,
+   "time_limit": 68,
+   "coach": "A bigger mess, the same simple rule: one thing at a time.",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     }
+    ]
+   },
+   "chapter": "ch08",
+   "index": 72,
+   "story_page": 72,
+   "next": "tidy_c08_03",
+   "unlock_prev": "tidy_c08_01"
+  },
+  {
+   "id": "tidy_c08_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Kitchen Mega Mess",
+   "room": "Kitchen",
+   "par_time": 71,
+   "time_limit": 98,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_kitchen",
+    "theme": "kitchen",
+    "zones": [
+     {
+      "id": "pantry",
+      "label": "Pantry",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fridge",
+      "label": "Fridge",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "sink",
+      "label": "Sink",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_yogurt",
+      "label": "Yogurt",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_orange",
+      "label": "Orange",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     },
+     {
+      "art": "item_pasta",
+      "label": "Pasta",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_banana",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_butter",
+      "label": "Butter",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_cheese",
+      "label": "Cheese",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     },
+     {
+      "art": "item_milk",
+      "label": "Milk",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_strawberry",
+      "label": "Berry",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_crackers",
+      "label": "Crackers",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_banana",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     },
+     {
+      "art": "item_beans",
+      "label": "Beans",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_plate",
+      "label": "Plate",
+      "zone": "sink"
+     },
+     {
+      "art": "item_orange",
+      "label": "Orange",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_rice",
+      "label": "Rice",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_cereal",
+      "label": "Cereal",
+      "zone": "pantry"
+     },
+     {
+      "art": "item_juice",
+      "label": "Juice",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     },
+     {
+      "art": "item_strawberry",
+      "label": "Berry",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_mug",
+      "label": "Mug",
+      "zone": "sink"
+     },
+     {
+      "art": "item_milk",
+      "label": "Milk",
+      "zone": "fridge"
+     },
+     {
+      "art": "item_cereal",
+      "label": "Cereal",
+      "zone": "pantry"
+     }
+    ]
+   },
+   "chapter": "ch08",
+   "index": 73,
+   "story_page": 73,
+   "next": "tidy_c08_04",
+   "unlock_prev": "tidy_c08_02"
+  },
+  {
+   "id": "tidy_c08_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bedroom Mega Mess",
+   "room": "Bedroom",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     }
+    ]
+   },
+   "chapter": "ch08",
+   "index": 74,
+   "story_page": 74,
+   "next": "shelf_12",
+   "unlock_prev": "tidy_c08_03"
+  },
+  {
+   "id": "shelf_12",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Shelf Showdown",
+   "room": "Vanity",
+   "par_time": 43,
+   "time_limit": 60,
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "config": {
+    "rows": 5,
+    "cols": 4,
+    "theme": "cosmetics",
+    "shelf_name": "Shelf Showdown",
+    "target_clear": 12,
+    "seed": 417,
+    "types": [
+     {
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
+     },
+     {
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
+     },
+     {
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
+     },
+     {
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
+     }
+    ],
+    "grid": [
+     "2303",
+     "3030",
+     "3221",
+     "1332",
+     "2122"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch08",
+   "index": 75,
+   "story_page": 75,
+   "next": "shelf_13",
+   "unlock_prev": "tidy_c08_04"
+  },
+  {
+   "id": "shelf_13",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Cosy Collection",
+   "room": "Kitchen",
+   "par_time": 44,
+   "time_limit": 61,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 5,
+    "cols": 5,
+    "theme": "food",
+    "shelf_name": "Cosy Collection",
+    "target_clear": 15,
+    "seed": 434,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "00310",
+     "10012",
+     "13223",
+     "00110",
+     "01212"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch08",
+   "index": 76,
+   "story_page": 76,
+   "next": "sand_14",
+   "unlock_prev": "shelf_12"
+  },
+  {
+   "id": "sand_14",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Café Sugar Sand",
+   "room": "Sand Pit",
+   "par_time": 65,
+   "time_limit": 90,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 8,
+    "rows": 10,
+    "colors": 5,
+    "reveal": "reveal_gem",
+    "grid": [
+     "34410210",
+     "13110202",
+     "32130331",
+     "40332303",
+     "14031232",
+     "04444234",
+     "11034030",
+     "22310120",
+     "22444344",
+     "10132032"
+    ],
+    "bg": "#E6F1FF"
+   },
+   "chapter": "ch08",
+   "index": 77,
+   "story_page": 77,
+   "next": "sand_15",
+   "unlock_prev": "shelf_13"
+  },
+  {
+   "id": "sand_15",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Pastry Dust",
+   "room": "Sand Pit",
+   "par_time": 66,
+   "time_limit": 92,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 8,
+    "rows": 10,
+    "colors": 5,
+    "reveal": "reveal_cake",
+    "grid": [
+     "30314003",
+     "04232423",
+     "23233243",
+     "02014414",
+     "12303444",
+     "00213240",
+     "44431440",
+     "04101021",
+     "20232122",
+     "24012041"
+    ],
+    "bg": "#FFE0C7"
+   },
+   "chapter": "ch08",
+   "index": 78,
+   "story_page": 78,
+   "next": "clean_06",
+   "unlock_prev": "sand_14"
+  },
+  {
+   "id": "clean_06",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Bubble Bath Blitz",
+   "room": "Clean Corner",
+   "par_time": 38,
+   "time_limit": 52,
+   "coach": "Scrub every speck until it sparkles. Watch the clock!",
+   "config": {
+    "object_art": "clean_bathroom",
+    "object_name": "Bathroom",
+    "blob_count": 42,
+    "seed": 456,
+    "target": 0.95,
+    "bg": "#FFE6EA",
+    "blob_kinds": [
+     "soap",
+     "soap",
+     "mud",
+     "dust"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch08",
+   "index": 79,
+   "story_page": 79,
+   "next": "merge_garden_1",
+   "unlock_prev": "sand_15"
+  },
+  {
+   "id": "merge_garden_1",
+   "mode": "merge",
+   "mode_name": "Merge Room",
+   "title": "Garden Corner",
+   "room": "Garden Corner",
+   "par_time": 94,
+   "time_limit": 134,
+   "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
+   "config": {
+    "cols": 5,
+    "rows": 4,
+    "chapter_name": "Makeover · Garden Corner",
+    "stages": [
+     "merge_garden_0",
+     "merge_garden_1",
+     "merge_garden_2",
+     "merge_garden_3"
+    ],
+    "stage_names": [
+     "Empty Patio",
+     "Potting Bench",
+     "Green Arch",
+     "Garden Corner"
+    ],
+    "chains": [
+     {
+      "id": "lamp",
+      "name": "Lamp",
+      "color": "#FFE39A",
+      "tiers": [
+       {
+        "name": "Tea Light",
+        "art": "merge_lamp_1"
+       },
+       {
+        "name": "Table Lamp",
+        "art": "merge_lamp_2"
+       },
+       {
+        "name": "Floor Lamp",
+        "art": "merge_lamp_3"
+       }
+      ]
+     },
+     {
+      "id": "plant",
+      "name": "Plant",
+      "color": "#A9E5D1",
+      "tiers": [
+       {
+        "name": "Sprout",
+        "art": "merge_plant_1"
+       },
+       {
+        "name": "Fern",
+        "art": "merge_plant_2"
+       },
+       {
+        "name": "Monstera",
+        "art": "merge_plant_3"
+       }
+      ]
+     },
+     {
+      "id": "cushion",
+      "name": "Cushion",
+      "color": "#FFB7C5",
+      "tiers": [
+       {
+        "name": "Pillow",
+        "art": "merge_cushion_1"
+       },
+       {
+        "name": "Cushion",
+        "art": "merge_cushion_2"
+       },
+       {
+        "name": "Armchair",
+        "art": "merge_cushion_3"
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "chain": "lamp",
+      "tier": 3,
+      "label": "Floor Lamp"
+     },
+     {
+      "chain": "plant",
+      "tier": 3,
+      "label": "Monstera"
+     },
+     {
+      "chain": "cushion",
+      "tier": 3,
+      "label": "Armchair"
+     }
+    ],
+    "start_items": [
+     {
+      "cell": 5,
+      "chain": "lamp",
+      "tier": 1
+     },
+     {
+      "cell": 8,
+      "chain": "plant",
+      "tier": 1
+     },
+     {
+      "cell": 11,
+      "chain": "cushion",
+      "tier": 1
+     },
+     {
+      "cell": 14,
+      "chain": "lamp",
+      "tier": 1
+     }
+    ],
+    "box_cycle": [
+     "lamp",
+     "plant",
+     "cushion",
+     "plant",
+     "lamp",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "cushion",
+     "lamp",
+     "plant"
+    ]
+   },
+   "chapter": "ch08",
+   "index": 80,
+   "story_page": 80,
+   "next": "tidy_c09_01",
+   "unlock_prev": "clean_06"
+  },
+  {
+   "id": "tidy_c09_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Wardrobe Mega Mess",
+   "room": "Wardrobe",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_wardrobe",
+    "theme": "wardrobe",
+    "zones": [
+     {
+      "id": "tops",
+      "label": "Tops",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "bottoms",
+      "label": "Bottoms",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "shoes",
+      "label": "Shoes",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "accessories",
+      "label": "Accessories",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_boots",
+      "label": "Boots",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_skirt",
+      "label": "Skirt",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_mittens",
+      "label": "Mittens",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_jacket",
+      "label": "Jacket",
+      "zone": "tops"
+     },
+     {
+      "art": "item_sunglasses",
+      "label": "Shades",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_cap",
+      "label": "Cap",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_sneakers",
+      "label": "Sneakers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_sweater",
+      "label": "Sweater",
+      "zone": "tops"
+     },
+     {
+      "art": "item_shorts",
+      "label": "Shorts",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_shorts",
+      "label": "Shorts",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_boots",
+      "label": "Boots",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_slippers",
+      "label": "Slippers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_sweater",
+      "label": "Sweater",
+      "zone": "tops"
+     },
+     {
+      "art": "item_cap",
+      "label": "Cap",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_jacket",
+      "label": "Jacket",
+      "zone": "tops"
+     },
+     {
+      "art": "item_skirt",
+      "label": "Skirt",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_slippers",
+      "label": "Slippers",
+      "zone": "shoes"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_shorts",
+      "label": "Shorts",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_jeans",
+      "label": "Jeans",
+      "zone": "bottoms"
+     },
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_sweater",
+      "label": "Sweater",
+      "zone": "tops"
+     },
+     {
+      "art": "item_tshirt",
+      "label": "T-shirt",
+      "zone": "tops"
+     },
+     {
+      "art": "item_sunglasses",
+      "label": "Shades",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_cap",
+      "label": "Cap",
+      "zone": "accessories"
+     },
+     {
+      "art": "item_mittens",
+      "label": "Mittens",
+      "zone": "accessories"
+     }
+    ]
+   },
+   "chapter": "ch09",
+   "index": 81,
+   "story_page": 81,
+   "next": "tidy_c09_02",
+   "unlock_prev": "merge_garden_1"
+  },
+  {
+   "id": "tidy_c09_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Study Desk Mega Mess",
+   "room": "Study Desk",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_desk",
+    "theme": "desk",
+    "zones": [
+     {
+      "id": "study_books",
+      "label": "Books",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "art",
+      "label": "Art",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "tech",
+      "label": "Tech",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "snacks",
+      "label": "Snacks",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_cookie",
+      "label": "Cookie",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_paints",
+      "label": "Paints",
+      "zone": "art"
+     },
+     {
+      "art": "item_cracker_snack",
+      "label": "Crackers",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_paints",
+      "label": "Paints",
+      "zone": "art"
+     },
+     {
+      "art": "item_cracker_snack",
+      "label": "Crackers",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_mouse",
+      "label": "Mouse",
+      "zone": "tech"
+     },
+     {
+      "art": "item_granola",
+      "label": "Granola",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_charger",
+      "label": "Charger",
+      "zone": "tech"
+     },
+     {
+      "art": "item_headphones",
+      "label": "Headphones",
+      "zone": "tech"
+     },
+     {
+      "art": "item_dictionary",
+      "label": "Dictionary",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_mouse",
+      "label": "Mouse",
+      "zone": "tech"
+     },
+     {
+      "art": "item_sketchpad",
+      "label": "Sketchpad",
+      "zone": "art"
+     },
+     {
+      "art": "item_headphones",
+      "label": "Headphones",
+      "zone": "tech"
+     },
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_sketchpad",
+      "label": "Sketchpad",
+      "zone": "art"
+     },
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_textbook",
+      "label": "Textbook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_granola",
+      "label": "Granola",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_dictionary",
+      "label": "Dictionary",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_cookie",
+      "label": "Cookie",
+      "zone": "snacks"
+     },
+     {
+      "art": "item_charger",
+      "label": "Charger",
+      "zone": "tech"
+     },
+     {
+      "art": "item_notebook",
+      "label": "Notebook",
+      "zone": "study_books"
+     },
+     {
+      "art": "item_pencils",
+      "label": "Pencils",
+      "zone": "art"
+     },
+     {
+      "art": "item_notebook",
+      "label": "Notebook",
+      "zone": "study_books"
+     }
+    ]
+   },
+   "chapter": "ch09",
+   "index": 82,
+   "story_page": 82,
+   "next": "tidy_c09_03",
+   "unlock_prev": "tidy_c09_01"
+  },
+  {
+   "id": "tidy_c09_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Bathroom Mega Mess",
+   "room": "Bathroom",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_bathroom",
+    "theme": "bathroom",
+    "zones": [
+     {
+      "id": "bath",
+      "label": "Bathtub",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "vanity",
+      "label": "Vanity",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "cabinet",
+      "label": "Cabinet",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_loofah",
+      "label": "Loofah",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_comb",
+      "label": "Comb",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_brush",
+      "label": "Scrub Brush",
+      "zone": "bath"
+     },
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_comb",
+      "label": "Comb",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_lotion",
+      "label": "Lotion",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_bathmat",
+      "label": "Bath Mat",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_towel",
+      "label": "Towel",
+      "zone": "bath"
+     },
+     {
+      "art": "item_duck",
+      "label": "Rubber Duck",
+      "zone": "bath"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_bathmat",
+      "label": "Bath Mat",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_lotion",
+      "label": "Lotion",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_soap",
+      "label": "Soap",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_brush",
+      "label": "Scrub Brush",
+      "zone": "bath"
+     },
+     {
+      "art": "item_soap",
+      "label": "Soap",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_toothpaste",
+      "label": "Toothpaste",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_loofah",
+      "label": "Loofah",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     },
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_toothbrush",
+      "label": "Toothbrush",
+      "zone": "vanity"
+     },
+     {
+      "art": "item_robe",
+      "label": "Robe",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_shampoo",
+      "label": "Shampoo",
+      "zone": "cabinet"
+     }
+    ]
+   },
+   "chapter": "ch09",
+   "index": 83,
+   "story_page": 83,
+   "next": "tidy_c09_04",
+   "unlock_prev": "tidy_c09_02"
+  },
+  {
+   "id": "tidy_c09_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Storeroom Mega Mess",
+   "room": "Storeroom",
+   "par_time": 71,
+   "time_limit": 98,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_storeroom",
+    "theme": "storeroom",
+    "zones": [
+     {
+      "id": "holiday",
+      "label": "Holiday",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "garden",
+      "label": "Garden",
+      "color": "#FFE39A"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_seeds",
+      "label": "Seeds",
+      "zone": "garden"
+     },
+     {
+      "art": "item_trowel",
+      "label": "Trowel",
+      "zone": "garden"
+     },
+     {
+      "art": "item_screws",
+      "label": "Screws",
+      "zone": "tools"
+     },
+     {
+      "art": "item_bucket",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_ornaments",
+      "label": "Ornaments",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_gloves",
+      "label": "Gloves",
+      "zone": "garden"
+     },
+     {
+      "art": "item_bucket",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_wrapping",
+      "label": "Wrapping",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_wrapping",
+      "label": "Wrapping",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_lights",
+      "label": "Fairy Lights",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_duster",
+      "label": "Duster",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_detergent",
+      "label": "Detergent",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_lights",
+      "label": "Fairy Lights",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_tape",
+      "label": "Tape",
+      "zone": "tools"
+     },
+     {
+      "art": "item_hammer",
+      "label": "Hammer",
+      "zone": "tools"
+     },
+     {
+      "art": "item_trowel",
+      "label": "Trowel",
+      "zone": "garden"
+     },
+     {
+      "art": "item_tape",
+      "label": "Tape",
+      "zone": "tools"
+     },
+     {
+      "art": "item_gloves",
+      "label": "Gloves",
+      "zone": "garden"
+     },
+     {
+      "art": "item_detergent",
+      "label": "Detergent",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_duster",
+      "label": "Duster",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_seeds",
+      "label": "Seeds",
+      "zone": "garden"
+     },
+     {
+      "art": "item_hammer",
+      "label": "Hammer",
+      "zone": "tools"
+     },
+     {
+      "art": "item_ornaments",
+      "label": "Ornaments",
+      "zone": "holiday"
+     },
+     {
+      "art": "item_screws",
+      "label": "Screws",
+      "zone": "tools"
+     }
+    ]
+   },
+   "chapter": "ch09",
+   "index": 84,
+   "story_page": 84,
+   "next": "shelf_14",
+   "unlock_prev": "tidy_c09_03"
+  },
+  {
+   "id": "shelf_14",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Sweet & Neat",
+   "room": "Study & Entry",
+   "par_time": 44,
+   "time_limit": 62,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 5,
+    "cols": 5,
+    "theme": "books",
+    "shelf_name": "Sweet & Neat",
+    "target_clear": 15,
+    "seed": 451,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "22131",
+     "30022",
+     "23113",
+     "03320",
+     "21231"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch09",
+   "index": 85,
+   "story_page": 85,
+   "next": "shelf_15",
+   "unlock_prev": "tidy_c09_04"
+  },
+  {
+   "id": "shelf_15",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Paperback Parade",
+   "room": "Vanity",
+   "par_time": 45,
+   "time_limit": 63,
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "config": {
+    "rows": 5,
+    "cols": 5,
+    "theme": "cosmetics",
+    "shelf_name": "Paperback Parade",
+    "target_clear": 15,
+    "seed": 468,
+    "types": [
+     {
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
+     },
+     {
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
+     },
+     {
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
+     },
+     {
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
+     }
+    ],
+    "grid": [
+     "12021",
+     "12310",
+     "01201",
+     "10311",
+     "20223"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch09",
+   "index": 86,
+   "story_page": 86,
+   "next": "sand_16",
+   "unlock_prev": "shelf_14"
+  },
+  {
+   "id": "sand_16",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Garden Sandbox",
+   "room": "Sand Pit",
+   "par_time": 76,
+   "time_limit": 106,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 9,
+    "rows": 10,
+    "colors": 5,
+    "reveal": "reveal_kairi",
+    "grid": [
+     "341223001",
+     "433204231",
+     "334220100",
+     "223313122",
+     "134440234",
+     "222103240",
+     "200231031",
+     "003300242",
+     "310304341",
+     "422232132"
+    ],
+    "bg": "#FFE8D2"
+   },
+   "chapter": "ch09",
+   "index": 87,
+   "story_page": 87,
+   "next": "sand_17",
+   "unlock_prev": "shelf_15"
+  },
+  {
+   "id": "sand_17",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Mud Pie Dig",
+   "room": "Sand Pit",
+   "par_time": 72,
+   "time_limit": 100,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 9,
+    "rows": 10,
+    "colors": 5,
+    "reveal": "reveal_yoongi",
+    "grid": [
+     "202040410",
+     "210233010",
+     "200300103",
+     "333134422",
+     "132202131",
+     "314411410",
+     "434040124",
+     "223004333",
+     "204302440",
+     "430143104"
+    ],
+    "bg": "#F3E8FF"
+   },
+   "chapter": "ch09",
+   "index": 88,
+   "story_page": 88,
+   "next": "sand_18",
+   "unlock_prev": "sand_16"
+  },
+  {
+   "id": "sand_18",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Sprout Sand",
+   "room": "Sand Pit",
+   "par_time": 79,
+   "time_limit": 110,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
    "config": {
     "cols": 9,
     "rows": 10,
     "colors": 6,
     "reveal": "reveal_flash",
     "grid": [
-     "030445414",
-     "424401515",
-     "222421010",
-     "132150545",
-     "131540234",
-     "351114033",
-     "530202520",
-     "311302511",
-     "553021545",
-     "301212433"
+     "421143225",
+     "425153432",
+     "105125114",
+     "431502104",
+     "413230154",
+     "431533314",
+     "025133455",
+     "313550140",
+     "401120105",
+     "154005410"
     ],
-    "bg": "#E3D4F7"
+    "bg": "#FFE0C7"
    },
-   "index": 21,
-   "chapter": "studio",
-   "unlock_prev": "merge_studio_1",
-   "next": null,
-   "time_limit": 110
+   "chapter": "ch09",
+   "index": 89,
+   "story_page": 89,
+   "next": "clean_07",
+   "unlock_prev": "sand_17"
+  },
+  {
+   "id": "clean_07",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Muddy Trail Tidy",
+   "room": "Clean Corner",
+   "par_time": 38,
+   "time_limit": 52,
+   "coach": "Rub the dirt away with your finger. Foam is a good sign!",
+   "config": {
+    "object_art": "clean_bike",
+    "object_name": "Bike",
+    "blob_count": 40,
+    "seed": 467,
+    "target": 0.95,
+    "bg": "#FFE9B8",
+    "blob_kinds": [
+     "mud",
+     "mud",
+     "mud",
+     "leaf"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch09",
+   "index": 90,
+   "story_page": 90,
+   "next": "tidy_c10_01",
+   "unlock_prev": "sand_18"
+  },
+  {
+   "id": "tidy_c10_01",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Service Yard Mega Mess",
+   "room": "Service Yard",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_yard",
+    "theme": "yard",
+    "zones": [
+     {
+      "id": "plants",
+      "label": "Plants",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "bins",
+      "label": "Recycling",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_cactus",
+      "label": "Cactus",
+      "zone": "plants"
+     },
+     {
+      "art": "item_bucket_yard",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_rake",
+      "label": "Rake",
+      "zone": "tools"
+     },
+     {
+      "art": "item_hose",
+      "label": "Hose",
+      "zone": "tools"
+     },
+     {
+      "art": "item_cardboard",
+      "label": "Cardboard",
+      "zone": "bins"
+     },
+     {
+      "art": "item_trowel_yard",
+      "label": "Trowel",
+      "zone": "tools"
+     },
+     {
+      "art": "item_gloves_yard",
+      "label": "Gloves",
+      "zone": "tools"
+     },
+     {
+      "art": "item_can",
+      "label": "Can",
+      "zone": "bins"
+     },
+     {
+      "art": "item_wateringcan",
+      "label": "Watering Can",
+      "zone": "plants"
+     },
+     {
+      "art": "item_rake",
+      "label": "Rake",
+      "zone": "tools"
+     },
+     {
+      "art": "item_cactus",
+      "label": "Cactus",
+      "zone": "plants"
+     },
+     {
+      "art": "item_paper",
+      "label": "Paper",
+      "zone": "bins"
+     },
+     {
+      "art": "item_cardboard",
+      "label": "Cardboard",
+      "zone": "bins"
+     },
+     {
+      "art": "item_fernpot",
+      "label": "Fern Pot",
+      "zone": "plants"
+     },
+     {
+      "art": "item_wateringcan",
+      "label": "Watering Can",
+      "zone": "plants"
+     },
+     {
+      "art": "item_fernpot",
+      "label": "Fern Pot",
+      "zone": "plants"
+     },
+     {
+      "art": "item_trowel_yard",
+      "label": "Trowel",
+      "zone": "tools"
+     },
+     {
+      "art": "item_dustpan",
+      "label": "Dustpan",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_fertilizer",
+      "label": "Plant Food",
+      "zone": "plants"
+     },
+     {
+      "art": "item_broom",
+      "label": "Broom",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_scrubbie",
+      "label": "Scrubbie",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_bucket_yard",
+      "label": "Bucket",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_dustpan",
+      "label": "Dustpan",
+      "zone": "cleaning"
+     },
+     {
+      "art": "item_can",
+      "label": "Can",
+      "zone": "bins"
+     },
+     {
+      "art": "item_bottle",
+      "label": "Bottle",
+      "zone": "bins"
+     },
+     {
+      "art": "item_bottle",
+      "label": "Bottle",
+      "zone": "bins"
+     },
+     {
+      "art": "item_hose",
+      "label": "Hose",
+      "zone": "tools"
+     },
+     {
+      "art": "item_broom",
+      "label": "Broom",
+      "zone": "cleaning"
+     }
+    ]
+   },
+   "chapter": "ch10",
+   "index": 91,
+   "story_page": 91,
+   "next": "tidy_c10_02",
+   "unlock_prev": "clean_07"
+  },
+  {
+   "id": "tidy_c10_02",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Café Mega Mess",
+   "room": "Café",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_cafe",
+    "theme": "cafe",
+    "zones": [
+     {
+      "id": "cups",
+      "label": "Cups",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "bakery",
+      "label": "Bakery",
+      "color": "#FFE39A"
+     },
+     {
+      "id": "fruit",
+      "label": "Fruit Bowl",
+      "color": "#FFD0B3"
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee Bar",
+      "color": "#A9E5D1"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_croissant",
+      "label": "Croissant",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_cappuccino",
+      "label": "Cappuccino",
+      "zone": "cups"
+     },
+     {
+      "art": "item_muffin",
+      "label": "Muffin",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_tart",
+      "label": "Tart",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_teacup",
+      "label": "Teacup",
+      "zone": "cups"
+     },
+     {
+      "art": "item_berries",
+      "label": "Berries",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_croissant",
+      "label": "Croissant",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_tart",
+      "label": "Tart",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_teacup",
+      "label": "Teacup",
+      "zone": "cups"
+     },
+     {
+      "art": "item_latte",
+      "label": "Latte",
+      "zone": "cups"
+     },
+     {
+      "art": "item_cappuccino",
+      "label": "Cappuccino",
+      "zone": "cups"
+     },
+     {
+      "art": "item_cocoa",
+      "label": "Cocoa",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_coffee_beans",
+      "label": "Coffee Beans",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_berries",
+      "label": "Berries",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_glass",
+      "label": "Glass",
+      "zone": "cups"
+     },
+     {
+      "art": "item_glass",
+      "label": "Glass",
+      "zone": "cups"
+     },
+     {
+      "art": "item_muffin",
+      "label": "Muffin",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_grinder",
+      "label": "Grinder",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_grinder",
+      "label": "Grinder",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_syrup",
+      "label": "Syrup",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_syrup",
+      "label": "Syrup",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_lemon",
+      "label": "Lemon",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_bagel",
+      "label": "Bagel",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_lemon",
+      "label": "Lemon",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_coffee_beans",
+      "label": "Coffee Beans",
+      "zone": "coffee"
+     },
+     {
+      "art": "item_banana_cafe",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_bagel",
+      "label": "Bagel",
+      "zone": "bakery"
+     },
+     {
+      "art": "item_banana_cafe",
+      "label": "Banana",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_peach",
+      "label": "Peach",
+      "zone": "fruit"
+     },
+     {
+      "art": "item_latte",
+      "label": "Latte",
+      "zone": "cups"
+     }
+    ]
+   },
+   "chapter": "ch10",
+   "index": 92,
+   "story_page": 92,
+   "next": "tidy_c10_03",
+   "unlock_prev": "tidy_c10_01"
+  },
+  {
+   "id": "tidy_c10_03",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Vanity Mega Mess",
+   "room": "Vanity",
+   "par_time": 71,
+   "time_limit": 98,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_vanity",
+    "theme": "vanity",
+    "zones": [
+     {
+      "id": "makeup",
+      "label": "Makeup",
+      "color": "#FFB7C5"
+     },
+     {
+      "id": "hair",
+      "label": "Hair",
+      "color": "#D9C4F5"
+     },
+     {
+      "id": "skincare",
+      "label": "Skincare",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "nails",
+      "label": "Nails",
+      "color": "#B9DFFF"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_moisturizer",
+      "label": "Moisturizer",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_facemask",
+      "label": "Face Mask",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_nailfile",
+      "label": "Nail File",
+      "zone": "nails"
+     },
+     {
+      "art": "item_hairpins",
+      "label": "Hair Pins",
+      "zone": "hair"
+     },
+     {
+      "art": "item_eyeshadow",
+      "label": "Eyeshadow",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_hairdryer",
+      "label": "Hairdryer",
+      "zone": "hair"
+     },
+     {
+      "art": "item_blush",
+      "label": "Blush",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_serum",
+      "label": "Serum",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_nailpolish",
+      "label": "Nail Polish",
+      "zone": "nails"
+     },
+     {
+      "art": "item_lipstick",
+      "label": "Lipstick",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_sunscreen",
+      "label": "Sunscreen",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_clippers",
+      "label": "Clippers",
+      "zone": "nails"
+     },
+     {
+      "art": "item_blush",
+      "label": "Blush",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_hairpins",
+      "label": "Hair Pins",
+      "zone": "hair"
+     },
+     {
+      "art": "item_nailfile",
+      "label": "Nail File",
+      "zone": "nails"
+     },
+     {
+      "art": "item_hairbrush",
+      "label": "Hairbrush",
+      "zone": "hair"
+     },
+     {
+      "art": "item_facemask",
+      "label": "Face Mask",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_serum",
+      "label": "Serum",
+      "zone": "skincare"
+     },
+     {
+      "art": "item_nailpolish",
+      "label": "Nail Polish",
+      "zone": "nails"
+     },
+     {
+      "art": "item_lipstick",
+      "label": "Lipstick",
+      "zone": "makeup"
+     },
+     {
+      "art": "item_hairbrush",
+      "label": "Hairbrush",
+      "zone": "hair"
+     },
+     {
+      "art": "item_hairdryer",
+      "label": "Hairdryer",
+      "zone": "hair"
+     },
+     {
+      "art": "item_clippers",
+      "label": "Clippers",
+      "zone": "nails"
+     },
+     {
+      "art": "item_mascara",
+      "label": "Mascara",
+      "zone": "makeup"
+     }
+    ]
+   },
+   "chapter": "ch10",
+   "index": 93,
+   "story_page": 93,
+   "next": "tidy_c10_04",
+   "unlock_prev": "tidy_c10_02"
+  },
+  {
+   "id": "tidy_c10_04",
+   "mode": "tidy",
+   "mode_name": "Tidy Sort",
+   "title": "Toy Room Mega Mess",
+   "room": "Toy Room",
+   "par_time": 84,
+   "time_limit": 116,
+   "coach": "Deep breaths. Find each thing's home.",
+   "config": {
+    "bg": "room_bedroom",
+    "theme": "bedroom",
+    "zones": [
+     {
+      "id": "toybox",
+      "label": "Toy Box",
+      "color": "#A9E5D1"
+     },
+     {
+      "id": "books",
+      "label": "Bookshelf",
+      "color": "#B9DFFF"
+     },
+     {
+      "id": "laundry",
+      "label": "Laundry",
+      "color": "#D9C4F5"
+     }
+    ],
+    "items": [
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_sock",
+      "label": "Sock",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_comic",
+      "label": "Comic",
+      "zone": "books"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     },
+     {
+      "art": "item_scarf",
+      "label": "Scarf",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_teddy",
+      "label": "Teddy",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_blocks",
+      "label": "Blocks",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_ball",
+      "label": "Ball",
+      "zone": "toybox"
+     },
+     {
+      "art": "item_hoodie",
+      "label": "Hoodie",
+      "zone": "laundry"
+     },
+     {
+      "art": "item_storybook",
+      "label": "Story",
+      "zone": "books"
+     }
+    ]
+   },
+   "chapter": "ch10",
+   "index": 94,
+   "story_page": 94,
+   "next": "shelf_16",
+   "unlock_prev": "tidy_c10_03"
+  },
+  {
+   "id": "shelf_16",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Glamour Grid",
+   "room": "Kitchen",
+   "par_time": 46,
+   "time_limit": 64,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 5,
+    "cols": 5,
+    "theme": "food",
+    "shelf_name": "Glamour Grid",
+    "target_clear": 15,
+    "seed": 485,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "03210",
+     "02012",
+     "32201",
+     "10310",
+     "20011"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch10",
+   "index": 95,
+   "story_page": 95,
+   "next": "shelf_17",
+   "unlock_prev": "tidy_c10_04"
+  },
+  {
+   "id": "shelf_17",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Shelf Sparkle",
+   "room": "Study & Entry",
+   "par_time": 46,
+   "time_limit": 64,
+   "coach": "Swap any two books. Three in a row tidy away!",
+   "config": {
+    "rows": 5,
+    "cols": 5,
+    "theme": "books",
+    "shelf_name": "Shelf Sparkle",
+    "target_clear": 15,
+    "seed": 502,
+    "types": [
+     {
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
+     }
+    ],
+    "grid": [
+     "00122",
+     "03013",
+     "23001",
+     "21122",
+     "02013"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch10",
+   "index": 96,
+   "story_page": 96,
+   "next": "sand_19",
+   "unlock_prev": "shelf_16"
+  },
+  {
+   "id": "sand_19",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Doorstep Sand",
+   "room": "Sand Pit",
+   "par_time": 81,
+   "time_limit": 112,
+   "coach": "Tap 3+ touching blocks of the same colour to dig.",
+   "config": {
+    "cols": 9,
+    "rows": 10,
+    "colors": 6,
+    "reveal": "reveal_gem",
+    "grid": [
+     "015005115",
+     "505155001",
+     "504121531",
+     "544551401",
+     "013001110",
+     "334351211",
+     "542150140",
+     "333331041",
+     "441331442",
+     "055552001"
+    ],
+    "bg": "#FFD7DE"
+   },
+   "chapter": "ch10",
+   "index": 97,
+   "story_page": 97,
+   "next": "sand_20",
+   "unlock_prev": "shelf_17"
+  },
+  {
+   "id": "sand_20",
+   "mode": "sand",
+   "mode_name": "Sand Block",
+   "title": "Homecoming Dig",
+   "room": "Sand Pit",
+   "par_time": 82,
+   "time_limit": 114,
+   "coach": "Bigger sand piles! Look for the biggest groups first.",
+   "config": {
+    "cols": 9,
+    "rows": 10,
+    "colors": 6,
+    "reveal": "reveal_cake",
+    "grid": [
+     "254250020",
+     "124243242",
+     "143223432",
+     "315453305",
+     "315034002",
+     "003211044",
+     "311230300",
+     "322514212",
+     "042422414",
+     "035345311"
+    ],
+    "bg": "#FFE6EA"
+   },
+   "chapter": "ch10",
+   "index": 98,
+   "story_page": 98,
+   "next": "clean_08",
+   "unlock_prev": "sand_19"
+  },
+  {
+   "id": "clean_08",
+   "mode": "clean",
+   "mode_name": "Clean Swipe",
+   "title": "Puddle Pups",
+   "room": "Clean Corner",
+   "par_time": 39,
+   "time_limit": 54,
+   "coach": "Scrub every speck until it sparkles. Watch the clock!",
+   "config": {
+    "object_art": "clean_boots",
+    "object_name": "Boots",
+    "blob_count": 40,
+    "seed": 478,
+    "target": 0.95,
+    "bg": "#EAF4FF",
+    "blob_kinds": [
+     "mud",
+     "mud",
+     "soap",
+     "leaf"
+    ],
+    "rect": [
+     0.22,
+     0.26,
+     0.56,
+     0.48
+    ]
+   },
+   "chapter": "ch10",
+   "index": 99,
+   "story_page": 99,
+   "next": "merge_home_1",
+   "unlock_prev": "sand_20"
+  },
+  {
+   "id": "merge_home_1",
+   "mode": "merge",
+   "mode_name": "Merge Room",
+   "title": "Forever Home",
+   "room": "Forever Home",
+   "par_time": 104,
+   "time_limit": 146,
+   "coach": "Tap the Goodie Box, then merge two matching things to level them up!",
+   "config": {
+    "cols": 5,
+    "rows": 4,
+    "chapter_name": "Makeover · Forever Home",
+    "stages": [
+     "merge_home_0",
+     "merge_home_1",
+     "merge_home_2",
+     "merge_home_3"
+    ],
+    "stage_names": [
+     "Empty Living Room",
+     "First Cushion",
+     "Lamp & Leaves",
+     "Forever Home"
+    ],
+    "chains": [
+     {
+      "id": "lamp",
+      "name": "Lamp",
+      "color": "#FFE39A",
+      "tiers": [
+       {
+        "name": "Tea Light",
+        "art": "merge_lamp_1"
+       },
+       {
+        "name": "Table Lamp",
+        "art": "merge_lamp_2"
+       },
+       {
+        "name": "Floor Lamp",
+        "art": "merge_lamp_3"
+       }
+      ]
+     },
+     {
+      "id": "plant",
+      "name": "Plant",
+      "color": "#A9E5D1",
+      "tiers": [
+       {
+        "name": "Sprout",
+        "art": "merge_plant_1"
+       },
+       {
+        "name": "Fern",
+        "art": "merge_plant_2"
+       },
+       {
+        "name": "Monstera",
+        "art": "merge_plant_3"
+       }
+      ]
+     },
+     {
+      "id": "cushion",
+      "name": "Cushion",
+      "color": "#FFB7C5",
+      "tiers": [
+       {
+        "name": "Pillow",
+        "art": "merge_cushion_1"
+       },
+       {
+        "name": "Cushion",
+        "art": "merge_cushion_2"
+       },
+       {
+        "name": "Armchair",
+        "art": "merge_cushion_3"
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "chain": "lamp",
+      "tier": 3,
+      "label": "Floor Lamp"
+     },
+     {
+      "chain": "plant",
+      "tier": 3,
+      "label": "Monstera"
+     },
+     {
+      "chain": "cushion",
+      "tier": 3,
+      "label": "Armchair"
+     }
+    ],
+    "start_items": [
+     {
+      "cell": 5,
+      "chain": "lamp",
+      "tier": 1
+     },
+     {
+      "cell": 8,
+      "chain": "plant",
+      "tier": 1
+     },
+     {
+      "cell": 11,
+      "chain": "cushion",
+      "tier": 1
+     },
+     {
+      "cell": 14,
+      "chain": "lamp",
+      "tier": 1
+     }
+    ],
+    "box_cycle": [
+     "lamp",
+     "plant",
+     "cushion",
+     "plant",
+     "lamp",
+     "cushion",
+     "lamp",
+     "plant",
+     "cushion",
+     "cushion",
+     "lamp",
+     "plant"
+    ]
+   },
+   "chapter": "ch10",
+   "index": 100,
+   "story_page": 100,
+   "next": "",
+   "unlock_prev": "clean_08"
   }
  ],
  "daily_pools": [
@@ -2040,12 +8716,18 @@
   "three_stars": "no hints AND finish within par_time",
   "pause": "the countdown keeps running under the pause menu; backgrounding the app pauses it"
  },
+ "story_rules": {
+  "per_puzzle_reward": "first clear unlocks one story page + one collectible (saved locally)",
+  "title": "The Adventures of a Street Cat",
+  "pages": 100,
+  "chapters": 10
+ },
  "milestone_content": {
-  "tidy": 10,
-  "sand": 5,
-  "shelf": 3,
-  "clean": 2,
-  "merge_chapters": 1,
-  "total_levels": 21
+  "tidy": 40,
+  "sand": 25,
+  "shelf": 20,
+  "clean": 10,
+  "merge_chapters": 5,
+  "total_levels": 100
  }
 }

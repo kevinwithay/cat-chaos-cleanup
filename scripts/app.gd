@@ -12,6 +12,7 @@ const SCR_CONFIRM := "res://scripts/screens/confirm_overlay.gd"
 const SCR_HOWTO := "res://scripts/screens/howto_overlay.gd"
 const SCR_UPDATE := "res://scripts/screens/update_overlay.gd"
 const SCR_TIMEUP := "res://scripts/screens/time_up_overlay.gd"
+const SCR_STORY := "res://scripts/screens/story_overlay.gd"
 
 var current_screen: Control = null
 var current_screen_name := ""
@@ -28,6 +29,7 @@ var _last_back_ms := 0
 var _update_overlay = null
 var _update_prompted := false
 var _time_up_overlay = null
+var _story_overlay = null
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -85,6 +87,7 @@ func show_menu() -> void:
 	m.daily_requested.connect(start_daily)
 	m.settings_requested.connect(open_settings_overlay)
 	m.howto_requested.connect(open_howto_overlay)
+	m.story_requested.connect(open_story_book)
 	call_deferred("_maybe_prompt_update")
 
 func show_map() -> void:
@@ -96,6 +99,7 @@ func show_map() -> void:
 	m.back_requested.connect(show_menu)
 	m.start_level_requested.connect(start_level_by_id)
 	m.start_daily_requested.connect(start_daily)
+	m.story_requested.connect(open_story_book)
 	call_deferred("_maybe_prompt_update")
 
 func _make_mode(mode: String) -> BaseMode:
@@ -153,12 +157,16 @@ func _on_level_completed(result: Dictionary) -> void:
 	result["daily_new"] = bool(comp.get("daily_new", false))
 	result["daily_streak"] = int(comp.get("streak", 0))
 	result["best"] = int(comp.get("best", 0))
+	result["new_story"] = bool(comp.get("new_story", false))
+	result["story_page"] = int(comp.get("story_page", int(level.get("index", 0))))
+	result["collectible_id"] = str(comp.get("collectible_id", ""))
 	_sync_mode_pause()
 	var ov = load(SCR_WIN).new()
 	ov.result = result
 	_push_overlay(ov)
 	win_overlay = ov
 	ov.next_requested.connect(_on_win_next)
+	ov.story_requested.connect(_on_win_story)
 	ov.replay_requested.connect(_on_win_replay)
 	ov.map_requested.connect(_on_win_map)
 	ov.home_requested.connect(_on_win_home)
@@ -190,6 +198,53 @@ func _on_win_map() -> void:
 func _on_win_home() -> void:
 	show_menu()
 
+# ---------------------------------------------------------------- story rewards
+func _on_win_story() -> void:
+	if win_overlay == null or not is_instance_valid(win_overlay):
+		return
+	var res: Dictionary = win_overlay.result
+	var page := int(res.get("story_page", int(current_level.get("index", 0))))
+	if page < 1:
+		page = 1
+	var nid := str(res.get("next_id", ""))
+	open_story_reward(page, nid)
+
+func open_story_reward(page: int, nid: String) -> void:
+	_close_story_overlay()
+	var ov = load(SCR_STORY).new()
+	ov.mode = "reward"
+	ov.page_index = page
+	ov.next_id = nid
+	_push_overlay(ov)
+	_story_overlay = ov
+	ov.next_requested.connect(_on_story_reward_next.bind(nid))
+	ov.book_requested.connect(open_story_book)
+	ov.closed.connect(func(): _close_overlay(ov))
+
+func _on_story_reward_next(nid: String) -> void:
+	# Leaving the reward finishes the post-win flow: close both reward and win, then continue.
+	_close_all_overlays()
+	if nid != "":
+		start_level_by_id(nid)
+	else:
+		show_map()
+
+func open_story_book() -> void:
+	# Story Book can stack on top of a reward card (close returns to the reward) or open from menu/map.
+	if _story_overlay != null and is_instance_valid(_story_overlay) and _story_overlay.mode == "book":
+		return
+	var ov = load(SCR_STORY).new()
+	ov.mode = "book"
+	ov.page_index = 0
+	_push_overlay(ov)
+	_story_overlay = ov
+	ov.closed.connect(func(): _close_overlay(ov))
+
+func _close_story_overlay() -> void:
+	if _story_overlay != null and is_instance_valid(_story_overlay):
+		_close_overlay(_story_overlay)
+	_story_overlay = null
+
 # ---------------------------------------------------------------- overlay stack
 func _push_overlay(ov: Control) -> void:
 	add_child(ov)
@@ -208,6 +263,12 @@ func _close_overlay(ov) -> void:
 		_update_overlay = null
 	if ov == _time_up_overlay:
 		_time_up_overlay = null
+	if ov == _story_overlay:
+		_story_overlay = null
+		# If the Story Book was stacked over a reward card, the reward card becomes active again.
+		for other in overlays:
+			if other != null and is_instance_valid(other) and str(other.get("mode")) == "reward":
+				_story_overlay = other
 	if is_instance_valid(ov):
 		ov.queue_free()
 	_sync_mode_pause()
@@ -221,6 +282,7 @@ func _close_all_overlays() -> void:
 	win_overlay = null
 	_update_overlay = null
 	_time_up_overlay = null
+	_story_overlay = null
 	_sync_mode_pause()
 
 func _sync_mode_pause() -> void:

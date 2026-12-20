@@ -5,6 +5,7 @@ signal play_requested
 signal daily_requested
 signal settings_requested
 signal howto_requested
+signal story_requested
 
 const TOP := Color("#FFE7A8")
 const BOTTOM := Color("#B79BFF")
@@ -104,35 +105,37 @@ func _ready() -> void:
 	add_child(daily_btn)
 	daily_btn.pressed.connect(func(): daily_requested.emit())
 
-	# bottom row: settings | star summary | how to play
-	var row_y := 1556.0
-	var settings_btn := UI.icon_button("ui_settings", UI.SKY, 128, 0.68)
-	settings_btn.position = Vector2(140, row_y)
+	# bottom row: settings | summary | story book | how to play
+	var row_y := 1558.0
+	var settings_btn := UI.icon_button("ui_settings", UI.SKY, 112, 0.68)
+	settings_btn.position = Vector2(161, row_y)
 	add_child(settings_btn)
 	settings_btn.pressed.connect(func(): settings_requested.emit())
 
 	var sum_card := UI.card(UI.CREAM)
-	sum_card.position = Vector2(292, row_y)
-	sum_card.size = Vector2(496, 128)
+	sum_card.position = Vector2(287, row_y)
+	sum_card.size = Vector2(380, 124)
 	add_child(sum_card)
-	var star := UI.icon_rect("ui_star", 74)
-	star.position = Vector2(318, row_y + 26)
-	star.size = Vector2(74, 74)
+	var star := UI.icon_rect("ui_star", 64)
+	star.position = Vector2(302, row_y + 28)
+	star.size = Vector2(64, 64)
 	add_child(star)
-	var total_lbl := UI.label("%d / %d stars" % [Game.total_stars(), Game.max_stars()], 42, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	total_lbl.position = Vector2(400, row_y + 16)
-	total_lbl.size = Vector2(372, 52)
+	var total_lbl := UI.label("%d / %d ★" % [Game.total_stars(), Game.max_stars()], 36, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	total_lbl.position = Vector2(374, row_y + 14)
+	total_lbl.size = Vector2(282, 48)
 	add_child(total_lbl)
-	var sub_txt := "Nora's tidy trail"
-	if streak > 0:
-		sub_txt = "Daily streak: %d day%s" % [streak, "" if streak == 1 else "s"]
-	var sub_lbl := UI.label(sub_txt, 26, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	sub_lbl.position = Vector2(402, row_y + 68)
-	sub_lbl.size = Vector2(370, 36)
+	var sub_lbl := UI.label("Story %d / 100 pages" % Game.total_story_pages(), 24, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	sub_lbl.position = Vector2(376, row_y + 66)
+	sub_lbl.size = Vector2(282, 36)
 	add_child(sub_lbl)
 
-	var info_btn := UI.icon_button("ui_info", UI.LILAC, 128, 0.68)
-	info_btn.position = Vector2(812, row_y)
+	var story_btn := UI.icon_button("ui_story", UI.BUTTER, 112, 0.64)
+	story_btn.position = Vector2(681, row_y)
+	add_child(story_btn)
+	story_btn.pressed.connect(func(): story_requested.emit())
+
+	var info_btn := UI.icon_button("ui_info", UI.LILAC, 112, 0.68)
+	info_btn.position = Vector2(807, row_y)
 	add_child(info_btn)
 	info_btn.pressed.connect(func(): howto_requested.emit())
 

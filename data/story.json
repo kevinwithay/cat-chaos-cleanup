@@ -1,0 +1,1580 @@
+{
+ "version": 1,
+ "title": "The Adventures of a Street Cat",
+ "subtitle": "Three street cats. One tidy house. A hundred little steps to home.",
+ "generated_at": "2026-12-20T13:19:45+08:00",
+ "chapters": [
+  {
+   "index": 1,
+   "id": "ch01",
+   "title": "The Back-Alley Trio",
+   "art": "story_ch0",
+   "summary": "Behind the café, Kairi, Flash and Yoongi share a soggy cardboard box and a lot of big feelings."
+  },
+  {
+   "index": 2,
+   "id": "ch02",
+   "title": "A Window Full of Warmth",
+   "art": "story_ch1",
+   "summary": "A golden window and a kind pair of hands make the three street cats wonder if there is room for them inside."
+  },
+  {
+   "index": 3,
+   "id": "ch03",
+   "title": "The Kitchen Heist",
+   "art": "story_ch2",
+   "summary": "Flash discovers the kitchen, a cereal box takes the blame, and the trio learns that tidying together is faster than tidying alone."
+  },
+  {
+   "index": 4,
+   "id": "ch04",
+   "title": "Bedroom Whiskers",
+   "art": "story_ch3",
+   "summary": "Yoongi tests every cushion, Flash builds a blanket mountain, and Kairi discovers that making a bed can be a team sport."
+  },
+  {
+   "index": 5,
+   "id": "ch05",
+   "title": "Rain on the Roof",
+   "art": "story_ch4",
+   "summary": "A storm floods the alley, so the cats shelter in Nora's storeroom and turn a dusty mountain of boxes into a dry little camp."
+  },
+  {
+   "index": 6,
+   "id": "ch06",
+   "title": "Café Crumbs",
+   "art": "story_ch5",
+   "summary": "Nora's café opens for the morning rush and the trio learns that helping customers can be delicious, chaotic and very loud."
+  },
+  {
+   "index": 7,
+   "id": "ch07",
+   "title": "The Little Garden",
+   "art": "story_ch6",
+   "summary": "A patch of sunlight behind the café becomes a tiny garden, and three cats discover that plants and paws can be friends."
+  },
+  {
+   "index": 8,
+   "id": "ch08",
+   "title": "A Door Left Open",
+   "art": "story_ch7",
+   "summary": "Neighbours start to notice the tidy café and its three helpers, and Nora's door stays open a little wider every day."
+  },
+  {
+   "index": 9,
+   "id": "ch09",
+   "title": "The Night Before Home",
+   "art": "story_ch8",
+   "summary": "One last room, one last mess and a long quiet night. Tomorrow, Nora has a very special surprise for three street cats."
+  },
+  {
+   "index": 10,
+   "id": "ch10",
+   "title": "Forever Home",
+   "art": "story_ch9",
+   "summary": "The living room is finished, the door is open, and three former street cats finally have a place to call their own."
+  }
+ ],
+ "pages": [
+  {
+   "index": 1,
+   "level_id": "tidy_kitchen_1",
+   "level_title": "Kitchen Warm-up",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 1,
+   "title": "Three Cats, One Box",
+   "text": "Rain taps on the cardboard roof behind the café. Kairi, Flash and Yoongi squeeze together to stay dry.",
+   "collectible": {
+    "id": "col_001",
+    "name": "Red Yarn Ball",
+    "art": "item_ball"
+   }
+  },
+  {
+   "index": 2,
+   "level_id": "tidy_kitchen_2",
+   "level_title": "Fridge Fiesta",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 2,
+   "title": "Kairi Cleans Up",
+   "text": "Kairi tucks a crumpled napkin into a neat little pile. She likes everything in its place, even in an alley.",
+   "collectible": {
+    "id": "col_002",
+    "name": "Shiny Bottle Cap",
+    "art": "item_can"
+   }
+  },
+  {
+   "index": 3,
+   "level_id": "tidy_bedroom_1",
+   "level_title": "Bedroom Blitz",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 3,
+   "title": "Flash Finds a Snack",
+   "text": "Flash climbs three bins high and spots a paper bag with a warm bun inside. He lands with a thump and a very loud meow.",
+   "collectible": {
+    "id": "col_003",
+    "name": "Paper Bag",
+    "art": "item_paper"
+   }
+  },
+  {
+   "index": 4,
+   "level_id": "tidy_wardrobe_1",
+   "level_title": "Wardrobe Whirl",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 4,
+   "title": "Yoongi's Cushion",
+   "text": "Yoongi curls up on an old flour sack and is asleep in seconds. His whiskers twitch at a dream about dinner.",
+   "collectible": {
+    "id": "col_004",
+    "name": "Corrugated Scrap",
+    "art": "item_cardboard"
+   }
+  },
+  {
+   "index": 5,
+   "level_id": "shelf_1",
+   "level_title": "Pantry Shuffle",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 5,
+   "title": "A Puddle Problem",
+   "text": "A puddle creeps under the box and soaks Flash's tail. Kairi sighs and starts pushing the water away with one paw.",
+   "collectible": {
+    "id": "col_005",
+    "name": "Café Napkin",
+    "art": "item_napkin"
+   }
+  },
+  {
+   "index": 6,
+   "level_id": "shelf_2",
+   "level_title": "Bookshelf Boogie",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 6,
+   "title": "The Kind Baker",
+   "text": "A bakery hand steps out with a tray and leaves three small pieces of bread by the wall. The cats wait until the door closes before dashing over.",
+   "collectible": {
+    "id": "col_006",
+    "name": "Warm Bread Crust",
+    "art": "item_croissant"
+   }
+  },
+  {
+   "index": 7,
+   "level_id": "sand_1",
+   "level_title": "Sock Drawer Dig",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 7,
+   "title": "Three Happy Purrs",
+   "text": "With full tummies, the trio purrs in a happy little round. For one warm moment the alley feels almost like home.",
+   "collectible": {
+    "id": "col_007",
+    "name": "Puddle Splash",
+    "art": "item_glass"
+   }
+  },
+  {
+   "index": 8,
+   "level_id": "sand_2",
+   "level_title": "Bubble Hideout",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 8,
+   "title": "The Golden Window",
+   "text": "Across the lane, a big window glows gold behind soft curtains. Flash's ears lift, and he forgets all about the bread.",
+   "collectible": {
+    "id": "col_008",
+    "name": "Tiny Pebble",
+    "art": "item_blocks"
+   }
+  },
+  {
+   "index": 9,
+   "level_id": "sand_3",
+   "level_title": "Storeroom Secrets",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 9,
+   "title": "A Plan Forms",
+   "text": "Kairi watches the window too and tips her head. Maybe if the alley is tidy, someone will notice three very good cats.",
+   "collectible": {
+    "id": "col_009",
+    "name": "Flour Sack",
+    "art": "item_bathmat"
+   }
+  },
+  {
+   "index": 10,
+   "level_id": "clean_helmet",
+   "level_title": "Helmet Splash",
+   "chapter": 1,
+   "chapter_id": "ch01",
+   "page_in_chapter": 10,
+   "title": "First Tidy",
+   "text": "They sweep scraps into a neat row and line up bottle caps like tiny trophies. It is not perfect, but it is a start.",
+   "collectible": {
+    "id": "col_010",
+    "name": "Alley Leaf",
+    "art": "item_fernpot"
+   }
+  },
+  {
+   "index": 11,
+   "level_id": "tidy_desk_1",
+   "level_title": "Desk Dash",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 1,
+   "title": "Nose Prints",
+   "text": "Flash presses his nose to the golden window and leaves a tiny smudge. Inside, a lamp glows beside a squashy green sofa.",
+   "collectible": {
+    "id": "col_011",
+    "name": "Paw Print",
+    "art": "ui_paw"
+   }
+  },
+  {
+   "index": 12,
+   "level_id": "tidy_bathroom_1",
+   "level_title": "Bathroom Bubbles",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 2,
+   "title": "The Kind Pair of Hands",
+   "text": "A woman with a gentle smile sets three bowls down outside the door. She does not shoo them away; she simply waves.",
+   "collectible": {
+    "id": "col_012",
+    "name": "First Breakfast Bowl",
+    "art": "item_plate"
+   }
+  },
+  {
+   "index": 13,
+   "level_id": "tidy_storeroom_1",
+   "level_title": "Storeroom Scramble",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 3,
+   "title": "Kairi's Decision",
+   "text": "Kairi looks at the bowls, then at the window. If a tidy alley can earn three breakfasts, maybe a tidy house could earn something even bigger.",
+   "collectible": {
+    "id": "col_013",
+    "name": "Pebble Doorbell",
+    "art": "item_blocks"
+   }
+  },
+  {
+   "index": 14,
+   "level_id": "tidy_yard_1",
+   "level_title": "Service Yard Shuffle",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 4,
+   "title": "Knock, Knock",
+   "text": "Flash bats a pebble against the door just to see what happens. Yoongi hides behind Kairi, then peeks out anyway.",
+   "collectible": {
+    "id": "col_014",
+    "name": "Folded Blanket",
+    "art": "item_towel"
+   }
+  },
+  {
+   "index": 15,
+   "level_id": "shelf_3",
+   "level_title": "Vanity Shelf",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 5,
+   "title": "A Brave Invitation",
+   "text": "The door opens a crack, and a warm voice says, 'Well, hello, little mess-makers.' Nora has been watching them for days.",
+   "collectible": {
+    "id": "col_015",
+    "name": "Brass Doorknob",
+    "art": "item_ornaments"
+   }
+  },
+  {
+   "index": 16,
+   "level_id": "shelf_c02_2",
+   "level_title": "Pantry Shuffle II",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 6,
+   "title": "The First Tidy Job",
+   "text": "Nora points to a stack of old boxes and asks for help. The three cats look at each other, then get to work.",
+   "collectible": {
+    "id": "col_016",
+    "name": "Doorstep Note",
+    "art": "item_letter"
+   }
+  },
+  {
+   "index": 17,
+   "level_id": "sand_4",
+   "level_title": "Café Crunch",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 7,
+   "title": "Flash Makes It Worse",
+   "text": "Flash tries to help by jumping into a box, which tips over three more. Everyone freezes, waiting for Nora to be cross — but she laughs.",
+   "collectible": {
+    "id": "col_017",
+    "name": "Old Moving Box",
+    "art": "item_cardboard"
+   }
+  },
+  {
+   "index": 18,
+   "level_id": "sand_5",
+   "level_title": "Studio Finale",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 8,
+   "title": "Yoongi's Soft Spot",
+   "text": "Yoongi finds a folded blanket and tests it with one careful paw. It passes, so he sits down and stays.",
+   "collectible": {
+    "id": "col_018",
+    "name": "Lamp Glow",
+    "art": "item_candle"
+   }
+  },
+  {
+   "index": 19,
+   "level_id": "clean_bathroom",
+   "level_title": "Sparkle Bathroom",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 9,
+   "title": "A Promise",
+   "text": "Nora says they can earn a place indoors, one tidy room at a time. Kairi sits up very straight, already listing jobs in her head.",
+   "collectible": {
+    "id": "col_019",
+    "name": "Welcome Wave",
+    "art": "ui_paw"
+   }
+  },
+  {
+   "index": 20,
+   "level_id": "merge_studio_1",
+   "level_title": "Studio Glow-Up",
+   "chapter": 2,
+   "chapter_id": "ch02",
+   "page_in_chapter": 10,
+   "title": "Three Helpers",
+   "text": "Three cats, three full hearts, one open door. The adventure begins right here on the doorstep.",
+   "collectible": {
+    "id": "col_020",
+    "name": "Spare House Key",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 21,
+   "level_id": "tidy_cafe_1",
+   "level_title": "Café Closing",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 1,
+   "title": "The Crunchy Shelf",
+   "text": "Nora's kitchen smells of toast and warm milk. Flash spots a tall cereal box wobbling near the edge of the counter.",
+   "collectible": {
+    "id": "col_021",
+    "name": "Cereal Box",
+    "art": "item_cereal"
+   }
+  },
+  {
+   "index": 22,
+   "level_id": "tidy_vanity_1",
+   "level_title": "Vanity Vanity",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 2,
+   "title": "Flash Strikes",
+   "text": "One quick paw is all it takes. The box tips, the lid pops, and crunchy golden pieces bounce across the floor like tiny hailstones.",
+   "collectible": {
+    "id": "col_022",
+    "name": "Pasta Twirl",
+    "art": "item_pasta"
+   }
+  },
+  {
+   "index": 23,
+   "level_id": "tidy_c03_03",
+   "level_title": "Kitchen Sort Sprint",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 3,
+   "title": "Paw Prints in the Flour",
+   "text": "Yoongi pads through a spilled cloud of flour and leaves a row of perfect little prints. Kairi stares at them, then at the mess.",
+   "collectible": {
+    "id": "col_023",
+    "name": "Milk Carton",
+    "art": "item_milk"
+   }
+  },
+  {
+   "index": 24,
+   "level_id": "tidy_c03_04",
+   "level_title": "Bedroom Sort Sprint",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 4,
+   "title": "All Paws on Deck",
+   "text": "Nora hands out three cloths and a dustpan. Kairi sweeps, Yoongi wipes, and Flash tries very hard not to chase the dustpan.",
+   "collectible": {
+    "id": "col_024",
+    "name": "Cheese Wedge",
+    "art": "item_cheese"
+   }
+  },
+  {
+   "index": 25,
+   "level_id": "shelf_02",
+   "level_title": "Sweet Shop Sort",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 5,
+   "title": "The Spoon Bandit",
+   "text": "A runaway spoon slides under the fridge. Flash flattens himself to the tiles and fishes it out with one determined paw.",
+   "collectible": {
+    "id": "col_025",
+    "name": "Runaway Spoon",
+    "art": "item_plate"
+   }
+  },
+  {
+   "index": 26,
+   "level_id": "shelf_03",
+   "level_title": "Cupcake Row",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 6,
+   "title": "Sorting the Pantry",
+   "text": "Boxes go on the bottom shelf, jars on the middle, and snacks on the top. Kairi nudges each one until the row is straight.",
+   "collectible": {
+    "id": "col_026",
+    "name": "Mug Handle",
+    "art": "item_mug"
+   }
+  },
+  {
+   "index": 27,
+   "level_id": "sand_01",
+   "level_title": "Alley Dust",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 7,
+   "title": "A Snack Break",
+   "text": "Nora cuts three tiny pieces of cheese and sets them on a clean plate. Flash eats his in one bite and looks hopeful for more.",
+   "collectible": {
+    "id": "col_027",
+    "name": "Pantry Label",
+    "art": "item_crackers"
+   }
+  },
+  {
+   "index": 28,
+   "level_id": "sand_02",
+   "level_title": "Box Spring Dig",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 8,
+   "title": "Flash's Apology",
+   "text": "Flash sits beside the empty cereal box with his loudest, sweetest meow. It is not exactly an apology, but everyone understands.",
+   "collectible": {
+    "id": "col_028",
+    "name": "Flour Pawprint",
+    "art": "ui_paw"
+   }
+  },
+  {
+   "index": 29,
+   "level_id": "sand_03",
+   "level_title": "Puddle Sand",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 9,
+   "title": "Yoongi's Corner",
+   "text": "Yoongi finds the warm spot beside the oven and curls up for a nap. Nobody has the heart to move him.",
+   "collectible": {
+    "id": "col_029",
+    "name": "Dish Towel",
+    "art": "item_towel"
+   }
+  },
+  {
+   "index": 30,
+   "level_id": "clean_01",
+   "level_title": "Bike Bell Shine",
+   "chapter": 3,
+   "chapter_id": "ch03",
+   "page_in_chapter": 10,
+   "title": "Kitchen Quiet",
+   "text": "The counters shine, the floor is crumb-free, and three cats are purring. The kitchen feels bigger when it is tidy.",
+   "collectible": {
+    "id": "col_030",
+    "name": "Breakfast Crumb",
+    "art": "item_cookie"
+   }
+  },
+  {
+   "index": 31,
+   "level_id": "tidy_c04_01",
+   "level_title": "Wardrobe Sort Sprint",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 1,
+   "title": "A Room of Soft Things",
+   "text": "Nora opens the bedroom door and three pairs of eyes go wide. There are pillows, blankets, a squashy chair and a rug like a cloud.",
+   "collectible": {
+    "id": "col_031",
+    "name": "Fluffy Pillow",
+    "art": "item_blocks"
+   }
+  },
+  {
+   "index": 32,
+   "level_id": "tidy_c04_02",
+   "level_title": "Study Desk Sort Sprint",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 2,
+   "title": "Yoongi Tests the Bed",
+   "text": "Yoongi climbs onto the duvet and kneads it carefully. Ten out of ten, he decides, and immediately falls asleep.",
+   "collectible": {
+    "id": "col_032",
+    "name": "Blue Duvet",
+    "art": "item_towel"
+   }
+  },
+  {
+   "index": 33,
+   "level_id": "tidy_c04_03",
+   "level_title": "Bathroom Sort Sprint",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 3,
+   "title": "Flash's Blanket Mountain",
+   "text": "Flash drags every loose blanket into one giant pile. He climbs to the top, announces himself with a meow, and slides right down.",
+   "collectible": {
+    "id": "col_033",
+    "name": "Stripy Sock",
+    "art": "item_sock"
+   }
+  },
+  {
+   "index": 34,
+   "level_id": "tidy_c04_04",
+   "level_title": "Storeroom Sort Sprint",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 4,
+   "title": "The Sock Pile",
+   "text": "A basket of clean socks waits by the wardrobe, and one by one they escape. Kairi catches them and lines them up by colour.",
+   "collectible": {
+    "id": "col_034",
+    "name": "Dusty Slipper",
+    "art": "item_slippers"
+   }
+  },
+  {
+   "index": 35,
+   "level_id": "shelf_04",
+   "level_title": "Story Time Sort",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 5,
+   "title": "Under the Bed",
+   "text": "Something rolls under the bed with a soft thump. Three heads appear along the floor, staring into the dark like explorers.",
+   "collectible": {
+    "id": "col_035",
+    "name": "Storybook Page",
+    "art": "item_storybook"
+   }
+  },
+  {
+   "index": 36,
+   "level_id": "shelf_05",
+   "level_title": "Novel Ideas",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 6,
+   "title": "The Lost Slipper",
+   "text": "Yoongi emerges with a dusty slipper in his mouth. He looks very proud, even though he has no idea whose foot it belongs to.",
+   "collectible": {
+    "id": "col_036",
+    "name": "Bedroom Lamp",
+    "art": "item_candle"
+   }
+  },
+  {
+   "index": 37,
+   "level_id": "sand_04",
+   "level_title": "Window Box Dig",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 7,
+   "title": "Pillow Fight?",
+   "text": "Flash bats a pillow and it lands on Kairi's head. Kairi slowly pushes it off, and Flash decides that maybe a pillow fight is a bad idea.",
+   "collectible": {
+    "id": "col_037",
+    "name": "Moonlight Patch",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 38,
+   "level_id": "sand_05",
+   "level_title": "Kitchen Crumb Dig",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 8,
+   "title": "Making the Bed",
+   "text": "Nora lifts the corners and the cats pat the duvet flat. It is not quite hospital-neat, but it is very cosy.",
+   "collectible": {
+    "id": "col_038",
+    "name": "Cushion Button",
+    "art": "item_ornaments"
+   }
+  },
+  {
+   "index": 39,
+   "level_id": "clean_02",
+   "level_title": "Boot Buddy Scrub",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 9,
+   "title": "Story Time",
+   "text": "Nora reads one page from a storybook aloud. Yoongi falls asleep on the second sentence, and Flash listens with his ears pointed forward.",
+   "collectible": {
+    "id": "col_039",
+    "name": "Warm Blanket",
+    "art": "item_hoodie"
+   }
+  },
+  {
+   "index": 40,
+   "level_id": "merge_kitchen_1",
+   "level_title": "Kitchen Nook",
+   "chapter": 4,
+   "chapter_id": "ch04",
+   "page_in_chapter": 10,
+   "title": "Goodnight, Bedroom",
+   "text": "The lamp clicks off and the room glows blue with moonlight. Three cats find three soft places, and nobody feels like a stray.",
+   "collectible": {
+    "id": "col_040",
+    "name": "Goodnight Moon",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 41,
+   "level_id": "tidy_c05_01",
+   "level_title": "Service Yard Sort Sprint",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 1,
+   "title": "Thunder Rolls",
+   "text": "The sky turns dark and thunder rumbles over the street. Flash's fur puffs up, and even Kairi looks at the door.",
+   "collectible": {
+    "id": "col_041",
+    "name": "Rain Boot",
+    "art": "item_boots"
+   }
+  },
+  {
+   "index": 42,
+   "level_id": "tidy_c05_02",
+   "level_title": "Café Sort Sprint",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 2,
+   "title": "Running for Cover",
+   "text": "Hail bounces off the pavement like tiny pebbles. Nora holds the door open, and three wet cats dart inside.",
+   "collectible": {
+    "id": "col_042",
+    "name": "First Drop",
+    "art": "item_glass"
+   }
+  },
+  {
+   "index": 43,
+   "level_id": "tidy_c05_03",
+   "level_title": "Vanity Sort Sprint",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 3,
+   "title": "The Dusty Storeroom",
+   "text": "Boxes tower in crooked stacks and old dust dances in the lamplight. It looks scary for one second, then very interesting.",
+   "collectible": {
+    "id": "col_043",
+    "name": "Dry Blanket",
+    "art": "item_towel"
+   }
+  },
+  {
+   "index": 44,
+   "level_id": "tidy_c05_04",
+   "level_title": "Toy Room Sort Sprint",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 4,
+   "title": "Three Dry Blankets",
+   "text": "Nora finds three clean blankets and tucks them into an empty crate. Yoongi is asleep before she finishes folding the third one.",
+   "collectible": {
+    "id": "col_044",
+    "name": "Storeroom Lantern",
+    "art": "item_candle"
+   }
+  },
+  {
+   "index": 45,
+   "level_id": "shelf_06",
+   "level_title": "Page Turner",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 5,
+   "title": "Sweeping the Storm In",
+   "text": "Wind blows leaves through the window, and the cats chase them around the floor. Kairi catches two; Flash catches none.",
+   "collectible": {
+    "id": "col_045",
+    "name": "Holiday Box",
+    "art": "item_ornaments"
+   }
+  },
+  {
+   "index": 46,
+   "level_id": "shelf_07",
+   "level_title": "Bookworm Bounce",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 6,
+   "title": "Boxes and More Boxes",
+   "text": "Holiday boxes, tool boxes, old photo albums — everything has a place. The cats help sort them into neat, labelled towers.",
+   "collectible": {
+    "id": "col_046",
+    "name": "Fairy Lights",
+    "art": "item_lights"
+   }
+  },
+  {
+   "index": 47,
+   "level_id": "sand_06",
+   "level_title": "Cereal Dust",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 7,
+   "title": "Flash's Fort",
+   "text": "Flash discovers that three boxes and a blanket make an excellent fort. He invites the others in by meowing until they come.",
+   "collectible": {
+    "id": "col_047",
+    "name": "Photo Album",
+    "art": "item_photos"
+   }
+  },
+  {
+   "index": 48,
+   "level_id": "sand_07",
+   "level_title": "Cushion Crumbs",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 8,
+   "title": "Yoongi's Lantern",
+   "text": "Yoongi curls beside Nora's warm lantern and purrs like a tiny engine. His eyes say thank you better than any words.",
+   "collectible": {
+    "id": "col_048",
+    "name": "Tiny Toolbox",
+    "art": "item_hammer"
+   }
+  },
+  {
+   "index": 49,
+   "level_id": "sand_08",
+   "level_title": "Under-Bed Sand",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 9,
+   "title": "The Storm Passes",
+   "text": "The rain softens to a whisper and the window stops rattling. Outside is still wet, but inside is warm and dry.",
+   "collectible": {
+    "id": "col_049",
+    "name": "Cozy Fort Blanket",
+    "art": "item_hoodie"
+   }
+  },
+  {
+   "index": 50,
+   "level_id": "clean_03",
+   "level_title": "Window Wonder",
+   "chapter": 5,
+   "chapter_id": "ch05",
+   "page_in_chapter": 10,
+   "title": "A Dry Tale",
+   "text": "The three cats sleep in a row, noses tucked under tails. They do not know it yet, but this is the first night they feel safe.",
+   "collectible": {
+    "id": "col_050",
+    "name": "Stray Feather",
+    "art": "item_duck"
+   }
+  },
+  {
+   "index": 51,
+   "level_id": "tidy_c06_01",
+   "level_title": "Kitchen Big Tidy",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 1,
+   "title": "The Morning Bell",
+   "text": "The café door jingles and the first customers step in out of the cold. Nora ties on her apron, and the cats take their stations.",
+   "collectible": {
+    "id": "col_051",
+    "name": "Café Napkin",
+    "art": "item_napkin"
+   }
+  },
+  {
+   "index": 52,
+   "level_id": "tidy_c06_02",
+   "level_title": "Bedroom Big Tidy",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 2,
+   "title": "Flash the Greeter",
+   "text": "Flash decides that every guest needs a personal meow. One table gets three meows and a small dance on the windowsill.",
+   "collectible": {
+    "id": "col_052",
+    "name": "Paper Cup",
+    "art": "item_latte"
+   }
+  },
+  {
+   "index": 53,
+   "level_id": "tidy_c06_03",
+   "level_title": "Wardrobe Big Tidy",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 3,
+   "title": "A Croissant Goes Missing",
+   "text": "A croissant vanishes from a plate, leaving only a warm buttery smell. Three cats look innocently at three different walls.",
+   "collectible": {
+    "id": "col_053",
+    "name": "Warm Croissant",
+    "art": "item_croissant"
+   }
+  },
+  {
+   "index": 54,
+   "level_id": "tidy_c06_04",
+   "level_title": "Study Desk Big Tidy",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 4,
+   "title": "Kairi's Table Service",
+   "text": "Kairi shows a customer to the cleanest table by the window. She even nudges the chair in with her shoulder.",
+   "collectible": {
+    "id": "col_054",
+    "name": "Muffin Crumb",
+    "art": "item_muffin"
+   }
+  },
+  {
+   "index": 55,
+   "level_id": "shelf_08",
+   "level_title": "Glow-Up Row",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 5,
+   "title": "Yoongi at the Counter",
+   "text": "Yoongi settles on the counter beside the till and becomes the calmest café mascot in the city. Customers order extra just to say hello.",
+   "collectible": {
+    "id": "col_055",
+    "name": "Cup Lid",
+    "art": "item_lid"
+   }
+  },
+  {
+   "index": 56,
+   "level_id": "shelf_09",
+   "level_title": "Lipstick Lineup",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 6,
+   "title": "The Big Order",
+   "text": "Five lattes, four muffins and one very busy morning. The cups stack up fast, and a cup lid rolls across the floor.",
+   "collectible": {
+    "id": "col_056",
+    "name": "Sticky Straw",
+    "art": "item_straw"
+   }
+  },
+  {
+   "index": 57,
+   "level_id": "sand_09",
+   "level_title": "Pillow Drift",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 7,
+   "title": "Foam on the Floor",
+   "text": "One wobbly tray tips and a puddle of milk foam spreads under the tables. Three cats stare at it, then at Nora, then at the mop.",
+   "collectible": {
+    "id": "col_057",
+    "name": "Cocoa Dust",
+    "art": "item_cocoa"
+   }
+  },
+  {
+   "index": 58,
+   "level_id": "sand_10",
+   "level_title": "Sock Sand",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 8,
+   "title": "Crumb Patrol",
+   "text": "Nora hands out little brushes, and the trio sweeps crumbs toward the bin. Flash mostly eats his crumbs, but he is very enthusiastic.",
+   "collectible": {
+    "id": "col_058",
+    "name": "Takeaway Box",
+    "art": "item_takeawaybox"
+   }
+  },
+  {
+   "index": 59,
+   "level_id": "clean_04",
+   "level_title": "Sink Sparkle",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 9,
+   "title": "The Regulars Cheer",
+   "text": "The customers clap when the café is shining again. A little girl asks if the three helpers live here, and Nora smiles her quiet smile.",
+   "collectible": {
+    "id": "col_059",
+    "name": "Milk Foam Bubble",
+    "art": "item_soap"
+   }
+  },
+  {
+   "index": 60,
+   "level_id": "merge_bedroom_1",
+   "level_title": "Bedroom Snug",
+   "chapter": 6,
+   "chapter_id": "ch06",
+   "page_in_chapter": 10,
+   "title": "Closing Time",
+   "text": "The sign flips to CLOSED and the chairs go up on the tables. Three tired cats curl up together beside the warm oven.",
+   "collectible": {
+    "id": "col_060",
+    "name": "Brass Bell",
+    "art": "item_teacup"
+   }
+  },
+  {
+   "index": 61,
+   "level_id": "tidy_c07_01",
+   "level_title": "Bathroom Big Tidy",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 1,
+   "title": "A Patch of Sun",
+   "text": "Behind the café there is a small square of sunlight and a lot of tangled weeds. Nora rolls up her sleeves and grins.",
+   "collectible": {
+    "id": "col_061",
+    "name": "Seed Packet",
+    "art": "item_seeds"
+   }
+  },
+  {
+   "index": 62,
+   "level_id": "tidy_c07_02",
+   "level_title": "Storeroom Big Tidy",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 2,
+   "title": "Digging In",
+   "text": "Three small trowels are placed on the paving stones. Kairi digs neat holes, Yoongi watches, and Flash digs one very large hole.",
+   "collectible": {
+    "id": "col_062",
+    "name": "Trowel",
+    "art": "item_trowel"
+   }
+  },
+  {
+   "index": 63,
+   "level_id": "tidy_c07_03",
+   "level_title": "Service Yard Big Tidy",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 3,
+   "title": "Muddy Paws",
+   "text": "The garden is soon dotted with muddy pawprints. Nora says they look like flowers, and Kairi decides she likes that idea.",
+   "collectible": {
+    "id": "col_063",
+    "name": "Watering Can",
+    "art": "item_wateringcan"
+   }
+  },
+  {
+   "index": 64,
+   "level_id": "tidy_c07_04",
+   "level_title": "Café Big Tidy",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 4,
+   "title": "The Watering Can",
+   "text": "Flash tips the watering can and water sloshes over his own paws. He shakes himself dry right next to Kairi, who is not amused.",
+   "collectible": {
+    "id": "col_064",
+    "name": "Fern in a Pot",
+    "art": "item_fernpot"
+   }
+  },
+  {
+   "index": 65,
+   "level_id": "shelf_10",
+   "level_title": "Perfume Parade",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 5,
+   "title": "Seeds and Wishes",
+   "text": "Each cat drops a seed into the soil. Yoongi pats his seed twice for luck and whispers a tiny wish.",
+   "collectible": {
+    "id": "col_065",
+    "name": "Prickly Cactus",
+    "art": "item_cactus"
+   }
+  },
+  {
+   "index": 66,
+   "level_id": "shelf_11",
+   "level_title": "Makeup Match",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 6,
+   "title": "A Prickly Friend",
+   "text": "A little cactus arrives in a bright pot. Flash tries to sniff it and learns a very quick lesson about spines.",
+   "collectible": {
+    "id": "col_066",
+    "name": "Plant Food",
+    "art": "item_fertilizer"
+   }
+  },
+  {
+   "index": 67,
+   "level_id": "sand_11",
+   "level_title": "Dry Blanket Dig",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 7,
+   "title": "Sunbeam Nap",
+   "text": "The afternoon sun moves across the paving stones, and Yoongi follows it inch by inch. He ends up asleep beside the new herbs.",
+   "collectible": {
+    "id": "col_067",
+    "name": "Garden Gloves",
+    "art": "item_gloves"
+   }
+  },
+  {
+   "index": 68,
+   "level_id": "sand_12",
+   "level_title": "Storeroom Sandfall",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 8,
+   "title": "The First Sprout",
+   "text": "A week later, tiny green leaves poke out of the soil. All three cats sit in a row and stare at the sprout like proud parents.",
+   "collectible": {
+    "id": "col_068",
+    "name": "Muddy Pawprint",
+    "art": "ui_paw"
+   }
+  },
+  {
+   "index": 69,
+   "level_id": "sand_13",
+   "level_title": "Crate Crumbs",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 9,
+   "title": "Garden Makeover",
+   "text": "Nora adds a little bench, a wind chime and a row of painted pots. The garden corner looks like it belongs in a storybook.",
+   "collectible": {
+    "id": "col_069",
+    "name": "First Sprout",
+    "art": "item_fernpot"
+   }
+  },
+  {
+   "index": 70,
+   "level_id": "clean_05",
+   "level_title": "Bike Helmet Scrub",
+   "chapter": 7,
+   "chapter_id": "ch07",
+   "page_in_chapter": 10,
+   "title": "Paws and Petals",
+   "text": "A butterfly lands on Kairi's nose. She holds very still, and Flash does not pounce — for almost a whole minute.",
+   "collectible": {
+    "id": "col_070",
+    "name": "Sunbeam Petal",
+    "art": "item_candle"
+   }
+  },
+  {
+   "index": 71,
+   "level_id": "tidy_c08_01",
+   "level_title": "Vanity Big Tidy",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 1,
+   "title": "Visitors at the Door",
+   "text": "The baker from across the lane knocks with a basket of bread. Three cats peek around Nora's legs, ready to help.",
+   "collectible": {
+    "id": "col_071",
+    "name": "Bread Basket",
+    "art": "item_bagel"
+   }
+  },
+  {
+   "index": 72,
+   "level_id": "tidy_c08_02",
+   "level_title": "Toy Room Big Tidy",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 2,
+   "title": "The Neighbours Notice",
+   "text": "The lane looks brighter than it has in years. A neighbour says the café feels like the heart of the street.",
+   "collectible": {
+    "id": "col_072",
+    "name": "Fridge Note",
+    "art": "item_notebook"
+   }
+  },
+  {
+   "index": 73,
+   "level_id": "tidy_c08_03",
+   "level_title": "Kitchen Mega Mess",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 3,
+   "title": "A Question at the Counter",
+   "text": "Someone asks why Nora lets three street cats run the place. Nora simply says they are family, and keeps pouring coffee.",
+   "collectible": {
+    "id": "col_073",
+    "name": "Door Mat",
+    "art": "item_bathmat"
+   }
+  },
+  {
+   "index": 74,
+   "level_id": "tidy_c08_04",
+   "level_title": "Bedroom Mega Mess",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 4,
+   "title": "Flash's Big Moment",
+   "text": "A delivery van blocks the lane, and Flash meows so loudly the driver stops to check. The whole café cheers for the little loudmouth.",
+   "collectible": {
+    "id": "col_074",
+    "name": "Wind Chime",
+    "art": "item_lights"
+   }
+  },
+  {
+   "index": 75,
+   "level_id": "shelf_12",
+   "level_title": "Shelf Showdown",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 5,
+   "title": "Kairi's Notebook",
+   "text": "Kairi finds a little notebook and starts drawing tidy plans for every room. Nora finds it later and sticks it on the fridge.",
+   "collectible": {
+    "id": "col_075",
+    "name": "Soup Bowl",
+    "art": "item_latte"
+   }
+  },
+  {
+   "index": 76,
+   "level_id": "shelf_13",
+   "level_title": "Cosy Collection",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 6,
+   "title": "Yoongi's Welcome Mat",
+   "text": "Yoongi refuses to move from the new doormat. Customers step over him carefully, and most of them give him a gentle pat.",
+   "collectible": {
+    "id": "col_076",
+    "name": "Napkin Stack",
+    "art": "item_napkin"
+   }
+  },
+  {
+   "index": 77,
+   "level_id": "sand_14",
+   "level_title": "Café Sugar Sand",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 7,
+   "title": "A Rainy Afternoon",
+   "text": "Rain falls softly outside and the café stays warm and busy. Nobody minds the wet street when there is soup and company inside.",
+   "collectible": {
+    "id": "col_077",
+    "name": "Thank-You Flower",
+    "art": "item_cactus"
+   }
+  },
+  {
+   "index": 78,
+   "level_id": "sand_15",
+   "level_title": "Pastry Dust",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 8,
+   "title": "Tidy Up Together",
+   "text": "Nora, the neighbours and three determined cats tidy the whole café in record time. Flash turns out to be excellent at carrying napkins.",
+   "collectible": {
+    "id": "col_078",
+    "name": "Delivery Box",
+    "art": "item_cardboard"
+   }
+  },
+  {
+   "index": 79,
+   "level_id": "clean_06",
+   "level_title": "Bubble Bath Blitz",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 9,
+   "title": "A Place That Feels Right",
+   "text": "The cats realize they have stopped looking at the window from outside. They are on the warm side now.",
+   "collectible": {
+    "id": "col_079",
+    "name": "Neighbour's Smile",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 80,
+   "level_id": "merge_garden_1",
+   "level_title": "Garden Corner",
+   "chapter": 8,
+   "chapter_id": "ch08",
+   "page_in_chapter": 10,
+   "title": "Thank You, Nora",
+   "text": "Kairi leaves a single flower on Nora's plate. It is not much, but it is the best thank-you a tidy cat can give.",
+   "collectible": {
+    "id": "col_080",
+    "name": "Warm Windowsill",
+    "art": "item_candle"
+   }
+  },
+  {
+   "index": 81,
+   "level_id": "tidy_c09_01",
+   "level_title": "Wardrobe Mega Mess",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 1,
+   "title": "The Last Empty Room",
+   "text": "Nora opens the door to the empty living room and grins. Tomorrow is a big day, she says, and this room needs to be ready.",
+   "collectible": {
+    "id": "col_081",
+    "name": "Paint Roller",
+    "art": "item_brush"
+   }
+  },
+  {
+   "index": 82,
+   "level_id": "tidy_c09_02",
+   "level_title": "Study Desk Mega Mess",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 2,
+   "title": "Paint and Paper",
+   "text": "Rollers, paper sheets and a tin of pale peach paint fill the floor. The cats inspect every single item with great seriousness.",
+   "collectible": {
+    "id": "col_082",
+    "name": "Peach Paint Tin",
+    "art": "item_bucket"
+   }
+  },
+  {
+   "index": 83,
+   "level_id": "tidy_c09_03",
+   "level_title": "Bathroom Mega Mess",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 3,
+   "title": "Flash Steps in Paint",
+   "text": "Flash puts one paw directly into the paint tray. What follows is a trail of coral pawprints across the clean floor.",
+   "collectible": {
+    "id": "col_083",
+    "name": "Painted Pawprint",
+    "art": "ui_paw"
+   }
+  },
+  {
+   "index": 84,
+   "level_id": "tidy_c09_04",
+   "level_title": "Storeroom Mega Mess",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 4,
+   "title": "Kairi's Big Sigh",
+   "text": "Kairi looks at the pawprints, then at Flash, then at the ceiling. She takes a deep breath and fetches the cloth.",
+   "collectible": {
+    "id": "col_084",
+    "name": "Form Paper",
+    "art": "item_paper"
+   }
+  },
+  {
+   "index": 85,
+   "level_id": "shelf_14",
+   "level_title": "Sweet & Neat",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 5,
+   "title": "Yoongi Keeps Watch",
+   "text": "Yoongi sits on the windowsill and watches the lane go dark. He has a funny feeling that tomorrow will change everything.",
+   "collectible": {
+    "id": "col_085",
+    "name": "Tiny Collar",
+    "art": "item_scarf"
+   }
+  },
+  {
+   "index": 86,
+   "level_id": "shelf_15",
+   "level_title": "Paperback Parade",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 6,
+   "title": "A Quiet Talk",
+   "text": "Nora sits on the floor and tells the cats about a form she signed and three little collars in a box. They do not understand every word, but they understand her voice.",
+   "collectible": {
+    "id": "col_086",
+    "name": "Kairi's Name Tag",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 87,
+   "level_id": "sand_16",
+   "level_title": "Garden Sandbox",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 7,
+   "title": "Three Name Tags",
+   "text": "One by one, Nora shows them the tags: KAIRI, FLASH, YOONGI. Flash tries to eat his, and everyone decides it still counts.",
+   "collectible": {
+    "id": "col_087",
+    "name": "Flash's Name Tag",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 88,
+   "level_id": "sand_17",
+   "level_title": "Mud Pie Dig",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 8,
+   "title": "The Last Cushion",
+   "text": "Yoongi chooses one last cushion for the new room. He fluffs it twice and places it in exactly the right spot.",
+   "collectible": {
+    "id": "col_088",
+    "name": "Yoongi's Name Tag",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 89,
+   "level_id": "sand_18",
+   "level_title": "Sprout Sand",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 9,
+   "title": "Almost Morning",
+   "text": "The room is tidy, the moon is high, and three cats curl up in a row. Nobody can sleep — not really.",
+   "collectible": {
+    "id": "col_089",
+    "name": "Last Cushion",
+    "art": "item_teddy"
+   }
+  },
+  {
+   "index": 90,
+   "level_id": "clean_07",
+   "level_title": "Muddy Trail Tidy",
+   "chapter": 9,
+   "chapter_id": "ch09",
+   "page_in_chapter": 10,
+   "title": "Tomorrow",
+   "text": "Kairi whispers a tiny purr, Flash answers with a sleepy meow, and Yoongi snores softly. Tomorrow, they will wake up at home.",
+   "collectible": {
+    "id": "col_090",
+    "name": "Moon Window",
+    "art": "ui_star"
+   }
+  },
+  {
+   "index": 91,
+   "level_id": "tidy_c10_01",
+   "level_title": "Service Yard Mega Mess",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 1,
+   "title": "Moving Day",
+   "text": "Boxes come in, boxes go out, and the new living room slowly fills with light. Nora hangs the last picture and steps back.",
+   "collectible": {
+    "id": "col_091",
+    "name": "Welcome Home Sign",
+    "art": "item_wrapping"
+   }
+  },
+  {
+   "index": 92,
+   "level_id": "tidy_c10_02",
+   "level_title": "Café Mega Mess",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 2,
+   "title": "A Fireplace Glow",
+   "text": "A soft orange glow fills the room from the little fireplace. Three cats discover the warmest rug in the whole world.",
+   "collectible": {
+    "id": "col_092",
+    "name": "Fireplace Glow",
+    "art": "item_candle"
+   }
+  },
+  {
+   "index": 93,
+   "level_id": "tidy_c10_03",
+   "level_title": "Vanity Mega Mess",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 3,
+   "title": "Three Bowls",
+   "text": "On the kitchen mat sit three shining bowls, each with a painted name. Breakfast is served with extra hugs today.",
+   "collectible": {
+    "id": "col_093",
+    "name": "Kairi's Bowl",
+    "art": "item_mug"
+   }
+  },
+  {
+   "index": 94,
+   "level_id": "tidy_c10_04",
+   "level_title": "Toy Room Mega Mess",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 4,
+   "title": "Three Beds",
+   "text": "One basket by the window, one cushion by the sofa, one snug spot by the fire. Every cat has a favourite already.",
+   "collectible": {
+    "id": "col_094",
+    "name": "Flash's Bowl",
+    "art": "item_plate"
+   }
+  },
+  {
+   "index": 95,
+   "level_id": "shelf_16",
+   "level_title": "Glamour Grid",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 5,
+   "title": "The Photo Wall",
+   "text": "Nora hangs a photo of three muddy cats in a garden. Next to it goes a picture from the alley, back when they were only a trio in a box.",
+   "collectible": {
+    "id": "col_095",
+    "name": "Yoongi's Bowl",
+    "art": "item_teacup"
+   }
+  },
+  {
+   "index": 96,
+   "level_id": "shelf_17",
+   "level_title": "Shelf Sparkle",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 6,
+   "title": "Neighbours Drop By",
+   "text": "The baker, the regulars and the neighbours squeeze in with flowers and treats. Flash greets each one as if he is the host.",
+   "collectible": {
+    "id": "col_096",
+    "name": "Sunny Window Basket",
+    "art": "item_teddy"
+   }
+  },
+  {
+   "index": 97,
+   "level_id": "sand_19",
+   "level_title": "Doorstep Sand",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 7,
+   "title": "Kairi's Speech",
+   "text": "Kairi sits on the coffee table and gives one small, serious meow. Everyone claps anyway, and she looks secretly pleased.",
+   "collectible": {
+    "id": "col_097",
+    "name": "Photo Wall Frame",
+    "art": "item_photos"
+   }
+  },
+  {
+   "index": 98,
+   "level_id": "sand_20",
+   "level_title": "Homecoming Dig",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 8,
+   "title": "Yoongi's Perfect Nap",
+   "text": "Yoongi tries all three beds before choosing the sunniest one. He is asleep before anyone can ask his opinion.",
+   "collectible": {
+    "id": "col_098",
+    "name": "Hooray Confetti",
+    "art": "item_ornaments"
+   }
+  },
+  {
+   "index": 99,
+   "level_id": "clean_08",
+   "level_title": "Puddle Pups",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 9,
+   "title": "The Big Hooray",
+   "text": "Confetti, music and three happy cats — Nora laughs until her cheeks hurt. The room is full of people who love them.",
+   "collectible": {
+    "id": "col_099",
+    "name": "House Plant",
+    "art": "item_fernpot"
+   }
+  },
+  {
+   "index": 100,
+   "level_id": "merge_home_1",
+   "level_title": "Forever Home",
+   "chapter": 10,
+   "chapter_id": "ch10",
+   "page_in_chapter": 10,
+   "title": "Home",
+   "text": "When the guests leave, three cats curl up in the tidy living room. They are not street cats anymore; they are home.",
+   "collectible": {
+    "id": "col_100",
+    "name": "Forever Home Key",
+    "art": "ui_star"
+   }
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
- "version": 1,
+ "version": 2,
  "milestone": 0,
  "generated_by": "tools/build_data.py",
- "generated_at": "2026-12-20T12:52:25+08:00",
- "gemini_status": "9 of 207 assets served from assets/gemini; the rest are hi-bit pixel placeholders awaiting prompts.md.",
+ "generated_at": "2026-12-20T14:19:17+08:00",
+ "gemini_status": "223 of 239 assets served from assets/gemini; the rest are hi-bit pixel placeholders awaiting prompts.md.",
  "how_to_swap": "Put final PNGs in assets/gemini/<same relative path>, then run: python3 tools/apply_assets.py",
  "counts": {
   "character": 3,
@@ -14,10 +14,11 @@
   "item": 140,
   "sand_block": 6,
   "reveal": 5,
-  "clean_object": 2,
+  "clean_object": 6,
   "merge_item": 9,
-  "merge_stage": 4,
-  "icon": 26
+  "merge_stage": 20,
+  "icon": 27,
+  "story_art": 11
  },
  "entries": {
   "cat_kairi": {
@@ -144,8 +145,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_kitchen.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_kitchen.png",
    "placeholder": "res://assets/placeholders/rooms/room_kitchen.png",
    "gemini": "res://assets/gemini/rooms/room_kitchen.png",
    "prompt_id": "R-room_kitchen",
@@ -166,8 +167,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_bedroom.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_bedroom.png",
    "placeholder": "res://assets/placeholders/rooms/room_bedroom.png",
    "gemini": "res://assets/gemini/rooms/room_bedroom.png",
    "prompt_id": "R-room_bedroom",
@@ -188,8 +189,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_wardrobe.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_wardrobe.png",
    "placeholder": "res://assets/placeholders/rooms/room_wardrobe.png",
    "gemini": "res://assets/gemini/rooms/room_wardrobe.png",
    "prompt_id": "R-room_wardrobe",
@@ -210,8 +211,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_desk.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_desk.png",
    "placeholder": "res://assets/placeholders/rooms/room_desk.png",
    "gemini": "res://assets/gemini/rooms/room_desk.png",
    "prompt_id": "R-room_desk",
@@ -232,8 +233,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_bathroom.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_bathroom.png",
    "placeholder": "res://assets/placeholders/rooms/room_bathroom.png",
    "gemini": "res://assets/gemini/rooms/room_bathroom.png",
    "prompt_id": "R-room_bathroom",
@@ -254,8 +255,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_storeroom.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_storeroom.png",
    "placeholder": "res://assets/placeholders/rooms/room_storeroom.png",
    "gemini": "res://assets/gemini/rooms/room_storeroom.png",
    "prompt_id": "R-room_storeroom",
@@ -276,8 +277,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_yard.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_yard.png",
    "placeholder": "res://assets/placeholders/rooms/room_yard.png",
    "gemini": "res://assets/gemini/rooms/room_yard.png",
    "prompt_id": "R-room_yard",
@@ -298,8 +299,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_cafe.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_cafe.png",
    "placeholder": "res://assets/placeholders/rooms/room_cafe.png",
    "gemini": "res://assets/gemini/rooms/room_cafe.png",
    "prompt_id": "R-room_cafe",
@@ -320,8 +321,8 @@
     820
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/rooms/room_vanity.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/rooms/room_vanity.png",
    "placeholder": "res://assets/placeholders/rooms/room_vanity.png",
    "gemini": "res://assets/gemini/rooms/room_vanity.png",
    "prompt_id": "R-room_vanity",
@@ -342,8 +343,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_bagel.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_bagel.png",
    "placeholder": "res://assets/placeholders/items/item_bagel.png",
    "gemini": "res://assets/gemini/items/item_bagel.png",
    "prompt_id": "IT-item_bagel",
@@ -362,8 +363,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_ball.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_ball.png",
    "placeholder": "res://assets/placeholders/items/item_ball.png",
    "gemini": "res://assets/gemini/items/item_ball.png",
    "prompt_id": "IT-item_ball",
@@ -382,8 +383,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_banana.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_banana.png",
    "placeholder": "res://assets/placeholders/items/item_banana.png",
    "gemini": "res://assets/gemini/items/item_banana.png",
    "prompt_id": "IT-item_banana",
@@ -402,8 +403,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_banana_cafe.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_banana_cafe.png",
    "placeholder": "res://assets/placeholders/items/item_banana_cafe.png",
    "gemini": "res://assets/gemini/items/item_banana_cafe.png",
    "prompt_id": "IT-item_banana_cafe",
@@ -422,8 +423,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_bathmat.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_bathmat.png",
    "placeholder": "res://assets/placeholders/items/item_bathmat.png",
    "gemini": "res://assets/gemini/items/item_bathmat.png",
    "prompt_id": "IT-item_bathmat",
@@ -442,8 +443,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_beans.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_beans.png",
    "placeholder": "res://assets/placeholders/items/item_beans.png",
    "gemini": "res://assets/gemini/items/item_beans.png",
    "prompt_id": "IT-item_beans",
@@ -462,8 +463,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_berries.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_berries.png",
    "placeholder": "res://assets/placeholders/items/item_berries.png",
    "gemini": "res://assets/gemini/items/item_berries.png",
    "prompt_id": "IT-item_berries",
@@ -482,8 +483,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_blocks.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_blocks.png",
    "placeholder": "res://assets/placeholders/items/item_blocks.png",
    "gemini": "res://assets/gemini/items/item_blocks.png",
    "prompt_id": "IT-item_blocks",
@@ -502,8 +503,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_blush.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_blush.png",
    "placeholder": "res://assets/placeholders/items/item_blush.png",
    "gemini": "res://assets/gemini/items/item_blush.png",
    "prompt_id": "IT-item_blush",
@@ -522,8 +523,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_bodymist.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_bodymist.png",
    "placeholder": "res://assets/placeholders/items/item_bodymist.png",
    "gemini": "res://assets/gemini/items/item_bodymist.png",
    "prompt_id": "IT-item_bodymist",
@@ -542,8 +543,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_boots.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_boots.png",
    "placeholder": "res://assets/placeholders/items/item_boots.png",
    "gemini": "res://assets/gemini/items/item_boots.png",
    "prompt_id": "IT-item_boots",
@@ -562,8 +563,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_bottle.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_bottle.png",
    "placeholder": "res://assets/placeholders/items/item_bottle.png",
    "gemini": "res://assets/gemini/items/item_bottle.png",
    "prompt_id": "IT-item_bottle",
@@ -582,8 +583,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_broom.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_broom.png",
    "placeholder": "res://assets/placeholders/items/item_broom.png",
    "gemini": "res://assets/gemini/items/item_broom.png",
    "prompt_id": "IT-item_broom",
@@ -602,8 +603,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_brush.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_brush.png",
    "placeholder": "res://assets/placeholders/items/item_brush.png",
    "gemini": "res://assets/gemini/items/item_brush.png",
    "prompt_id": "IT-item_brush",
@@ -622,8 +623,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_bucket.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_bucket.png",
    "placeholder": "res://assets/placeholders/items/item_bucket.png",
    "gemini": "res://assets/gemini/items/item_bucket.png",
    "prompt_id": "IT-item_bucket",
@@ -642,8 +643,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_bucket_yard.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_bucket_yard.png",
    "placeholder": "res://assets/placeholders/items/item_bucket_yard.png",
    "gemini": "res://assets/gemini/items/item_bucket_yard.png",
    "prompt_id": "IT-item_bucket_yard",
@@ -662,8 +663,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_butter.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_butter.png",
    "placeholder": "res://assets/placeholders/items/item_butter.png",
    "gemini": "res://assets/gemini/items/item_butter.png",
    "prompt_id": "IT-item_butter",
@@ -682,8 +683,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cactus.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cactus.png",
    "placeholder": "res://assets/placeholders/items/item_cactus.png",
    "gemini": "res://assets/gemini/items/item_cactus.png",
    "prompt_id": "IT-item_cactus",
@@ -702,8 +703,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_can.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_can.png",
    "placeholder": "res://assets/placeholders/items/item_can.png",
    "gemini": "res://assets/gemini/items/item_can.png",
    "prompt_id": "IT-item_can",
@@ -722,8 +723,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_candle.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_candle.png",
    "placeholder": "res://assets/placeholders/items/item_candle.png",
    "gemini": "res://assets/gemini/items/item_candle.png",
    "prompt_id": "IT-item_candle",
@@ -742,8 +743,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cap.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cap.png",
    "placeholder": "res://assets/placeholders/items/item_cap.png",
    "gemini": "res://assets/gemini/items/item_cap.png",
    "prompt_id": "IT-item_cap",
@@ -762,8 +763,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cappuccino.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cappuccino.png",
    "placeholder": "res://assets/placeholders/items/item_cappuccino.png",
    "gemini": "res://assets/gemini/items/item_cappuccino.png",
    "prompt_id": "IT-item_cappuccino",
@@ -782,8 +783,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cardboard.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cardboard.png",
    "placeholder": "res://assets/placeholders/items/item_cardboard.png",
    "gemini": "res://assets/gemini/items/item_cardboard.png",
    "prompt_id": "IT-item_cardboard",
@@ -802,8 +803,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cereal.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cereal.png",
    "placeholder": "res://assets/placeholders/items/item_cereal.png",
    "gemini": "res://assets/gemini/items/item_cereal.png",
    "prompt_id": "IT-item_cereal",
@@ -822,8 +823,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_charger.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_charger.png",
    "placeholder": "res://assets/placeholders/items/item_charger.png",
    "gemini": "res://assets/gemini/items/item_charger.png",
    "prompt_id": "IT-item_charger",
@@ -842,8 +843,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cheese.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cheese.png",
    "placeholder": "res://assets/placeholders/items/item_cheese.png",
    "gemini": "res://assets/gemini/items/item_cheese.png",
    "prompt_id": "IT-item_cheese",
@@ -862,8 +863,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_clippers.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_clippers.png",
    "placeholder": "res://assets/placeholders/items/item_clippers.png",
    "gemini": "res://assets/gemini/items/item_clippers.png",
    "prompt_id": "IT-item_clippers",
@@ -882,8 +883,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cocoa.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cocoa.png",
    "placeholder": "res://assets/placeholders/items/item_cocoa.png",
    "gemini": "res://assets/gemini/items/item_cocoa.png",
    "prompt_id": "IT-item_cocoa",
@@ -902,8 +903,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_coffee_beans.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_coffee_beans.png",
    "placeholder": "res://assets/placeholders/items/item_coffee_beans.png",
    "gemini": "res://assets/gemini/items/item_coffee_beans.png",
    "prompt_id": "IT-item_coffee_beans",
@@ -922,8 +923,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_comb.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_comb.png",
    "placeholder": "res://assets/placeholders/items/item_comb.png",
    "gemini": "res://assets/gemini/items/item_comb.png",
    "prompt_id": "IT-item_comb",
@@ -942,8 +943,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_comic.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_comic.png",
    "placeholder": "res://assets/placeholders/items/item_comic.png",
    "gemini": "res://assets/gemini/items/item_comic.png",
    "prompt_id": "IT-item_comic",
@@ -962,8 +963,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cookie.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cookie.png",
    "placeholder": "res://assets/placeholders/items/item_cookie.png",
    "gemini": "res://assets/gemini/items/item_cookie.png",
    "prompt_id": "IT-item_cookie",
@@ -982,8 +983,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_cracker_snack.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_cracker_snack.png",
    "placeholder": "res://assets/placeholders/items/item_cracker_snack.png",
    "gemini": "res://assets/gemini/items/item_cracker_snack.png",
    "prompt_id": "IT-item_cracker_snack",
@@ -1002,8 +1003,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_crackers.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_crackers.png",
    "placeholder": "res://assets/placeholders/items/item_crackers.png",
    "gemini": "res://assets/gemini/items/item_crackers.png",
    "prompt_id": "IT-item_crackers",
@@ -1022,8 +1023,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_croissant.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_croissant.png",
    "placeholder": "res://assets/placeholders/items/item_croissant.png",
    "gemini": "res://assets/gemini/items/item_croissant.png",
    "prompt_id": "IT-item_croissant",
@@ -1042,8 +1043,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_detergent.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_detergent.png",
    "placeholder": "res://assets/placeholders/items/item_detergent.png",
    "gemini": "res://assets/gemini/items/item_detergent.png",
    "prompt_id": "IT-item_detergent",
@@ -1062,8 +1063,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_dictionary.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_dictionary.png",
    "placeholder": "res://assets/placeholders/items/item_dictionary.png",
    "gemini": "res://assets/gemini/items/item_dictionary.png",
    "prompt_id": "IT-item_dictionary",
@@ -1082,8 +1083,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_duck.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_duck.png",
    "placeholder": "res://assets/placeholders/items/item_duck.png",
    "gemini": "res://assets/gemini/items/item_duck.png",
    "prompt_id": "IT-item_duck",
@@ -1102,8 +1103,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_duster.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_duster.png",
    "placeholder": "res://assets/placeholders/items/item_duster.png",
    "gemini": "res://assets/gemini/items/item_duster.png",
    "prompt_id": "IT-item_duster",
@@ -1122,8 +1123,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_dustpan.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_dustpan.png",
    "placeholder": "res://assets/placeholders/items/item_dustpan.png",
    "gemini": "res://assets/gemini/items/item_dustpan.png",
    "prompt_id": "IT-item_dustpan",
@@ -1142,8 +1143,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_eyeshadow.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_eyeshadow.png",
    "placeholder": "res://assets/placeholders/items/item_eyeshadow.png",
    "gemini": "res://assets/gemini/items/item_eyeshadow.png",
    "prompt_id": "IT-item_eyeshadow",
@@ -1162,8 +1163,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_facemask.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_facemask.png",
    "placeholder": "res://assets/placeholders/items/item_facemask.png",
    "gemini": "res://assets/gemini/items/item_facemask.png",
    "prompt_id": "IT-item_facemask",
@@ -1182,8 +1183,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_fernpot.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_fernpot.png",
    "placeholder": "res://assets/placeholders/items/item_fernpot.png",
    "gemini": "res://assets/gemini/items/item_fernpot.png",
    "prompt_id": "IT-item_fernpot",
@@ -1202,8 +1203,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_fertilizer.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_fertilizer.png",
    "placeholder": "res://assets/placeholders/items/item_fertilizer.png",
    "gemini": "res://assets/gemini/items/item_fertilizer.png",
    "prompt_id": "IT-item_fertilizer",
@@ -1222,8 +1223,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_glass.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_glass.png",
    "placeholder": "res://assets/placeholders/items/item_glass.png",
    "gemini": "res://assets/gemini/items/item_glass.png",
    "prompt_id": "IT-item_glass",
@@ -1242,8 +1243,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_gloves.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_gloves.png",
    "placeholder": "res://assets/placeholders/items/item_gloves.png",
    "gemini": "res://assets/gemini/items/item_gloves.png",
    "prompt_id": "IT-item_gloves",
@@ -1262,8 +1263,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_gloves_yard.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_gloves_yard.png",
    "placeholder": "res://assets/placeholders/items/item_gloves_yard.png",
    "gemini": "res://assets/gemini/items/item_gloves_yard.png",
    "prompt_id": "IT-item_gloves_yard",
@@ -1282,8 +1283,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_granola.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_granola.png",
    "placeholder": "res://assets/placeholders/items/item_granola.png",
    "gemini": "res://assets/gemini/items/item_granola.png",
    "prompt_id": "IT-item_granola",
@@ -1302,8 +1303,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_grinder.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_grinder.png",
    "placeholder": "res://assets/placeholders/items/item_grinder.png",
    "gemini": "res://assets/gemini/items/item_grinder.png",
    "prompt_id": "IT-item_grinder",
@@ -1322,8 +1323,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_hairbrush.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_hairbrush.png",
    "placeholder": "res://assets/placeholders/items/item_hairbrush.png",
    "gemini": "res://assets/gemini/items/item_hairbrush.png",
    "prompt_id": "IT-item_hairbrush",
@@ -1342,8 +1343,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_hairdryer.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_hairdryer.png",
    "placeholder": "res://assets/placeholders/items/item_hairdryer.png",
    "gemini": "res://assets/gemini/items/item_hairdryer.png",
    "prompt_id": "IT-item_hairdryer",
@@ -1362,8 +1363,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_hairpins.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_hairpins.png",
    "placeholder": "res://assets/placeholders/items/item_hairpins.png",
    "gemini": "res://assets/gemini/items/item_hairpins.png",
    "prompt_id": "IT-item_hairpins",
@@ -1382,8 +1383,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_hammer.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_hammer.png",
    "placeholder": "res://assets/placeholders/items/item_hammer.png",
    "gemini": "res://assets/gemini/items/item_hammer.png",
    "prompt_id": "IT-item_hammer",
@@ -1402,8 +1403,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_headphones.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_headphones.png",
    "placeholder": "res://assets/placeholders/items/item_headphones.png",
    "gemini": "res://assets/gemini/items/item_headphones.png",
    "prompt_id": "IT-item_headphones",
@@ -1422,8 +1423,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_hoodie.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_hoodie.png",
    "placeholder": "res://assets/placeholders/items/item_hoodie.png",
    "gemini": "res://assets/gemini/items/item_hoodie.png",
    "prompt_id": "IT-item_hoodie",
@@ -1442,8 +1443,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_hose.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_hose.png",
    "placeholder": "res://assets/placeholders/items/item_hose.png",
    "gemini": "res://assets/gemini/items/item_hose.png",
    "prompt_id": "IT-item_hose",
@@ -1462,8 +1463,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_jacket.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_jacket.png",
    "placeholder": "res://assets/placeholders/items/item_jacket.png",
    "gemini": "res://assets/gemini/items/item_jacket.png",
    "prompt_id": "IT-item_jacket",
@@ -1482,8 +1483,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_jeans.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_jeans.png",
    "placeholder": "res://assets/placeholders/items/item_jeans.png",
    "gemini": "res://assets/gemini/items/item_jeans.png",
    "prompt_id": "IT-item_jeans",
@@ -1502,8 +1503,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_jewelrybox.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_jewelrybox.png",
    "placeholder": "res://assets/placeholders/items/item_jewelrybox.png",
    "gemini": "res://assets/gemini/items/item_jewelrybox.png",
    "prompt_id": "IT-item_jewelrybox",
@@ -1522,8 +1523,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_juice.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_juice.png",
    "placeholder": "res://assets/placeholders/items/item_juice.png",
    "gemini": "res://assets/gemini/items/item_juice.png",
    "prompt_id": "IT-item_juice",
@@ -1542,8 +1543,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_latte.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_latte.png",
    "placeholder": "res://assets/placeholders/items/item_latte.png",
    "gemini": "res://assets/gemini/items/item_latte.png",
    "prompt_id": "IT-item_latte",
@@ -1562,8 +1563,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_lemon.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_lemon.png",
    "placeholder": "res://assets/placeholders/items/item_lemon.png",
    "gemini": "res://assets/gemini/items/item_lemon.png",
    "prompt_id": "IT-item_lemon",
@@ -1582,8 +1583,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_letter.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_letter.png",
    "placeholder": "res://assets/placeholders/items/item_letter.png",
    "gemini": "res://assets/gemini/items/item_letter.png",
    "prompt_id": "IT-item_letter",
@@ -1602,8 +1603,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_lid.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_lid.png",
    "placeholder": "res://assets/placeholders/items/item_lid.png",
    "gemini": "res://assets/gemini/items/item_lid.png",
    "prompt_id": "IT-item_lid",
@@ -1622,8 +1623,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_lights.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_lights.png",
    "placeholder": "res://assets/placeholders/items/item_lights.png",
    "gemini": "res://assets/gemini/items/item_lights.png",
    "prompt_id": "IT-item_lights",
@@ -1642,8 +1643,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_lipstick.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_lipstick.png",
    "placeholder": "res://assets/placeholders/items/item_lipstick.png",
    "gemini": "res://assets/gemini/items/item_lipstick.png",
    "prompt_id": "IT-item_lipstick",
@@ -1662,8 +1663,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_loofah.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_loofah.png",
    "placeholder": "res://assets/placeholders/items/item_loofah.png",
    "gemini": "res://assets/gemini/items/item_loofah.png",
    "prompt_id": "IT-item_loofah",
@@ -1682,8 +1683,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_lotion.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_lotion.png",
    "placeholder": "res://assets/placeholders/items/item_lotion.png",
    "gemini": "res://assets/gemini/items/item_lotion.png",
    "prompt_id": "IT-item_lotion",
@@ -1702,8 +1703,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_mascara.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_mascara.png",
    "placeholder": "res://assets/placeholders/items/item_mascara.png",
    "gemini": "res://assets/gemini/items/item_mascara.png",
    "prompt_id": "IT-item_mascara",
@@ -1722,8 +1723,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_milk.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_milk.png",
    "placeholder": "res://assets/placeholders/items/item_milk.png",
    "gemini": "res://assets/gemini/items/item_milk.png",
    "prompt_id": "IT-item_milk",
@@ -1742,8 +1743,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_mittens.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_mittens.png",
    "placeholder": "res://assets/placeholders/items/item_mittens.png",
    "gemini": "res://assets/gemini/items/item_mittens.png",
    "prompt_id": "IT-item_mittens",
@@ -1762,8 +1763,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_moisturizer.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_moisturizer.png",
    "placeholder": "res://assets/placeholders/items/item_moisturizer.png",
    "gemini": "res://assets/gemini/items/item_moisturizer.png",
    "prompt_id": "IT-item_moisturizer",
@@ -1782,8 +1783,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_mouse.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_mouse.png",
    "placeholder": "res://assets/placeholders/items/item_mouse.png",
    "gemini": "res://assets/gemini/items/item_mouse.png",
    "prompt_id": "IT-item_mouse",
@@ -1802,8 +1803,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_muffin.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_muffin.png",
    "placeholder": "res://assets/placeholders/items/item_muffin.png",
    "gemini": "res://assets/gemini/items/item_muffin.png",
    "prompt_id": "IT-item_muffin",
@@ -1822,8 +1823,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_mug.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_mug.png",
    "placeholder": "res://assets/placeholders/items/item_mug.png",
    "gemini": "res://assets/gemini/items/item_mug.png",
    "prompt_id": "IT-item_mug",
@@ -1842,8 +1843,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_nailfile.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_nailfile.png",
    "placeholder": "res://assets/placeholders/items/item_nailfile.png",
    "gemini": "res://assets/gemini/items/item_nailfile.png",
    "prompt_id": "IT-item_nailfile",
@@ -1862,8 +1863,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_nailpolish.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_nailpolish.png",
    "placeholder": "res://assets/placeholders/items/item_nailpolish.png",
    "gemini": "res://assets/gemini/items/item_nailpolish.png",
    "prompt_id": "IT-item_nailpolish",
@@ -1882,8 +1883,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_napkin.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_napkin.png",
    "placeholder": "res://assets/placeholders/items/item_napkin.png",
    "gemini": "res://assets/gemini/items/item_napkin.png",
    "prompt_id": "IT-item_napkin",
@@ -1902,8 +1903,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_notebook.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_notebook.png",
    "placeholder": "res://assets/placeholders/items/item_notebook.png",
    "gemini": "res://assets/gemini/items/item_notebook.png",
    "prompt_id": "IT-item_notebook",
@@ -1922,8 +1923,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_orange.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_orange.png",
    "placeholder": "res://assets/placeholders/items/item_orange.png",
    "gemini": "res://assets/gemini/items/item_orange.png",
    "prompt_id": "IT-item_orange",
@@ -1942,8 +1943,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_ornaments.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_ornaments.png",
    "placeholder": "res://assets/placeholders/items/item_ornaments.png",
    "gemini": "res://assets/gemini/items/item_ornaments.png",
    "prompt_id": "IT-item_ornaments",
@@ -1962,8 +1963,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_paints.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_paints.png",
    "placeholder": "res://assets/placeholders/items/item_paints.png",
    "gemini": "res://assets/gemini/items/item_paints.png",
    "prompt_id": "IT-item_paints",
@@ -1982,8 +1983,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_paper.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_paper.png",
    "placeholder": "res://assets/placeholders/items/item_paper.png",
    "gemini": "res://assets/gemini/items/item_paper.png",
    "prompt_id": "IT-item_paper",
@@ -2002,8 +2003,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_pasta.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_pasta.png",
    "placeholder": "res://assets/placeholders/items/item_pasta.png",
    "gemini": "res://assets/gemini/items/item_pasta.png",
    "prompt_id": "IT-item_pasta",
@@ -2022,8 +2023,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_peach.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_peach.png",
    "placeholder": "res://assets/placeholders/items/item_peach.png",
    "gemini": "res://assets/gemini/items/item_peach.png",
    "prompt_id": "IT-item_peach",
@@ -2042,8 +2043,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_pencils.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_pencils.png",
    "placeholder": "res://assets/placeholders/items/item_pencils.png",
    "gemini": "res://assets/gemini/items/item_pencils.png",
    "prompt_id": "IT-item_pencils",
@@ -2062,8 +2063,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_perfume.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_perfume.png",
    "placeholder": "res://assets/placeholders/items/item_perfume.png",
    "gemini": "res://assets/gemini/items/item_perfume.png",
    "prompt_id": "IT-item_perfume",
@@ -2082,8 +2083,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_photos.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_photos.png",
    "placeholder": "res://assets/placeholders/items/item_photos.png",
    "gemini": "res://assets/gemini/items/item_photos.png",
    "prompt_id": "IT-item_photos",
@@ -2102,8 +2103,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_plate.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_plate.png",
    "placeholder": "res://assets/placeholders/items/item_plate.png",
    "gemini": "res://assets/gemini/items/item_plate.png",
    "prompt_id": "IT-item_plate",
@@ -2122,8 +2123,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_rake.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_rake.png",
    "placeholder": "res://assets/placeholders/items/item_rake.png",
    "gemini": "res://assets/gemini/items/item_rake.png",
    "prompt_id": "IT-item_rake",
@@ -2142,8 +2143,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_rice.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_rice.png",
    "placeholder": "res://assets/placeholders/items/item_rice.png",
    "gemini": "res://assets/gemini/items/item_rice.png",
    "prompt_id": "IT-item_rice",
@@ -2162,8 +2163,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_robe.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_robe.png",
    "placeholder": "res://assets/placeholders/items/item_robe.png",
    "gemini": "res://assets/gemini/items/item_robe.png",
    "prompt_id": "IT-item_robe",
@@ -2182,8 +2183,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_scarf.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_scarf.png",
    "placeholder": "res://assets/placeholders/items/item_scarf.png",
    "gemini": "res://assets/gemini/items/item_scarf.png",
    "prompt_id": "IT-item_scarf",
@@ -2202,8 +2203,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_screws.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_screws.png",
    "placeholder": "res://assets/placeholders/items/item_screws.png",
    "gemini": "res://assets/gemini/items/item_screws.png",
    "prompt_id": "IT-item_screws",
@@ -2222,8 +2223,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_scrubbie.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_scrubbie.png",
    "placeholder": "res://assets/placeholders/items/item_scrubbie.png",
    "gemini": "res://assets/gemini/items/item_scrubbie.png",
    "prompt_id": "IT-item_scrubbie",
@@ -2242,8 +2243,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_seeds.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_seeds.png",
    "placeholder": "res://assets/placeholders/items/item_seeds.png",
    "gemini": "res://assets/gemini/items/item_seeds.png",
    "prompt_id": "IT-item_seeds",
@@ -2262,8 +2263,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_serum.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_serum.png",
    "placeholder": "res://assets/placeholders/items/item_serum.png",
    "gemini": "res://assets/gemini/items/item_serum.png",
    "prompt_id": "IT-item_serum",
@@ -2282,8 +2283,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_shampoo.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_shampoo.png",
    "placeholder": "res://assets/placeholders/items/item_shampoo.png",
    "gemini": "res://assets/gemini/items/item_shampoo.png",
    "prompt_id": "IT-item_shampoo",
@@ -2302,8 +2303,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_shorts.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_shorts.png",
    "placeholder": "res://assets/placeholders/items/item_shorts.png",
    "gemini": "res://assets/gemini/items/item_shorts.png",
    "prompt_id": "IT-item_shorts",
@@ -2322,8 +2323,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_sketchpad.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_sketchpad.png",
    "placeholder": "res://assets/placeholders/items/item_sketchpad.png",
    "gemini": "res://assets/gemini/items/item_sketchpad.png",
    "prompt_id": "IT-item_sketchpad",
@@ -2342,8 +2343,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_skirt.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_skirt.png",
    "placeholder": "res://assets/placeholders/items/item_skirt.png",
    "gemini": "res://assets/gemini/items/item_skirt.png",
    "prompt_id": "IT-item_skirt",
@@ -2362,8 +2363,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_slippers.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_slippers.png",
    "placeholder": "res://assets/placeholders/items/item_slippers.png",
    "gemini": "res://assets/gemini/items/item_slippers.png",
    "prompt_id": "IT-item_slippers",
@@ -2382,8 +2383,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_sneakers.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_sneakers.png",
    "placeholder": "res://assets/placeholders/items/item_sneakers.png",
    "gemini": "res://assets/gemini/items/item_sneakers.png",
    "prompt_id": "IT-item_sneakers",
@@ -2402,8 +2403,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_soap.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_soap.png",
    "placeholder": "res://assets/placeholders/items/item_soap.png",
    "gemini": "res://assets/gemini/items/item_soap.png",
    "prompt_id": "IT-item_soap",
@@ -2422,8 +2423,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_sock.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_sock.png",
    "placeholder": "res://assets/placeholders/items/item_sock.png",
    "gemini": "res://assets/gemini/items/item_sock.png",
    "prompt_id": "IT-item_sock",
@@ -2442,8 +2443,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_storybook.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_storybook.png",
    "placeholder": "res://assets/placeholders/items/item_storybook.png",
    "gemini": "res://assets/gemini/items/item_storybook.png",
    "prompt_id": "IT-item_storybook",
@@ -2462,8 +2463,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_straw.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_straw.png",
    "placeholder": "res://assets/placeholders/items/item_straw.png",
    "gemini": "res://assets/gemini/items/item_straw.png",
    "prompt_id": "IT-item_straw",
@@ -2482,8 +2483,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_strawberry.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_strawberry.png",
    "placeholder": "res://assets/placeholders/items/item_strawberry.png",
    "gemini": "res://assets/gemini/items/item_strawberry.png",
    "prompt_id": "IT-item_strawberry",
@@ -2502,8 +2503,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_sunglasses.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_sunglasses.png",
    "placeholder": "res://assets/placeholders/items/item_sunglasses.png",
    "gemini": "res://assets/gemini/items/item_sunglasses.png",
    "prompt_id": "IT-item_sunglasses",
@@ -2522,8 +2523,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_sunscreen.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_sunscreen.png",
    "placeholder": "res://assets/placeholders/items/item_sunscreen.png",
    "gemini": "res://assets/gemini/items/item_sunscreen.png",
    "prompt_id": "IT-item_sunscreen",
@@ -2542,8 +2543,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_sweater.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_sweater.png",
    "placeholder": "res://assets/placeholders/items/item_sweater.png",
    "gemini": "res://assets/gemini/items/item_sweater.png",
    "prompt_id": "IT-item_sweater",
@@ -2562,8 +2563,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_syrup.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_syrup.png",
    "placeholder": "res://assets/placeholders/items/item_syrup.png",
    "gemini": "res://assets/gemini/items/item_syrup.png",
    "prompt_id": "IT-item_syrup",
@@ -2582,8 +2583,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_takeawaybox.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_takeawaybox.png",
    "placeholder": "res://assets/placeholders/items/item_takeawaybox.png",
    "gemini": "res://assets/gemini/items/item_takeawaybox.png",
    "prompt_id": "IT-item_takeawaybox",
@@ -2602,8 +2603,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_tape.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_tape.png",
    "placeholder": "res://assets/placeholders/items/item_tape.png",
    "gemini": "res://assets/gemini/items/item_tape.png",
    "prompt_id": "IT-item_tape",
@@ -2622,8 +2623,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_tart.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_tart.png",
    "placeholder": "res://assets/placeholders/items/item_tart.png",
    "gemini": "res://assets/gemini/items/item_tart.png",
    "prompt_id": "IT-item_tart",
@@ -2642,8 +2643,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_teacup.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_teacup.png",
    "placeholder": "res://assets/placeholders/items/item_teacup.png",
    "gemini": "res://assets/gemini/items/item_teacup.png",
    "prompt_id": "IT-item_teacup",
@@ -2662,8 +2663,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_teddy.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_teddy.png",
    "placeholder": "res://assets/placeholders/items/item_teddy.png",
    "gemini": "res://assets/gemini/items/item_teddy.png",
    "prompt_id": "IT-item_teddy",
@@ -2682,8 +2683,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_textbook.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_textbook.png",
    "placeholder": "res://assets/placeholders/items/item_textbook.png",
    "gemini": "res://assets/gemini/items/item_textbook.png",
    "prompt_id": "IT-item_textbook",
@@ -2702,8 +2703,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_toothbrush.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_toothbrush.png",
    "placeholder": "res://assets/placeholders/items/item_toothbrush.png",
    "gemini": "res://assets/gemini/items/item_toothbrush.png",
    "prompt_id": "IT-item_toothbrush",
@@ -2722,8 +2723,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_toothpaste.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_toothpaste.png",
    "placeholder": "res://assets/placeholders/items/item_toothpaste.png",
    "gemini": "res://assets/gemini/items/item_toothpaste.png",
    "prompt_id": "IT-item_toothpaste",
@@ -2742,8 +2743,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_towel.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_towel.png",
    "placeholder": "res://assets/placeholders/items/item_towel.png",
    "gemini": "res://assets/gemini/items/item_towel.png",
    "prompt_id": "IT-item_towel",
@@ -2762,8 +2763,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_trophy.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_trophy.png",
    "placeholder": "res://assets/placeholders/items/item_trophy.png",
    "gemini": "res://assets/gemini/items/item_trophy.png",
    "prompt_id": "IT-item_trophy",
@@ -2782,8 +2783,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_trowel.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_trowel.png",
    "placeholder": "res://assets/placeholders/items/item_trowel.png",
    "gemini": "res://assets/gemini/items/item_trowel.png",
    "prompt_id": "IT-item_trowel",
@@ -2802,8 +2803,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_trowel_yard.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_trowel_yard.png",
    "placeholder": "res://assets/placeholders/items/item_trowel_yard.png",
    "gemini": "res://assets/gemini/items/item_trowel_yard.png",
    "prompt_id": "IT-item_trowel_yard",
@@ -2822,8 +2823,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_tshirt.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_tshirt.png",
    "placeholder": "res://assets/placeholders/items/item_tshirt.png",
    "gemini": "res://assets/gemini/items/item_tshirt.png",
    "prompt_id": "IT-item_tshirt",
@@ -2842,8 +2843,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_wateringcan.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_wateringcan.png",
    "placeholder": "res://assets/placeholders/items/item_wateringcan.png",
    "gemini": "res://assets/gemini/items/item_wateringcan.png",
    "prompt_id": "IT-item_wateringcan",
@@ -2862,8 +2863,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_wrapping.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_wrapping.png",
    "placeholder": "res://assets/placeholders/items/item_wrapping.png",
    "gemini": "res://assets/gemini/items/item_wrapping.png",
    "prompt_id": "IT-item_wrapping",
@@ -2882,8 +2883,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/item_yogurt.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/item_yogurt.png",
    "placeholder": "res://assets/placeholders/items/item_yogurt.png",
    "gemini": "res://assets/gemini/items/item_yogurt.png",
    "prompt_id": "IT-item_yogurt",
@@ -2902,8 +2903,8 @@
     160
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/sand/sand_0.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/sand/sand_0.png",
    "placeholder": "res://assets/placeholders/sand/sand_0.png",
    "gemini": "res://assets/gemini/sand/sand_0.png",
    "prompt_id": "SB-sand_0",
@@ -2922,8 +2923,8 @@
     160
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/sand/sand_1.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/sand/sand_1.png",
    "placeholder": "res://assets/placeholders/sand/sand_1.png",
    "gemini": "res://assets/gemini/sand/sand_1.png",
    "prompt_id": "SB-sand_1",
@@ -2942,8 +2943,8 @@
     160
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/sand/sand_2.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/sand/sand_2.png",
    "placeholder": "res://assets/placeholders/sand/sand_2.png",
    "gemini": "res://assets/gemini/sand/sand_2.png",
    "prompt_id": "SB-sand_2",
@@ -2962,8 +2963,8 @@
     160
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/sand/sand_3.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/sand/sand_3.png",
    "placeholder": "res://assets/placeholders/sand/sand_3.png",
    "gemini": "res://assets/gemini/sand/sand_3.png",
    "prompt_id": "SB-sand_3",
@@ -2982,8 +2983,8 @@
     160
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/sand/sand_4.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/sand/sand_4.png",
    "placeholder": "res://assets/placeholders/sand/sand_4.png",
    "gemini": "res://assets/gemini/sand/sand_4.png",
    "prompt_id": "SB-sand_4",
@@ -3002,8 +3003,8 @@
     160
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/sand/sand_5.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/sand/sand_5.png",
    "placeholder": "res://assets/placeholders/sand/sand_5.png",
    "gemini": "res://assets/gemini/sand/sand_5.png",
    "prompt_id": "SB-sand_5",
@@ -3085,8 +3086,8 @@
     768
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/reveals/reveal_gem.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/reveals/reveal_gem.png",
    "placeholder": "res://assets/placeholders/reveals/reveal_gem.png",
    "gemini": "res://assets/gemini/reveals/reveal_gem.png",
    "prompt_id": "RV-reveal_gem",
@@ -3106,8 +3107,8 @@
     768
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/reveals/reveal_cake.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/reveals/reveal_cake.png",
    "placeholder": "res://assets/placeholders/reveals/reveal_cake.png",
    "gemini": "res://assets/gemini/reveals/reveal_cake.png",
    "prompt_id": "RV-reveal_cake",
@@ -3127,8 +3128,8 @@
     900
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/clean/clean_helmet.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/clean/clean_helmet.png",
    "placeholder": "res://assets/placeholders/clean/clean_helmet.png",
    "gemini": "res://assets/gemini/clean/clean_helmet.png",
    "prompt_id": "CL-01",
@@ -3147,8 +3148,8 @@
     900
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/clean/clean_bathroom.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/clean/clean_bathroom.png",
    "placeholder": "res://assets/placeholders/clean/clean_bathroom.png",
    "gemini": "res://assets/gemini/clean/clean_bathroom.png",
    "prompt_id": "CL-02",
@@ -3167,8 +3168,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_cupcake.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_cupcake.png",
    "placeholder": "res://assets/placeholders/items/shelf_cupcake.png",
    "gemini": "res://assets/gemini/items/shelf_cupcake.png",
    "prompt_id": "SH-shelf_cupcake",
@@ -3189,8 +3190,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_donut.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_donut.png",
    "placeholder": "res://assets/placeholders/items/shelf_donut.png",
    "gemini": "res://assets/gemini/items/shelf_donut.png",
    "prompt_id": "SH-shelf_donut",
@@ -3211,8 +3212,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_cookie.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_cookie.png",
    "placeholder": "res://assets/placeholders/items/shelf_cookie.png",
    "gemini": "res://assets/gemini/items/shelf_cookie.png",
    "prompt_id": "SH-shelf_cookie",
@@ -3233,8 +3234,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_macaron.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_macaron.png",
    "placeholder": "res://assets/placeholders/items/shelf_macaron.png",
    "gemini": "res://assets/gemini/items/shelf_macaron.png",
    "prompt_id": "SH-shelf_macaron",
@@ -3255,8 +3256,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_book_story.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_book_story.png",
    "placeholder": "res://assets/placeholders/items/shelf_book_story.png",
    "gemini": "res://assets/gemini/items/shelf_book_story.png",
    "prompt_id": "SH-shelf_book_story",
@@ -3277,8 +3278,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_book_mystery.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_book_mystery.png",
    "placeholder": "res://assets/placeholders/items/shelf_book_mystery.png",
    "gemini": "res://assets/gemini/items/shelf_book_mystery.png",
    "prompt_id": "SH-shelf_book_mystery",
@@ -3299,8 +3300,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_book_art.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_book_art.png",
    "placeholder": "res://assets/placeholders/items/shelf_book_art.png",
    "gemini": "res://assets/gemini/items/shelf_book_art.png",
    "prompt_id": "SH-shelf_book_art",
@@ -3321,8 +3322,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_book_travel.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_book_travel.png",
    "placeholder": "res://assets/placeholders/items/shelf_book_travel.png",
    "gemini": "res://assets/gemini/items/shelf_book_travel.png",
    "prompt_id": "SH-shelf_book_travel",
@@ -3343,8 +3344,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_lipstick.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_lipstick.png",
    "placeholder": "res://assets/placeholders/items/shelf_lipstick.png",
    "gemini": "res://assets/gemini/items/shelf_lipstick.png",
    "prompt_id": "SH-shelf_lipstick",
@@ -3365,8 +3366,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_perfume.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_perfume.png",
    "placeholder": "res://assets/placeholders/items/shelf_perfume.png",
    "gemini": "res://assets/gemini/items/shelf_perfume.png",
    "prompt_id": "SH-shelf_perfume",
@@ -3387,8 +3388,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_compact.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_compact.png",
    "placeholder": "res://assets/placeholders/items/shelf_compact.png",
    "gemini": "res://assets/gemini/items/shelf_compact.png",
    "prompt_id": "SH-shelf_compact",
@@ -3409,8 +3410,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/items/shelf_nailpolish.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/items/shelf_nailpolish.png",
    "placeholder": "res://assets/placeholders/items/shelf_nailpolish.png",
    "gemini": "res://assets/gemini/items/shelf_nailpolish.png",
    "prompt_id": "SH-shelf_nailpolish",
@@ -3431,8 +3432,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_lamp_1.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_lamp_1.png",
    "placeholder": "res://assets/placeholders/merge/merge_lamp_1.png",
    "gemini": "res://assets/gemini/merge/merge_lamp_1.png",
    "prompt_id": "MG-merge_lamp_1",
@@ -3453,8 +3454,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_lamp_2.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_lamp_2.png",
    "placeholder": "res://assets/placeholders/merge/merge_lamp_2.png",
    "gemini": "res://assets/gemini/merge/merge_lamp_2.png",
    "prompt_id": "MG-merge_lamp_2",
@@ -3475,8 +3476,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_lamp_3.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_lamp_3.png",
    "placeholder": "res://assets/placeholders/merge/merge_lamp_3.png",
    "gemini": "res://assets/gemini/merge/merge_lamp_3.png",
    "prompt_id": "MG-merge_lamp_3",
@@ -3497,8 +3498,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_plant_1.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_plant_1.png",
    "placeholder": "res://assets/placeholders/merge/merge_plant_1.png",
    "gemini": "res://assets/gemini/merge/merge_plant_1.png",
    "prompt_id": "MG-merge_plant_1",
@@ -3519,8 +3520,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_plant_2.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_plant_2.png",
    "placeholder": "res://assets/placeholders/merge/merge_plant_2.png",
    "gemini": "res://assets/gemini/merge/merge_plant_2.png",
    "prompt_id": "MG-merge_plant_2",
@@ -3541,8 +3542,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_plant_3.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_plant_3.png",
    "placeholder": "res://assets/placeholders/merge/merge_plant_3.png",
    "gemini": "res://assets/gemini/merge/merge_plant_3.png",
    "prompt_id": "MG-merge_plant_3",
@@ -3563,8 +3564,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_cushion_1.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_cushion_1.png",
    "placeholder": "res://assets/placeholders/merge/merge_cushion_1.png",
    "gemini": "res://assets/gemini/merge/merge_cushion_1.png",
    "prompt_id": "MG-merge_cushion_1",
@@ -3585,8 +3586,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_cushion_2.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_cushion_2.png",
    "placeholder": "res://assets/placeholders/merge/merge_cushion_2.png",
    "gemini": "res://assets/gemini/merge/merge_cushion_2.png",
    "prompt_id": "MG-merge_cushion_2",
@@ -3607,8 +3608,8 @@
     256
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_cushion_3.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_cushion_3.png",
    "placeholder": "res://assets/placeholders/merge/merge_cushion_3.png",
    "gemini": "res://assets/gemini/merge/merge_cushion_3.png",
    "prompt_id": "MG-merge_cushion_3",
@@ -3704,8 +3705,8 @@
     460
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/merge/merge_studio_3.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_studio_3.png",
    "placeholder": "res://assets/placeholders/merge/merge_studio_3.png",
    "gemini": "res://assets/gemini/merge/merge_studio_3.png",
    "prompt_id": "MS-3",
@@ -3729,8 +3730,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_hint.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_hint.png",
    "placeholder": "res://assets/placeholders/ui/ui_hint.png",
    "gemini": "res://assets/gemini/ui/ui_hint.png",
    "prompt_id": "UI-hint",
@@ -3748,8 +3749,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_undo.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_undo.png",
    "placeholder": "res://assets/placeholders/ui/ui_undo.png",
    "gemini": "res://assets/gemini/ui/ui_undo.png",
    "prompt_id": "UI-undo",
@@ -3767,8 +3768,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_restart.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_restart.png",
    "placeholder": "res://assets/placeholders/ui/ui_restart.png",
    "gemini": "res://assets/gemini/ui/ui_restart.png",
    "prompt_id": "UI-restart",
@@ -3786,8 +3787,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_pause.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_pause.png",
    "placeholder": "res://assets/placeholders/ui/ui_pause.png",
    "gemini": "res://assets/gemini/ui/ui_pause.png",
    "prompt_id": "UI-pause",
@@ -3805,8 +3806,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_play.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_play.png",
    "placeholder": "res://assets/placeholders/ui/ui_play.png",
    "gemini": "res://assets/gemini/ui/ui_play.png",
    "prompt_id": "UI-play",
@@ -3824,8 +3825,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_settings.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_settings.png",
    "placeholder": "res://assets/placeholders/ui/ui_settings.png",
    "gemini": "res://assets/gemini/ui/ui_settings.png",
    "prompt_id": "UI-settings",
@@ -3843,8 +3844,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_home.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_home.png",
    "placeholder": "res://assets/placeholders/ui/ui_home.png",
    "gemini": "res://assets/gemini/ui/ui_home.png",
    "prompt_id": "UI-home",
@@ -3862,8 +3863,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_back.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_back.png",
    "placeholder": "res://assets/placeholders/ui/ui_back.png",
    "gemini": "res://assets/gemini/ui/ui_back.png",
    "prompt_id": "UI-back",
@@ -3881,8 +3882,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_sound.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_sound.png",
    "placeholder": "res://assets/placeholders/ui/ui_sound.png",
    "gemini": "res://assets/gemini/ui/ui_sound.png",
    "prompt_id": "UI-sound",
@@ -3900,8 +3901,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_music.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_music.png",
    "placeholder": "res://assets/placeholders/ui/ui_music.png",
    "gemini": "res://assets/gemini/ui/ui_music.png",
    "prompt_id": "UI-music",
@@ -3919,8 +3920,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_haptics.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_haptics.png",
    "placeholder": "res://assets/placeholders/ui/ui_haptics.png",
    "gemini": "res://assets/gemini/ui/ui_haptics.png",
    "prompt_id": "UI-haptics",
@@ -3938,8 +3939,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_timer.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_timer.png",
    "placeholder": "res://assets/placeholders/ui/ui_timer.png",
    "gemini": "res://assets/gemini/ui/ui_timer.png",
    "prompt_id": "UI-timer",
@@ -3957,8 +3958,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_hand.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_hand.png",
    "placeholder": "res://assets/placeholders/ui/ui_hand.png",
    "gemini": "res://assets/gemini/ui/ui_hand.png",
    "prompt_id": "UI-hand",
@@ -3976,8 +3977,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_box.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_box.png",
    "placeholder": "res://assets/placeholders/ui/ui_box.png",
    "gemini": "res://assets/gemini/ui/ui_box.png",
    "prompt_id": "UI-box",
@@ -3995,8 +3996,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_star.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_star.png",
    "placeholder": "res://assets/placeholders/ui/ui_star.png",
    "gemini": "res://assets/gemini/ui/ui_star.png",
    "prompt_id": "UI-star",
@@ -4014,8 +4015,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_star_empty.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_star_empty.png",
    "placeholder": "res://assets/placeholders/ui/ui_star_empty.png",
    "gemini": "res://assets/gemini/ui/ui_star_empty.png",
    "prompt_id": "UI-star_empty",
@@ -4033,8 +4034,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_lock.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_lock.png",
    "placeholder": "res://assets/placeholders/ui/ui_lock.png",
    "gemini": "res://assets/gemini/ui/ui_lock.png",
    "prompt_id": "UI-lock",
@@ -4052,8 +4053,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_check.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_check.png",
    "placeholder": "res://assets/placeholders/ui/ui_check.png",
    "gemini": "res://assets/gemini/ui/ui_check.png",
    "prompt_id": "UI-check",
@@ -4071,8 +4072,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_paw.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_paw.png",
    "placeholder": "res://assets/placeholders/ui/ui_paw.png",
    "gemini": "res://assets/gemini/ui/ui_paw.png",
    "prompt_id": "UI-paw",
@@ -4090,8 +4091,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_close.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_close.png",
    "placeholder": "res://assets/placeholders/ui/ui_close.png",
    "gemini": "res://assets/gemini/ui/ui_close.png",
    "prompt_id": "UI-close",
@@ -4109,8 +4110,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_info.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_info.png",
    "placeholder": "res://assets/placeholders/ui/ui_info.png",
    "gemini": "res://assets/gemini/ui/ui_info.png",
    "prompt_id": "UI-info",
@@ -4128,8 +4129,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_mode_tidy.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_mode_tidy.png",
    "placeholder": "res://assets/placeholders/ui/ui_mode_tidy.png",
    "gemini": "res://assets/gemini/ui/ui_mode_tidy.png",
    "prompt_id": "UI-mode_tidy",
@@ -4147,8 +4148,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_mode_sand.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_mode_sand.png",
    "placeholder": "res://assets/placeholders/ui/ui_mode_sand.png",
    "gemini": "res://assets/gemini/ui/ui_mode_sand.png",
    "prompt_id": "UI-mode_sand",
@@ -4185,8 +4186,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_mode_clean.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_mode_clean.png",
    "placeholder": "res://assets/placeholders/ui/ui_mode_clean.png",
    "gemini": "res://assets/gemini/ui/ui_mode_clean.png",
    "prompt_id": "UI-mode_clean",
@@ -4204,8 +4205,8 @@
     128
    ],
    "key_art": false,
-   "status": "placeholder",
-   "active": "res://assets/placeholders/ui/ui_mode_merge.png",
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_mode_merge.png",
    "placeholder": "res://assets/placeholders/ui/ui_mode_merge.png",
    "gemini": "res://assets/gemini/ui/ui_mode_merge.png",
    "prompt_id": "UI-mode_merge",
@@ -4214,6 +4215,645 @@
     "icon": "mode_merge",
     "fill": "#D9C4F5"
    }
+  },
+  "ui_story": {
+   "id": "ui_story",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/ui/ui_story.png",
+   "placeholder": "res://assets/placeholders/ui/ui_story.png",
+   "gemini": "res://assets/gemini/ui/ui_story.png",
+   "prompt_id": "UI-story",
+   "notes": "Open book icon for the Story Book buttons.",
+   "meta": {
+    "icon": "story",
+    "fill": "#FFD45C"
+   }
+  },
+  "clean_bike": {
+   "id": "clean_bike",
+   "kind": "clean_object",
+   "size": [
+    900,
+    900
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/clean/clean_bike.png",
+   "placeholder": "res://assets/placeholders/clean/clean_bike.png",
+   "gemini": "res://assets/gemini/clean/clean_bike.png",
+   "prompt_id": "CL-03",
+   "notes": "Clean base illustration: pastel bike, 3/4 view, no dirt (dirt is procedural).",
+   "meta": {
+    "object": "bike",
+    "label": "Bike",
+    "pal": "#C7E7FF"
+   }
+  },
+  "clean_boots": {
+   "id": "clean_boots",
+   "kind": "clean_object",
+   "size": [
+    900,
+    900
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/clean/clean_boots.png",
+   "placeholder": "res://assets/placeholders/clean/clean_boots.png",
+   "gemini": "res://assets/gemini/clean/clean_boots.png",
+   "prompt_id": "CL-04",
+   "notes": "Clean base illustration: pastel boots, 3/4 view, no dirt (dirt is procedural).",
+   "meta": {
+    "object": "boots",
+    "label": "Boots",
+    "pal": "#FFE0C7"
+   }
+  },
+  "clean_window": {
+   "id": "clean_window",
+   "kind": "clean_object",
+   "size": [
+    900,
+    900
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/clean/clean_window.png",
+   "placeholder": "res://assets/placeholders/clean/clean_window.png",
+   "gemini": "res://assets/gemini/clean/clean_window.png",
+   "prompt_id": "CL-05",
+   "notes": "Clean base illustration: pastel window, 3/4 view, no dirt (dirt is procedural).",
+   "meta": {
+    "object": "window",
+    "label": "Window",
+    "pal": "#FFF1D6"
+   }
+  },
+  "clean_sink": {
+   "id": "clean_sink",
+   "kind": "clean_object",
+   "size": [
+    900,
+    900
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/clean/clean_sink.png",
+   "placeholder": "res://assets/placeholders/clean/clean_sink.png",
+   "gemini": "res://assets/gemini/clean/clean_sink.png",
+   "prompt_id": "CL-06",
+   "notes": "Clean base illustration: pastel sink, 3/4 view, no dirt (dirt is procedural).",
+   "meta": {
+    "object": "sink",
+    "label": "Sink",
+    "pal": "#E6F1FA"
+   }
+  },
+  "merge_kitchen_0": {
+   "id": "merge_kitchen_0",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_kitchen_0.png",
+   "placeholder": "res://assets/placeholders/merge/merge_kitchen_0.png",
+   "gemini": "res://assets/gemini/merge/merge_kitchen_0.png",
+   "prompt_id": "MS-kitchen-0",
+   "notes": "Makeover preview Kitchen Nook stage 0: Empty Nook.",
+   "meta": {
+    "stage": 0,
+    "label": "Empty Nook",
+    "prefix": "kitchen"
+   }
+  },
+  "merge_kitchen_1": {
+   "id": "merge_kitchen_1",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_kitchen_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_kitchen_1.png",
+   "gemini": "res://assets/gemini/merge/merge_kitchen_1.png",
+   "prompt_id": "MS-kitchen-1",
+   "notes": "Makeover preview Kitchen Nook stage 1: Warm Shelf.",
+   "meta": {
+    "stage": 1,
+    "label": "Warm Shelf",
+    "prefix": "kitchen"
+   }
+  },
+  "merge_kitchen_2": {
+   "id": "merge_kitchen_2",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_kitchen_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_kitchen_2.png",
+   "gemini": "res://assets/gemini/merge/merge_kitchen_2.png",
+   "prompt_id": "MS-kitchen-2",
+   "notes": "Makeover preview Kitchen Nook stage 2: Plant & Pots.",
+   "meta": {
+    "stage": 2,
+    "label": "Plant & Pots",
+    "prefix": "kitchen"
+   }
+  },
+  "merge_kitchen_3": {
+   "id": "merge_kitchen_3",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_kitchen_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_kitchen_3.png",
+   "gemini": "res://assets/gemini/merge/merge_kitchen_3.png",
+   "prompt_id": "MS-kitchen-3",
+   "notes": "Makeover preview Kitchen Nook stage 3: Kitchen Nook.",
+   "meta": {
+    "stage": 3,
+    "label": "Kitchen Nook",
+    "prefix": "kitchen"
+   }
+  },
+  "merge_bedroom_0": {
+   "id": "merge_bedroom_0",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_bedroom_0.png",
+   "placeholder": "res://assets/placeholders/merge/merge_bedroom_0.png",
+   "gemini": "res://assets/gemini/merge/merge_bedroom_0.png",
+   "prompt_id": "MS-bedroom-0",
+   "notes": "Makeover preview Bedroom Snug stage 0: Bare Corner.",
+   "meta": {
+    "stage": 0,
+    "label": "Bare Corner",
+    "prefix": "bedroom"
+   }
+  },
+  "merge_bedroom_1": {
+   "id": "merge_bedroom_1",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_bedroom_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_bedroom_1.png",
+   "gemini": "res://assets/gemini/merge/merge_bedroom_1.png",
+   "prompt_id": "MS-bedroom-1",
+   "notes": "Makeover preview Bedroom Snug stage 1: Soft Rug.",
+   "meta": {
+    "stage": 1,
+    "label": "Soft Rug",
+    "prefix": "bedroom"
+   }
+  },
+  "merge_bedroom_2": {
+   "id": "merge_bedroom_2",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_bedroom_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_bedroom_2.png",
+   "gemini": "res://assets/gemini/merge/merge_bedroom_2.png",
+   "prompt_id": "MS-bedroom-2",
+   "notes": "Makeover preview Bedroom Snug stage 2: Story Lamp.",
+   "meta": {
+    "stage": 2,
+    "label": "Story Lamp",
+    "prefix": "bedroom"
+   }
+  },
+  "merge_bedroom_3": {
+   "id": "merge_bedroom_3",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_bedroom_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_bedroom_3.png",
+   "gemini": "res://assets/gemini/merge/merge_bedroom_3.png",
+   "prompt_id": "MS-bedroom-3",
+   "notes": "Makeover preview Bedroom Snug stage 3: Bedroom Snug.",
+   "meta": {
+    "stage": 3,
+    "label": "Bedroom Snug",
+    "prefix": "bedroom"
+   }
+  },
+  "merge_garden_0": {
+   "id": "merge_garden_0",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_garden_0.png",
+   "placeholder": "res://assets/placeholders/merge/merge_garden_0.png",
+   "gemini": "res://assets/gemini/merge/merge_garden_0.png",
+   "prompt_id": "MS-garden-0",
+   "notes": "Makeover preview Garden Corner stage 0: Empty Patio.",
+   "meta": {
+    "stage": 0,
+    "label": "Empty Patio",
+    "prefix": "garden"
+   }
+  },
+  "merge_garden_1": {
+   "id": "merge_garden_1",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_garden_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_garden_1.png",
+   "gemini": "res://assets/gemini/merge/merge_garden_1.png",
+   "prompt_id": "MS-garden-1",
+   "notes": "Makeover preview Garden Corner stage 1: Potting Bench.",
+   "meta": {
+    "stage": 1,
+    "label": "Potting Bench",
+    "prefix": "garden"
+   }
+  },
+  "merge_garden_2": {
+   "id": "merge_garden_2",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_garden_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_garden_2.png",
+   "gemini": "res://assets/gemini/merge/merge_garden_2.png",
+   "prompt_id": "MS-garden-2",
+   "notes": "Makeover preview Garden Corner stage 2: Green Arch.",
+   "meta": {
+    "stage": 2,
+    "label": "Green Arch",
+    "prefix": "garden"
+   }
+  },
+  "merge_garden_3": {
+   "id": "merge_garden_3",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_garden_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_garden_3.png",
+   "gemini": "res://assets/gemini/merge/merge_garden_3.png",
+   "prompt_id": "MS-garden-3",
+   "notes": "Makeover preview Garden Corner stage 3: Garden Corner.",
+   "meta": {
+    "stage": 3,
+    "label": "Garden Corner",
+    "prefix": "garden"
+   }
+  },
+  "merge_home_0": {
+   "id": "merge_home_0",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_home_0.png",
+   "placeholder": "res://assets/placeholders/merge/merge_home_0.png",
+   "gemini": "res://assets/gemini/merge/merge_home_0.png",
+   "prompt_id": "MS-home-0",
+   "notes": "Makeover preview Forever Home stage 0: Empty Living Room.",
+   "meta": {
+    "stage": 0,
+    "label": "Empty Living Room",
+    "prefix": "home"
+   }
+  },
+  "merge_home_1": {
+   "id": "merge_home_1",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_home_1.png",
+   "placeholder": "res://assets/placeholders/merge/merge_home_1.png",
+   "gemini": "res://assets/gemini/merge/merge_home_1.png",
+   "prompt_id": "MS-home-1",
+   "notes": "Makeover preview Forever Home stage 1: First Cushion.",
+   "meta": {
+    "stage": 1,
+    "label": "First Cushion",
+    "prefix": "home"
+   }
+  },
+  "merge_home_2": {
+   "id": "merge_home_2",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "placeholder",
+   "active": "res://assets/placeholders/merge/merge_home_2.png",
+   "placeholder": "res://assets/placeholders/merge/merge_home_2.png",
+   "gemini": "res://assets/gemini/merge/merge_home_2.png",
+   "prompt_id": "MS-home-2",
+   "notes": "Makeover preview Forever Home stage 2: Lamp & Leaves.",
+   "meta": {
+    "stage": 2,
+    "label": "Lamp & Leaves",
+    "prefix": "home"
+   }
+  },
+  "merge_home_3": {
+   "id": "merge_home_3",
+   "kind": "merge_stage",
+   "size": [
+    960,
+    460
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/merge/merge_home_3.png",
+   "placeholder": "res://assets/placeholders/merge/merge_home_3.png",
+   "gemini": "res://assets/gemini/merge/merge_home_3.png",
+   "prompt_id": "MS-home-3",
+   "notes": "Makeover preview Forever Home stage 3: Forever Home.",
+   "meta": {
+    "stage": 3,
+    "label": "Forever Home",
+    "prefix": "home"
+   }
+  },
+  "story_ch0": {
+   "id": "story_ch0",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch0.png",
+   "placeholder": "res://assets/placeholders/story/story_ch0.png",
+   "gemini": "res://assets/gemini/story/story_ch0.png",
+   "prompt_id": "ST-0",
+   "notes": "Story illustration, chapter 1: The Back-Alley Trio. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 0,
+    "title": "The Back-Alley Trio",
+    "subtitle": "Three street cats, one cardboard box."
+   }
+  },
+  "story_ch1": {
+   "id": "story_ch1",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch1.png",
+   "placeholder": "res://assets/placeholders/story/story_ch1.png",
+   "gemini": "res://assets/gemini/story/story_ch1.png",
+   "prompt_id": "ST-1",
+   "notes": "Story illustration, chapter 2: A Window Full of Warmth. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 1,
+    "title": "A Window Full of Warmth",
+    "subtitle": "A golden light and a kind pair of hands."
+   }
+  },
+  "story_ch2": {
+   "id": "story_ch2",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch2.png",
+   "placeholder": "res://assets/placeholders/story/story_ch2.png",
+   "gemini": "res://assets/gemini/story/story_ch2.png",
+   "prompt_id": "ST-2",
+   "notes": "Story illustration, chapter 3: The Kitchen Heist. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 2,
+    "title": "The Kitchen Heist",
+    "subtitle": "Flash meets a cereal box. Chaos follows."
+   }
+  },
+  "story_ch3": {
+   "id": "story_ch3",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch3.png",
+   "placeholder": "res://assets/placeholders/story/story_ch3.png",
+   "gemini": "res://assets/gemini/story/story_ch3.png",
+   "prompt_id": "ST-3",
+   "notes": "Story illustration, chapter 4: Bedroom Whiskers. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 3,
+    "title": "Bedroom Whiskers",
+    "subtitle": "Yoongi tries every cushion in the house."
+   }
+  },
+  "story_ch4": {
+   "id": "story_ch4",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch4.png",
+   "placeholder": "res://assets/placeholders/story/story_ch4.png",
+   "gemini": "res://assets/gemini/story/story_ch4.png",
+   "prompt_id": "ST-4",
+   "notes": "Story illustration, chapter 5: Rain on the Roof. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 4,
+    "title": "Rain on the Roof",
+    "subtitle": "A storm, a storeroom and three dry blankets."
+   }
+  },
+  "story_ch5": {
+   "id": "story_ch5",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch5.png",
+   "placeholder": "res://assets/placeholders/story/story_ch5.png",
+   "gemini": "res://assets/gemini/story/story_ch5.png",
+   "prompt_id": "ST-5",
+   "notes": "Story illustration, chapter 6: Café Crumbs. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 5,
+    "title": "Café Crumbs",
+    "subtitle": "The trio becomes the talk of the café."
+   }
+  },
+  "story_ch6": {
+   "id": "story_ch6",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch6.png",
+   "placeholder": "res://assets/placeholders/story/story_ch6.png",
+   "gemini": "res://assets/gemini/story/story_ch6.png",
+   "prompt_id": "ST-6",
+   "notes": "Story illustration, chapter 7: The Little Garden. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 6,
+    "title": "The Little Garden",
+    "subtitle": "Muddy paws, new sprouts, fresh starts."
+   }
+  },
+  "story_ch7": {
+   "id": "story_ch7",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch7.png",
+   "placeholder": "res://assets/placeholders/story/story_ch7.png",
+   "gemini": "res://assets/gemini/story/story_ch7.png",
+   "prompt_id": "ST-7",
+   "notes": "Story illustration, chapter 8: A Door Left Open. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 7,
+    "title": "A Door Left Open",
+    "subtitle": "Nobody says stay. Nobody leaves."
+   }
+  },
+  "story_ch8": {
+   "id": "story_ch8",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch8.png",
+   "placeholder": "res://assets/placeholders/story/story_ch8.png",
+   "gemini": "res://assets/gemini/story/story_ch8.png",
+   "prompt_id": "ST-8",
+   "notes": "Story illustration, chapter 9: The Night Before Home. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 8,
+    "title": "The Night Before Home",
+    "subtitle": "One last mess before the big day."
+   }
+  },
+  "story_ch9": {
+   "id": "story_ch9",
+   "kind": "story_art",
+   "size": [
+    960,
+    540
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_ch9.png",
+   "placeholder": "res://assets/placeholders/story/story_ch9.png",
+   "gemini": "res://assets/gemini/story/story_ch9.png",
+   "prompt_id": "ST-9",
+   "notes": "Story illustration, chapter 10: Forever Home. Hi-bit pixel art, 16:9.",
+   "meta": {
+    "chapter": 9,
+    "title": "Forever Home",
+    "subtitle": "Three bowls, three beds, one family."
+   }
+  },
+  "story_cover": {
+   "id": "story_cover",
+   "kind": "story_art",
+   "size": [
+    1200,
+    600
+   ],
+   "key_art": false,
+   "status": "gemini",
+   "active": "res://assets/gemini/story/story_cover.png",
+   "placeholder": "res://assets/placeholders/story/story_cover.png",
+   "gemini": "res://assets/gemini/story/story_cover.png",
+   "prompt_id": "ST-cover",
+   "notes": "Story Book title art: 'The Adventures of a Street Cat' with the three cats.",
+   "meta": {
+    "cover": true,
+    "title": "The Adventures of a Street Cat"
+   }
   }
- }
+ },
+ "story_title": "The Adventures of a Street Cat"
 }

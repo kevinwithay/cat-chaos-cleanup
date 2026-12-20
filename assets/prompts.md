@@ -1,12 +1,13 @@
 # Cat Chaos Cleanup — Gemini prompts + outputs
 
-_Updated 20 Dec 2026 (Milestone 0). Style: **hi-bit 16-bit pixel art** (see `docs/design/STYLE_GUIDE.md`)._
+_Updated 20 Dec 2026 (v0.2.0-m0: The Adventures of a Street Cat). Style: **hi-bit 16-bit pixel art** (see `docs/design/STYLE_GUIDE.md`)._
 
 ## TL;DR status
 
-- **Generated with Gemini in Kevyn’s Chrome (gemini.google.com) and live in the build:** 3 cat hero sprites, logo wordmark, hero living-room background, celebration illustration (6 key art pieces) + 3 derived reveal pictures composed from the cats (9 active Gemini assets total).
-- **Why the API fallback happened first:** direct Gemini API image calls returned quota errors in this environment (Google free-tier 0/day, OpenCode API balance empty). Kevyn pointed us at Gemini in Chrome; every image below was generated there, downloaded from Gemini and processed by `tools/process_gemini.py` into the exact manifest sizes. Please approve or request changes before any cat pose/design is regenerated.
-- **Remaining assets:** the other 198 entries are hand-built hi-bit pixel placeholders (same relative path + exact manifest size). Their prompt templates + per-asset ids are below and in `docs/design/ASSET_MANIFEST.md`. Drop final PNGs into `assets/gemini/...` and run `python3 tools/apply_assets.py` — no game code changes.
+- **Generated with Gemini in Kevyn's Chrome (gemini.google.com, default signed-in profile) and live in the build: 223 of 239 manifest assets** — the 3 locked cat hero sprites, logo wordmark, menu hero room, celebration illustration, 3 derived reveal pictures, **9 Tidy room backgrounds, 140 item/tile icons (128 Tidy + 12 Shelf), 6 sand blocks, 9 Merge items, 6 Clean Swipe objects, 5 final Merge makeovers, 2 new reveals (gem, cake), 26 of 27 UI icons, and 11 story illustrations (cover + 10 chapters)**.
+- **How the v0.2.0 pass ran:** `tools/gemini_run.py` drove the signed-in Gemini web chat through the local `browse` relay (prompt → wait for generated image → capture the PNG from the page into base64). Story illustrations were generated in a chat where the 3 approved cat PNGs were uploaded as references, so Kairi, Flash and Yoongi stay on-model. `tools/process_art_v2.py` then cropped/chroma-keyed, 32-colour quantised and pixel-grid down/upscaled every image to its manifest target size; `tools/apply_assets.py` flipped the active paths.
+- **Why the API fallback is not used:** direct Gemini API image calls returned quota errors in this environment; the web app through Kevyn's Chrome is the working path.
+- **Still on intentional hi-bit pixel vector fallbacks (16 entries):** 15 earlier Merge makeover stage previews (`merge_*_0`, `_1`, `_2`) and `ui_mode_shelf` (Gemini's thin pink books broke under chroma key; the vector shelf icon is clean and complete). Prompts for all entries remain below.
 
 ## Part 1 — Prompts used + outputs delivered
 
@@ -236,3 +237,24 @@ All 26 icons currently use crisp 64px-raster pixel fallbacks upscaled 2× (same 
 ## Part 7 — Future cat poses (only after approving P01–P03; never redesign the locked cats)
 
 Use the approved hero PNG as a reference image and change only the pose/expression: sitting, knocking an item off a table (Flash), sleeping curled up (Yoongi), guilty wide-eyed “who me?” (Flash), celebrating with paws up (Kairi). Keep coat, eyes, collar and tag identical.
+
+
+## Part 8 — v0.2.0 art pass batch prompts
+
+The full job lists and processing live in code:
+
+- `tools/gemini_run.py` runs a JSON list of `{name, prompt}` jobs through `browse execute`/`browse fill` and saves `<name>.b64` PNGs in the browse temp root.
+- `tools/process_art_v2.py` decodes those, applies the sheet layouts, chroma key and pixel-grid quantisation, and writes the final manifest PNGs under `assets/gemini/`.
+
+Batch prompt summary (all appended the same 16-bit global style block from Part 2):
+
+- **Tidy items** — 8 square 4×4 sheets (16 icons each, 128 items) on solid flat bright magenta `#FF00FF`, icons centred per cell, 3/4 view, no labels. → `items_01..08`.
+- **Shelf Sort tiles** — one 4:3 4×3 sheet of 12 rounded pastel match-3 tiles (cupcake, donut, cookie, macaron, four books, lipstick, perfume, compact, nail polish). → `shelf_01`.
+- **Merge items** — one square 3×3 sheet (tea light, table lamp, floor lamp, sprout, fern, monstera, pillow, cushion, armchair). → `merge_items_01`.
+- **Sand block tiles** — one 3:2 3×2 sheet of six rounded textured sand tiles (coral, sky, mint, butter, lilac, tangerine). → `sand_01`.
+- **UI icons** — two sheets on magenta (16 in 4×4 + 11 in 4×3). 26 became crisp icons; `ui_mode_shelf` remains on the vector fallback.
+- **Room backgrounds** — 9 individual 4:3 generations using the Part 3 room descriptions, with the prompt phrase "clear open floor and open table/counter space in the centre where game items will be placed later"; outer dark frames trimmed in processing. → `room_*_raw`.
+- **Clean Swipe objects** — 6 individual square magenta-background objects (helmet, bubble bath, bike, rain boots, window, sink). → `art_clean_*`.
+- **Merge final makeovers** — 5 individual 2:1 images for `merge_*_3` (finished studio, kitchen, bedroom, garden, forever home). → `art_merge_*_3`.
+- **Story illustrations** — 11 images generated in one chat with the 3 approved cat sprites uploaded (2 copies each): `story_cover` (2:1) + `story_ch0..ch9` (16:9), each prompt naming Kairi, Flash and Yoongi by design and describing that chapter's scene. → `art_story_*`.
+- **Sand reveals** — 2 individual square images (pastel sparkle gem on mint-sky dithered backdrop; strawberry layer cake on blush dithered backdrop). → `art_reveal_gem`, `art_reveal_cake`.

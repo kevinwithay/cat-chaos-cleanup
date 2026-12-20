@@ -74,9 +74,9 @@ def write_markdown(man):
     for e in entries.values():
         counts[e["kind"]] = counts.get(e["kind"], 0) + 1
     gem_active = sum(1 for e in entries.values() if str(e.get("active", "")).startswith("res://assets/gemini/"))
-    lines = ["# Asset Manifest — Milestone 0", "",
-             f"Generated {man['generated_at']} by `tools/build_data.py` / `tools/apply_assets.py`. Machine-readable copy: `assets/asset_manifest.json` (the game reads `active` from it).", "",
-             f"**Gemini status:** {gem_active} of {len(entries)} assets are now served from `assets/gemini/` (hi-bit pixel art generated with Gemini in Chrome, processed to the manifest size). The remaining entries are hand-built hi-bit pixel placeholders with matching filenames/sizes and ready prompts in `assets/prompts.md`.", "",
+    lines = ["# Asset Manifest — v0.2.0-m0 (The Adventures of a Street Cat)", "",
+             f"Generated {man['generated_at']} by `tools/build_campaign.py` / `tools/build_story.py` / `tools/apply_assets.py`. Machine-readable copy: `assets/asset_manifest.json` (the game reads `active` from it).", "",
+             f"**Gemini status:** {gem_active} of {len(entries)} assets are served from `assets/gemini/` (hi-bit pixel art generated with Gemini in Chrome, processed to the manifest size). The remaining {len(entries) - gem_active} entries are intentional hi-bit pixel vector fallbacks (15 earlier Merge makeover stage previews + `ui_mode_shelf`).", "",
              "## How to swap in more Gemini art", "",
              "1. Generate each remaining image with its prompt id from `assets/prompts.md` (contact sheet approval first for any new cat poses/designs).",
              "2. Crop/resize/clean to the `size` below and save as PNG at the `assets/gemini/...` path (same relative path as the placeholder).",

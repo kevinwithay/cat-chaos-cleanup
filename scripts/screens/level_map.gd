@@ -1,14 +1,16 @@
 extends Control
-## Level map: Daily Tidy card + scrollable house path of 7 pixel room cards (21 levels).
+## House map: Daily Tidy card + scrollable story chapters (10 chapters x 10 level nodes, 100 levels).
 
 signal back_requested
 signal start_level_requested(level_id: String)
 signal start_daily_requested
+signal story_requested
 
 const TOP := Color("#FFE3BD")
 const BOTTOM := Color("#B79BFF")
-const CARD_H := 560.0
+const CARD_H := 660.0
 const CARD_GAP := 22.0
+const NODE_SCALE := 0.8
 
 var _scroll: ScrollContainer
 var _scroll_target := 0
@@ -32,32 +34,36 @@ func _build_header() -> void:
 	back.position = Vector2(32, 46)
 	back.pressed.connect(func(): back_requested.emit())
 	add_child(back)
-	var title := UI.label("Nora's Cozy House", 46, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	title.position = Vector2(164, 42)
-	title.size = Vector2(640, 62)
+	var title := UI.label("Nora's Cozy House", 44, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	title.position = Vector2(160, 42)
+	title.size = Vector2(540, 60)
 	title.clip_text = true
 	add_child(title)
-	var sub := UI.label("Tidy one room at a time", 28, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	sub.position = Vector2(166, 102)
-	sub.size = Vector2(600, 40)
+	var sub := UI.label("100 puzzles · 10 story beats", 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	sub.position = Vector2(162, 102)
+	sub.size = Vector2(520, 40)
 	sub.modulate = Color(1, 1, 1, 0.8)
 	add_child(sub)
+	var story_btn := UI.icon_button("ui_story", UI.BUTTER, 104, 0.62)
+	story_btn.position = Vector2(710, 50)
+	story_btn.pressed.connect(func(): story_requested.emit())
+	add_child(story_btn)
 	var pill := UI.card(UI.CREAM)
-	pill.position = Vector2(824, 46)
-	pill.size = Vector2(220, 106)
+	pill.position = Vector2(828, 46)
+	pill.size = Vector2(216, 106)
 	add_child(pill)
-	var star := UI.icon_rect("ui_star", 62)
-	star.position = Vector2(838, 68)
-	star.size = Vector2(62, 62)
+	var star := UI.icon_rect("ui_star", 58)
+	star.position = Vector2(838, 70)
+	star.size = Vector2(58, 58)
 	star.z_index = 2
 	add_child(star)
-	var lbl := UI.label("%d/%d" % [Game.total_stars(), Game.max_stars()], 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	lbl.position = Vector2(906, 56)
-	lbl.size = Vector2(128, 48)
+	var lbl := UI.label("%d/%d" % [Game.total_stars(), Game.max_stars()], 34, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	lbl.position = Vector2(900, 58)
+	lbl.size = Vector2(138, 46)
 	lbl.z_index = 2
 	add_child(lbl)
 	var sub2 := UI.label("stars", 24, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	sub2.position = Vector2(908, 102)
+	sub2.position = Vector2(902, 102)
 	sub2.size = Vector2(120, 32)
 	sub2.z_index = 2
 	add_child(sub2)
@@ -96,10 +102,10 @@ func _build_daily_card() -> void:
 	if done:
 		sub_txt = "Done today!  ·  %d-day streak  ·  best %d" % [streak, best]
 	elif streak > 0:
-		sub_txt = "%d things  ·  %d-day streak  ·  best %d" % [count, streak, best]
+		sub_txt = "%d things · 50s clock · %d-day streak" % [count, streak]
 	else:
-		sub_txt = "%d things  ·  Finish it to start a streak" % count
-	var sub := UI.label(sub_txt, 27, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+		sub_txt = "%d things · 50s clock · finish it to start a streak" % count
+	var sub := UI.label(sub_txt, 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
 	sub.position = Vector2(172, 242)
 	sub.size = Vector2(660, 40)
 	sub.modulate = Color(1, 1, 1, 0.84)
@@ -117,7 +123,6 @@ func _build_list() -> void:
 	_scroll.size = Vector2(UI.W, 1560.0 + UI.v_extra())
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
 	_scroll.follow_focus = false
 	add_child(_scroll)
 	var list := VBoxContainer.new()
@@ -138,13 +143,12 @@ func _build_list() -> void:
 		for lid in ids:
 			if lid == current_id:
 				current_chapter = ci
-		var card := _build_chapter_card(ch, ids)
-		list.add_child(card)
+		list.add_child(_build_chapter_card(ch, ids))
 	var bottom_spacer := Control.new()
 	bottom_spacer.custom_minimum_size = Vector2(UI.W, 150)
 	bottom_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	list.add_child(bottom_spacer)
-	_scroll_target = int(max(0.0, float(current_chapter) * (CARD_H + CARD_GAP) - 12.0))
+	_scroll_target = int(max(0.0, float(current_chapter) * (CARD_H + CARD_GAP) - 10.0))
 	call_deferred("_apply_scroll")
 
 func _apply_scroll() -> void:
@@ -174,41 +178,50 @@ func _build_chapter_card(ch: Dictionary, ids: Array) -> Control:
 	panel.size = Vector2(w, CARD_H)
 	card.add_child(panel)
 
-	var centers: Array[Vector2] = [Vector2(260, 286), Vector2(540, 332), Vector2(820, 286)]
+	# snake path: row 1 left->right, row 2 right->left, so the dotted trail never jumps across the card
+	var pts: Array[Vector2] = []
+	for i in 10:
+		var x := (i * 180 + 120) if i < 5 else ((9 - i) * 180 + 120)
+		pts.append(Vector2(x0 + x, 270.0 if i < 5 else 492.0))
 	var painter := _PathPainter.new()
-	painter.position = Vector2(x0, 0)
-	painter.size = Vector2(w, CARD_H)
-	painter.points = centers
-	painter.accent = accent
+	painter.position = Vector2.ZERO
+	painter.size = Vector2(UI.W, CARD_H)
+	painter.points = pts
+	painter.skip_from = 4
+	painter.z_index = 0
 	painter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(painter)
 
-	# chapter icon + title + subtitle + star tally
-	var icon := UI.icon_rect(str(ch.get("icon", "ui_mode_tidy")), 74)
-	icon.position = Vector2(x0 + 26, 20)
-	icon.size = Vector2(74, 74)
+	# chapter header
+	var icon := UI.icon_rect(str(ch.get("icon", "ui_mode_tidy")), 68)
+	icon.position = Vector2(x0 + 24, 18)
+	icon.size = Vector2(68, 68)
 	card.add_child(icon)
-	var name_lbl := UI.label(str(ch["name"]), 40, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	name_lbl.position = Vector2(x0 + 108, 14)
-	name_lbl.size = Vector2(560, 52)
+	var ch_num := UI.label("BEAT %d" % int(ch.get("index", 1)), 22, accent, 700, "Press", HORIZONTAL_ALIGNMENT_LEFT, false)
+	ch_num.position = Vector2(x0 + 104, 12)
+	ch_num.size = Vector2(260, 30)
+	card.add_child(ch_num)
+	var name_lbl := UI.label(str(ch["name"]), 38, UI.INK, 700, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	name_lbl.position = Vector2(x0 + 102, 36)
+	name_lbl.size = Vector2(700, 50)
 	name_lbl.clip_text = true
 	card.add_child(name_lbl)
-	var sub_lbl := UI.label(str(ch.get("subtitle", "")), 26, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
-	sub_lbl.position = Vector2(x0 + 110, 64)
-	sub_lbl.size = Vector2(600, 36)
+	var sub_lbl := UI.label(str(ch.get("subtitle", "")), 24, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_LEFT, false)
+	sub_lbl.position = Vector2(x0 + 104, 84)
+	sub_lbl.size = Vector2(700, 34)
 	sub_lbl.modulate = Color(1, 1, 1, 0.78)
 	sub_lbl.clip_text = true
 	card.add_child(sub_lbl)
 	var ch_stars := 0
 	for lid in ids:
 		ch_stars += Game.stars_for(str(lid))
-	var tally := UI.label("%d / %d stars" % [ch_stars, ids.size() * 3], 28, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_RIGHT, false)
-	tally.position = Vector2(x0 + w - 250, 26)
-	tally.size = Vector2(224, 40)
+	var tally := UI.label("%d / %d ★" % [ch_stars, ids.size() * 3], 27, UI.DUSTY, 600, "Pixel", HORIZONTAL_ALIGNMENT_RIGHT, false)
+	tally.position = Vector2(x0 + w - 220, 22)
+	tally.size = Vector2(196, 40)
 	card.add_child(tally)
 
 	var current_id := Game.current_level_id()
-	for i in mini(3, ids.size()):
+	for i in mini(10, ids.size()):
 		var lid := str(ids[i])
 		var lv := Game.get_level(lid)
 		var unlocked := Game.is_unlocked(lid)
@@ -221,20 +234,16 @@ func _build_chapter_card(ch: Dictionary, ids: Array) -> Control:
 		node.color = base
 		node.stars = Game.stars_for(lid)
 		node.state = "locked" if not unlocked else ("done" if done else "current")
-		node.position = Vector2(x0 + centers[i].x - 95.0, centers[i].y - 95.0)
+		node.scale = Vector2(NODE_SCALE, NODE_SCALE)
+		node.position = Vector2(pts[i].x - 95.0, pts[i].y - 95.0)
 		node.z_index = 3
 		card.add_child(node)
-		var c_local := Vector2(x0, 0) + centers[i]
 		node.node_pressed.connect(_on_node_pressed)
-		var t_lbl := UI.label(str(lv.get("title", "")), 25, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, true)
-		t_lbl.position = Vector2(c_local.x - 128.0, centers[i].y + 94.0)
-		t_lbl.size = Vector2(256, 58)
+		var t_lbl := UI.label(str(lv.get("title", "")), 16, UI.INK, 600, "Pixel", HORIZONTAL_ALIGNMENT_CENTER, false)
+		t_lbl.position = Vector2(pts[i].x - 106.0, pts[i].y + 82.0)
+		t_lbl.size = Vector2(212, 34)
+		t_lbl.z_index = 4
 		card.add_child(t_lbl)
-		if node.state == "current":
-			var tag := UI.label("PLAY", 24, Color("#7A3E00"), 700, "Press", HORIZONTAL_ALIGNMENT_CENTER, false)
-			tag.position = Vector2(c_local.x - 80.0, centers[i].y - 148.0)
-			tag.size = Vector2(160, 34)
-			card.add_child(tag)
 	return card
 
 func _mode_icon(mode: String) -> String:
@@ -262,21 +271,17 @@ func _on_node_pressed(node: LevelNode) -> void:
 
 class _PathPainter extends Control:
 	var points: Array[Vector2] = []
-	var accent := Color("#FFD45C")
+	var skip_from := -1
 	func _draw() -> void:
 		for i in range(points.size() - 1):
+			if i == skip_from:
+				continue
 			var a: Vector2 = points[i]
 			var b: Vector2 = points[i + 1]
-			# pixel dotted path following a gentle bowed curve
-			var mid := (a + b) * 0.5 + Vector2(0, 26)
-			var steps := 16
-			var prev := a
-			for s in range(1, steps + 1):
-				var t := float(s) / float(steps)
-				var q := a.lerp(mid, t).lerp(mid.lerp(b, t), t)
-				if s % 2 == 0:
-					var c := UI.INK if i == 0 else UI.INK
-					var al := 0.34
-					draw_rect(Rect2(q - Vector2(6, 6), Vector2(12, 12)), Color(c.r, c.g, c.b, al))
-					draw_rect(Rect2(q - Vector2(3, 3), Vector2(6, 6)), Color(1, 1, 1, 0.28))
-				prev = q
+			var dir := (b - a).normalized()
+			var perp := Vector2(-dir.y, dir.x) * 5.0
+			var steps := 8
+			for s in range(1, steps):
+				var q := a.lerp(b, float(s) / float(steps)) + perp * sin(float(s) / float(steps) * PI)
+				draw_rect(Rect2(q - Vector2(5, 5), Vector2(10, 10)), Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.30))
+				draw_rect(Rect2(q - Vector2(2, 2), Vector2(4, 4)), Color(1, 1, 1, 0.25))
