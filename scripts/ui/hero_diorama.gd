@@ -20,6 +20,8 @@ var _drag_pitch := 0.0
 var _last_pos := Vector2.ZERO
 var _spinners: Array = []
 var _yarn: Node3D
+var _render_accum := 0.0
+const RENDER_INTERVAL := 1.0 / 30.0
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(VIEW_SIZE)
@@ -33,8 +35,10 @@ func _ready() -> void:
 	_sv.size = VIEW_SIZE
 	_sv.own_world_3d = true
 	_sv.transparent_bg = false
-	_sv.msaa_3d = Viewport.MSAA_2X
-	_sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_sv.msaa_3d = Viewport.MSAA_DISABLED
+	# The diorama only sways slowly, so render it at 30 fps instead of every frame. Saves half
+	# the GPU cost on phones while the 2D UI still runs at full refresh rate.
+	_sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_sv.handle_input_locally = false
 	add_child(_sv)
 	_build_scene()
@@ -126,8 +130,8 @@ func _build_yarn() -> void:
 	var sphere := SphereMesh.new()
 	sphere.radius = 26.5
 	sphere.height = 53.0
-	sphere.radial_segments = 36
-	sphere.rings = 18
+	sphere.radial_segments = 24
+	sphere.rings = 12
 	var sh := Shader.new()
 	sh.code = """
 shader_type spatial;
@@ -168,8 +172,8 @@ void fragment() {
 		var rr := lerpf(7.2, 3.4, float(i) / float(points.size() - 1))
 		bead.radius = rr
 		bead.height = rr * 2.0
-		bead.radial_segments = 12
-		bead.rings = 6
+		bead.radial_segments = 8
+		bead.rings = 4
 		var b := MeshInstance3D.new()
 		b.mesh = bead
 		b.material_override = strand_mat
@@ -304,3 +308,8 @@ func _process(delta: float) -> void:
 	if _yarn != null and is_instance_valid(_yarn):
 		_yarn.rotation.y = _t * 0.45
 		_yarn.position.y = -236.0 + sin(_t * 1.05) * 4.0
+	if _sv != null:
+		_render_accum += delta
+		if _render_accum >= RENDER_INTERVAL:
+			_render_accum = fmod(_render_accum, RENDER_INTERVAL)
+			_sv.render_target_update_mode = SubViewport.UPDATE_ONCE

@@ -18,7 +18,6 @@ func _ready() -> void:
 	size = Vector2(UI.W, UI.H)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	UI.attach_atmosphere(self, TOP, BOTTOM, UI.CORAL, "stars", 1.0)
-	queue_redraw()
 	Audio.play("purr", 1.0, -8.0)
 
 	var logo := TextureRect.new()
@@ -88,9 +87,6 @@ func _ready() -> void:
 	tw.tween_property(logo, "modulate", Color(1, 1, 1, 1), 0.35)
 	UI.bob(logo, 8.0, 3.2, 0.3)
 	UI.wiggle(logo, 0.012, 5.0)
-
-func _draw() -> void:
-	UI.draw_pixel_backdrop(self, TOP, BOTTOM, UI.CORAL)
 
 func _draw_bar() -> void:
 	if _bar == null:

@@ -242,8 +242,9 @@ func _pop_block(node: TextureRect, color_idx: int) -> void:
 	if node == null:
 		return
 	var center := node.position + node.size * 0.5
-	UI.burst(center, Color(SAND_COLORS[clampi(color_idx, 0, SAND_COLORS.size() - 1)]), 9, "circle", 0.85)
-	UI.burst(center, Color(SAND_COLORS[clampi(color_idx, 0, SAND_COLORS.size() - 1)]).lerp(UI.VANILLA, 0.4), 5, "sparkle", 0.7)
+	var fx_at := fx_pos(center)
+	UI.burst(fx_at, Color(SAND_COLORS[clampi(color_idx, 0, SAND_COLORS.size() - 1)]), 9, "circle", 0.85)
+	UI.burst(fx_at, Color(SAND_COLORS[clampi(color_idx, 0, SAND_COLORS.size() - 1)]).lerp(UI.VANILLA, 0.4), 5, "sparkle", 0.7)
 	var tw := node.create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(node, "scale", Vector2(0.1, 0.1), 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)

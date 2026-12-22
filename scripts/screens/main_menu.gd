@@ -16,7 +16,6 @@ func _ready() -> void:
 	size = Vector2(UI.W, UI.H)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	UI.attach_atmosphere(self, TOP, BOTTOM, UI.CORAL, "paws", 1.0)
-	queue_redraw()
 
 	# floating logo with a soft idle sway
 	var logo := TextureRect.new()
@@ -219,6 +218,3 @@ func _ready() -> void:
 	UI.fade_in(foot, 0.62, 0.4)
 	if upd_btn_ref != null:
 		UI.pop_in(upd_btn_ref, 0.4, 0.9, 0.4)
-
-func _draw() -> void:
-	UI.draw_pixel_backdrop(self, TOP, BOTTOM, UI.CORAL)

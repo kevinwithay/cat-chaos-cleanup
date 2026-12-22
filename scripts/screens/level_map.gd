@@ -20,15 +20,11 @@ func _ready() -> void:
 	size = Vector2(UI.W, UI.H)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	UI.attach_atmosphere(self, TOP, BOTTOM, UI.CORAL, "sparkles", 1.0)
-	queue_redraw()
 	_build_header()
 	_build_daily_card()
 	_build_list()
 	UI.fit_safe(self)
 	UI.fade_in(_scroll, 0.08, 0.35)
-
-func _draw() -> void:
-	UI.draw_pixel_backdrop(self, TOP, BOTTOM, UI.CORAL)
 
 func _build_header() -> void:
 	var back := UI.icon_button("ui_back", UI.PEACH, 112, 0.56)
@@ -126,7 +122,7 @@ func _build_daily_card() -> void:
 func _build_list() -> void:
 	_scroll = ScrollContainer.new()
 	_scroll.position = Vector2(0, 356)
-	_scroll.size = Vector2(UI.W, 1560.0 + UI.v_extra())
+	_scroll.size = Vector2(UI.W, maxf(1080.0, float(UI.H) - 356.0 - UI.safe_top - UI.safe_bottom))
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_scroll.follow_focus = false

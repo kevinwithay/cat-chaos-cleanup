@@ -221,7 +221,7 @@ func _on_item_gui(event: InputEvent, node: TextureRect) -> void:
 		if _drag_item != null:
 			return
 		_drag_item = node
-		var mouse := get_global_mouse_position()
+		var mouse := get_local_mouse_position()
 		var center: Vector2 = node.position + node.size * 0.5
 		# lift the item slightly above the fingertip
 		_drag_offset = center - mouse - Vector2(0, 26)
@@ -241,11 +241,11 @@ func _input(event: InputEvent) -> void:
 		_drag_item = null
 		return
 	if event is InputEventMouseMotion:
-		var mouse := get_global_mouse_position()
+		var mouse := get_local_mouse_position()
 		_drag_item.position = mouse + _drag_offset - _drag_item.size * 0.5
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-		var pos := get_global_mouse_position()
+		var pos := get_local_mouse_position()
 		_end_drag(pos)
 		get_viewport().set_input_as_handled()
 
@@ -332,8 +332,9 @@ func _on_place_landed(node: TextureRect, zid: String, s: float) -> void:
 		return
 	var card: TidyZoneCard = _zone_cards[zid]
 	var center: Vector2 = node.position + node.size * 0.5
-	UI.burst(center, card.zone_color.lerp(UI.VANILLA, 0.35), 10, "sparkle", 0.8)
-	UI.burst(center, UI.VANILLA, 5, "circle", 0.6)
+	var fx_at := fx_pos(center)
+	UI.burst(fx_at, card.zone_color.lerp(UI.VANILLA, 0.35), 10, "sparkle", 0.8)
+	UI.burst(fx_at, UI.VANILLA, 5, "circle", 0.6)
 	Audio.play("pop", 1.0 + min(float(_placed_total), 12.0) * 0.02, -4.0)
 	UI.haptic(12)
 	if _placed_total >= _total and not _finishing and not completed_flag:

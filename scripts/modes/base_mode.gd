@@ -43,7 +43,10 @@ var _done_par_time := 0
 var _capture_running := false
 
 func _ready() -> void:
-	position = Vector2.ZERO
+	# Keep the whole gameplay tree in one coordinate space and offset the root below the camera
+	# cutout/status bar. Nodes spawned or re-tweened later (gravity, swaps, undo, reshuffles) use
+	# local coordinates, so they stay pixel-perfect aligned on notched/tall phones.
+	position = Vector2(0, UI.safe_top)
 	size = Vector2(UI.W, UI.H)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_mode_setup()
@@ -53,15 +56,21 @@ func _ready() -> void:
 	if time_limit <= 0:
 		time_limit = 60
 	_ba_rect = _get_ba_rect()
-	UI.attach_atmosphere(self, bg_top, bg_bottom, bg_accent, "sparkles", 0.85)
+	var atmosphere := UI.attach_atmosphere(self, bg_top, bg_bottom, bg_accent, "sparkles", 0.85)
+	if atmosphere != null:
+		# The backdrop stays edge-to-edge, starting at the physical top of the screen.
+		atmosphere.position = Vector2(0, -UI.safe_top)
+		atmosphere.size = Vector2(UI.W, UI.H)
 	_build_hud()
 	build_mode()
 	_refresh_progress()
 	_refresh_undo()
-	queue_redraw()
-	UI.fit_safe(self)
 	_ba_rect.position.y += UI.safe_top
 	_queue_before_capture()
+
+## Convert a point in this mode's local space to screen/app-FX space (used by bursts and float text).
+func fx_pos(local_pos: Vector2) -> Vector2:
+	return global_position + local_pos
 
 # ---- virtuals -------------------------------------------------------------
 func _mode_setup() -> void:
@@ -81,10 +90,6 @@ func _undo() -> void:
 
 func _has_undo() -> bool:
 	return false
-
-# ---- drawing --------------------------------------------------------------
-func _draw() -> void:
-	UI.draw_pixel_backdrop(self, bg_top, bg_bottom, bg_accent)
 
 # ---- HUD ------------------------------------------------------------------
 func _build_hud() -> void:

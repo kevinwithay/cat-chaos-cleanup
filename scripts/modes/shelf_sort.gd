@@ -384,8 +384,9 @@ func _pop_node(node: TextureRect, type_idx: int, delay_scale: float = 1.0) -> vo
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var center := node.position + node.size * 0.5
 	var col := _type_color(type_idx)
-	UI.burst(center, col, 10, "sparkle", 0.9 * delay_scale)
-	UI.burst(center, col.lerp(UI.VANILLA, 0.45), 6, "circle", 0.7 * delay_scale)
+	var fx_at := fx_pos(center)
+	UI.burst(fx_at, col, 10, "sparkle", 0.9 * delay_scale)
+	UI.burst(fx_at, col.lerp(UI.VANILLA, 0.45), 6, "circle", 0.7 * delay_scale)
 	var tw := node.create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(node, "scale", Vector2(0.1, 0.1), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
@@ -410,7 +411,7 @@ func _resolve_board() -> void:
 		Audio.play("shelf_clear", 1.0 + 0.1 * float(chain - 1), -3.0)
 		UI.haptic(15)
 		if chain > 1:
-			UI.float_text(_cell_center(cols / 2, rows / 2) + Vector2(0, -40), "Combo x%d!" % chain, UI.GOLD, 52)
+			UI.float_text(fx_pos(_cell_center(cols / 2, rows / 2) + Vector2(0, -40)), "Combo x%d!" % chain, UI.GOLD, 52)
 		await get_tree().create_timer(0.18, true, false, true).timeout
 		_apply_gravity_animated()
 		await get_tree().create_timer(0.25, true, false, true).timeout

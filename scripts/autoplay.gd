@@ -478,6 +478,84 @@ func _run_smoke() -> void:
 	_check(is_equal_approx(test_lbl.position.y, 136.0) and is_equal_approx(test_dim.position.y, 0.0), "safe-area inset pushes content below camera notches but not full-screen dims")
 	UI.safe_top = keep_safe
 	test_root.free()
+	# ---- safe-area gameplay alignment: nodes created/tweened after _ready must stay on the grid
+	UI.safe_top = 132.0
+	app.start_level_by_id("sand_04")
+	await _wait(0.35)
+	var safe_sand = app.current_mode
+	_check(safe_sand != null and is_equal_approx(safe_sand.position.y, 132.0), "safe area: gameplay root offset below the camera cutout")
+	var sg := 0
+	while safe_sand != null and safe_sand._remaining > 43 and sg < 30:
+		sg += 1
+		if safe_sand._busy or safe_sand.completed_flag:
+			await _wait(0.05)
+			continue
+		var sgrp: Array = safe_sand._largest_group()
+		if sgrp.is_empty():
+			break
+		safe_sand._push_undo()
+		safe_sand._clear_group(sgrp)
+		await _wait_until(func(): return not safe_sand._busy or safe_sand.completed_flag, 3.0)
+	var sand_safe_ok := safe_sand != null
+	if safe_sand != null:
+		for r in safe_sand.rows:
+			for c in safe_sand.cols:
+				var sn = safe_sand._nodes[r][c]
+				if sn != null and is_instance_valid(sn) and sn.position.distance_to(safe_sand._block_pos(r, c)) > 0.6:
+					sand_safe_ok = false
+	_check(sand_safe_ok, "safe area: sand blocks stay aligned after clears + gravity")
+	app.start_level_by_id("shelf_05")
+	await _wait(0.35)
+	var safe_shelf = app.current_mode
+	var shg := 0
+	while safe_shelf != null and safe_shelf.cleared < 9 and shg < 20:
+		shg += 1
+		if safe_shelf._busy or safe_shelf.completed_flag:
+			await _wait(0.05)
+			continue
+		var smv: Array = safe_shelf._find_move()
+		if smv.is_empty():
+			break
+		safe_shelf._attempt_swap(smv[0], smv[1], false)
+		await _wait_until(func(): return not safe_shelf._busy or safe_shelf.completed_flag, 3.0)
+	var shelf_safe_ok := safe_shelf != null
+	if safe_shelf != null:
+		for r in safe_shelf.rows:
+			for c in safe_shelf.cols:
+				var sn2 = safe_shelf._nodes[r][c]
+				if sn2 != null and is_instance_valid(sn2) and sn2.position.distance_to(safe_shelf._cell_center(c, r) - sn2.size * 0.5) > 0.6:
+					shelf_safe_ok = false
+	_check(shelf_safe_ok, "safe area: shelf items stay aligned after swaps + gravity")
+	app.start_level_by_id("merge_studio_1")
+	await _wait(0.35)
+	var safe_merge = app.current_mode
+	if safe_merge != null:
+		safe_merge._on_box_pressed()
+		await _wait(0.25)
+	var merge_safe_ok := safe_merge != null
+	if safe_merge != null:
+		for k in safe_merge._nodes.keys():
+			var mn = safe_merge._nodes[k]
+			if mn != null and is_instance_valid(mn) and mn.position.distance_to(safe_merge._cell_center(int(k)) - mn.size * 0.5) > 0.6:
+				merge_safe_ok = false
+	_check(merge_safe_ok, "safe area: new merge items land on their cells")
+	app.start_level_by_id("tidy_kitchen_1")
+	await _wait(0.35)
+	var safe_tidy = app.current_mode
+	var tidy_safe_ok: bool = safe_tidy != null and safe_tidy._item_nodes.size() > 0
+	if tidy_safe_ok:
+		var ti = safe_tidy._item_nodes[0]
+		safe_tidy._bounce_home(ti)
+		await _wait(0.4)
+		var th: Dictionary = safe_tidy._home[ti]
+		tidy_safe_ok = ti.position.distance_to(Vector2(th["center"]) - ti.size * 0.5) < 0.8
+		var zid0 := str(safe_tidy._zone_cards.keys()[0])
+		var zcard = safe_tidy._zone_cards[zid0]
+		tidy_safe_ok = tidy_safe_ok and safe_tidy._zone_at(zcard.position + zcard.size * 0.5) == zid0
+	_check(tidy_safe_ok, "safe area: tidy drag targets and bounce-home use local coords")
+	UI.safe_top = keep_safe
+	app.show_menu()
+	await _wait(0.2)
 	# stacked overlays: a later overlay must rise above the previous overlay's child z-indexes
 	app.show_map()
 	await _wait(0.2)

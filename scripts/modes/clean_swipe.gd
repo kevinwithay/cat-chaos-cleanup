@@ -203,8 +203,9 @@ func _finish_cleaning() -> void:
 	Audio.play("sparkle", 1.0, -3.0)
 	# final rinse: pop the last few specks with bubbles
 	canvas.magic_clean(Vector2(STAGE_SIZE * 0.5, STAGE_SIZE * 0.5), 2000.0)
-	UI.burst(STAGE_POS + Vector2(450, 450), UI.GOLD, 28, "sparkle", 1.15)
-	UI.burst(STAGE_POS + Vector2(450, 450), UI.VANILLA, 18, "foam", 1.0)
+	var sparkle_at := fx_pos(STAGE_POS + Vector2(450, 450))
+	UI.burst(sparkle_at, UI.GOLD, 28, "sparkle", 1.15)
+	UI.burst(sparkle_at, UI.VANILLA, 18, "foam", 1.0)
 	UI.haptic(30)
 	_refresh_undo()
 	await get_tree().create_timer(0.42, true, false, true).timeout
