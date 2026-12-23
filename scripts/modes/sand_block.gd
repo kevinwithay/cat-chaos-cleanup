@@ -1,7 +1,8 @@
 class_name SandBlock
 extends BaseMode
 ## Sand Block: tap 3+ touching same-colour sand blocks to dig, gravity drops the rest,
-## clear the board to reveal the pixel surprise underneath. Deadlocks get a friendly magic sweep.
+## clear the board to reveal the pixel surprise underneath. When no group is left the sand
+## remixes in place; only the last few blocks that cannot make a 3 are swept away.
 
 const SAND_COLORS := ["#FF7A8A", "#7CC7FF", "#7FE3C0", "#FFD45C", "#B79BFF", "#FF9F5A"]
 const SAND_NAMES := ["Coral", "Sky", "Mint", "Butter", "Lilac", "Tangerine"]
@@ -20,6 +21,8 @@ var _remaining := 0
 var _cleared := 0
 var _undo_stack: Array = []
 var _busy := false
+var remixes := 0
+var swept := 0  # blocks cleared by the final sweep instead of the player
 var _rng := RandomNumberGenerator.new()
 
 func _mode_setup() -> void:
@@ -271,6 +274,12 @@ func _clear_group(cells: Array, _from_hint: bool = false) -> void:
 		_cover.queue_redraw()
 	Audio.play("sand_clear", 1.0 + min(0.5, float(count - 3) * 0.035), -3.0)
 	UI.haptic(15)
+	if count >= 5:
+		var mid := Vector2.ZERO
+		for cp2 in cells:
+			mid += _block_pos(cp2.y, cp2.x) + Vector2(cell, cell) * 0.5
+		var cheer := "Nice dig!" if count < 8 else ("Super dig!" if count < 12 else "WOW! %d at once!" % count)
+		UI.float_text(fx_pos(mid / float(count)), cheer, UI.GOLD if count >= 8 else UI.CREAM, 50 if count < 8 else 60)
 	_set_progress("Sand left %d / %d" % [max(0, _remaining), _total], float(_cleared) / float(max(1, _total)))
 	_refresh_undo()
 	await get_tree().create_timer(0.16, true, false, true).timeout
@@ -283,8 +292,9 @@ func _clear_group(cells: Array, _from_hint: bool = false) -> void:
 		finish_level()
 		return
 	if _largest_group().is_empty():
-		await _auto_sweep()
-		return
+		if not await _remix():
+			await _auto_sweep()
+			return
 	_busy = false
 	_refresh_undo()
 
@@ -312,8 +322,108 @@ func _apply_gravity_animated() -> void:
 	if _cover != null:
 		_cover.queue_redraw()
 
+## No group left: shuffle the remaining blocks among the cells they already fill (so the picture
+## stays as revealed), picking the mix with the most to dig. False when no 3 can ever be made.
+func _remix() -> bool:
+	var cells: Array[Vector2i] = []
+	var items: Array = []
+	var counts := {}
+	for r in rows:
+		for c in cols:
+			var v := int(grid[r][c])
+			if v >= 0:
+				cells.append(Vector2i(c, r))
+				items.append([v, _nodes[r][c]])
+				counts[v] = int(counts.get(v, 0)) + 1
+	var triple_color := -1
+	for k in counts.keys():
+		if int(counts[k]) >= 3 and (triple_color < 0 or int(counts[k]) > int(counts[triple_color])):
+			triple_color = int(k)
+	var triple := _open_triple()
+	if triple_color < 0 or triple.is_empty():
+		return false
+	_busy = true
+	var best: Array = []
+	var best_score := 0
+	for attempt in 24:
+		_shuffle_items(items)
+		_write_colors(cells, items)
+		var score := _diggable()
+		if score > best_score:
+			best_score = score
+			best = items.duplicate()
+	if best.is_empty():
+		# guaranteed fallback: put three of the commonest colour side by side
+		for cell_want in triple:
+			var at := cells.find(cell_want)
+			for i in items.size():
+				if int(items[i][0]) == triple_color and not triple.has(cells[i]):
+					if int(items[at][0]) != triple_color:
+						var tmp = items[at]
+						items[at] = items[i]
+						items[i] = tmp
+					break
+		best = items
+	_write_colors(cells, best)
+	remixes += 1
+	UI.toast("Sand shuffle! Keep digging", "ui_mode_sand")
+	Audio.play("shuffle", 1.0, -4.0)
+	for i in cells.size():
+		var p: Vector2i = cells[i]
+		var node: TextureRect = best[i][1]
+		_nodes[p.y][p.x] = node
+		if node == null:
+			continue
+		node.set_meta("cell", p)
+		var tw := node.create_tween()
+		tw.tween_property(node, "position", _block_pos(p.y, p.x), 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	await get_tree().create_timer(0.36, true, false, true).timeout
+	return true
+
+func _shuffle_items(items: Array) -> void:
+	for i in range(items.size() - 1, 0, -1):
+		var j := _rng.randi_range(0, i)
+		var tmp = items[i]
+		items[i] = items[j]
+		items[j] = tmp
+
+func _write_colors(cells: Array[Vector2i], items: Array) -> void:
+	for i in cells.size():
+		grid[cells[i].y][cells[i].x] = int(items[i][0])
+
+## How many blocks sit in groups big enough to dig.
+func _diggable() -> int:
+	var seen := {}
+	var total := 0
+	for r in rows:
+		for c in cols:
+			if int(grid[r][c]) < 0 or seen.has(Vector2i(c, r)):
+				continue
+			var grp := _group_at(r, c)
+			for g in grp:
+				seen[g] = true
+			if grp.size() >= 3:
+				total += grp.size()
+	return total
+
+## Any three connected cells that still hold sand, whatever their colours.
+func _open_triple() -> Array:
+	for r in rows:
+		for c in cols:
+			if int(grid[r][c]) < 0:
+				continue
+			var near: Array = [Vector2i(c, r)]
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var n: Vector2i = Vector2i(c, r) + d
+				if n.x >= 0 and n.x < cols and n.y >= 0 and n.y < rows and int(grid[n.y][n.x]) >= 0:
+					near.append(n)
+			if near.size() >= 3:
+				return near.slice(0, 3)
+	return []
+
 func _auto_sweep() -> void:
 	_busy = true
+	swept = _remaining
 	UI.toast("Sand magic sweep!", "ui_sparkle" if false else "ui_star")
 	Audio.play("sparkle", 1.0, -3.0)
 	await get_tree().create_timer(0.3, true, false, true).timeout
@@ -348,7 +458,10 @@ func _hint() -> void:
 	hints_used += 1
 	Audio.play("hint", 1.0, -5.0)
 	if grp.is_empty():
-		_auto_sweep()
+		if not await _remix():
+			await _auto_sweep()
+		_busy = false
+		_refresh_undo()
 		return
 	_push_undo()
 	_clear_group(grp, true)

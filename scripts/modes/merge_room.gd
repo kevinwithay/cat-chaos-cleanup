@@ -1,7 +1,7 @@
 class_name MergeRoom
 extends BaseMode
 ## Merge Room: tap the Goodie Box for new tier-1 items, merge two matching items to upgrade,
-## deliver the three makeover wishes to transform the studio. No timers, no energy.
+## deliver the three makeover wishes to restore the room. No energy or cooldowns.
 
 const COLS_DEFAULT := 5
 const ROWS_DEFAULT := 4
@@ -27,6 +27,10 @@ var _stages: Array = []
 var _stage_names: Array = []
 var _preview_stage := 0
 var _preview_tex: TextureRect
+var _preview_mat: ShaderMaterial
+var _preview_tw: Tween = null
+var _restored := 0.0
+var _stage_lbl: Label
 var _goals_row: Control
 var _box_btn: Button
 var _max_tier := 3
@@ -83,7 +87,7 @@ func build_mode() -> void:
 	sh.z_index = 0
 	add_child(sh)
 	_preview_tex = TextureRect.new()
-	_preview_tex.texture = Assets.tex(str(_stages[0]))
+	_preview_tex.texture = Assets.tex(str(_stages[_stages.size() - 1]))
 	_preview_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_preview_tex.stretch_mode = TextureRect.STRETCH_SCALE
 	_preview_tex.position = PREVIEW_RECT.position
@@ -92,8 +96,30 @@ func build_mode() -> void:
 	_preview_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_preview_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview_tex.z_index = 1
+	_preview_mat = ShaderMaterial.new()
+	_preview_mat.shader = load("res://assets/makeover.gdshader")
+	_preview_tex.material = _preview_mat
 	add_child(_preview_tex)
 	_preview_stage = 0
+	_set_restored(0.0)
+	var frame := Panel.new()
+	frame.position = PREVIEW_RECT.position - Vector2(5, 5)
+	frame.size = PREVIEW_RECT.size + Vector2(10, 10)
+	frame.add_theme_stylebox_override("panel", UI.flat_style(Color.TRANSPARENT, 14, 8, UI.INK))
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.z_index = 2
+	add_child(frame)
+	var tag := UI.card(UI.CREAM)
+	tag.position = PREVIEW_RECT.position + Vector2(16, 14)
+	tag.size = Vector2(330, 62)
+	tag.z_index = 3
+	add_child(tag)
+	_stage_lbl = UI.label("", 27, UI.INK, 600, "Display")
+	_stage_lbl.position = tag.position
+	_stage_lbl.size = Vector2(330, 56)
+	_stage_lbl.z_index = 4
+	add_child(_stage_lbl)
+	_update_stage_tag()
 
 	# board card + slots
 	var board_rect := Rect2(origin.x - 22.0, origin.y - 18.0, cols * cell + 44.0, rows * cell + 38.0)
@@ -201,6 +227,15 @@ func _on_item_gui(event: InputEvent, node: TextureRect) -> void:
 
 func _select(idx: int) -> void:
 	_selected = idx
+	_show_ring(_cell_center(idx), 172.0, 3)
+	# matching partners give a little hop, so the pair to tap next is easy to spot
+	for k in _nodes.keys():
+		if int(k) != idx and grid[k] != null and grid[idx] != null and grid[k]["chain"] == grid[idx]["chain"] and int(grid[k]["tier"]) == int(grid[idx]["tier"]) and int(grid[idx]["tier"]) < _max_tier:
+			var mate: TextureRect = _nodes[k]
+			if mate != null and is_instance_valid(mate):
+				var mtw := mate.create_tween()
+				mtw.tween_property(mate, "scale", Vector2(1.14, 1.14), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				mtw.tween_property(mate, "scale", Vector2.ONE, 0.18)
 	var node: TextureRect = _nodes.get(idx)
 	if node != null and is_instance_valid(node):
 		var tw := node.create_tween()
@@ -209,6 +244,7 @@ func _select(idx: int) -> void:
 		tw.tween_property(node, "rotation_degrees", 3.0, 0.1)
 
 func _deselect(animate: bool) -> void:
+	_hide_ring()
 	if _selected == -1:
 		return
 	var node: TextureRect = _nodes.get(_selected)
@@ -338,37 +374,34 @@ func _resolve_goals() -> void:
 	_busy = false
 	_refresh_undo()
 
+## The finished room painting is the makeover: dusty and moonlit at first, a third restored per wish.
 func _update_preview_stage(stage_idx: int, animate: bool) -> void:
 	stage_idx = clampi(stage_idx, 0, _stages.size() - 1)
 	if stage_idx == _preview_stage:
 		return
 	_preview_stage = stage_idx
-	var tex := Assets.tex(str(_stages[stage_idx]))
-	if not animate:
-		if _preview_tex != null and is_instance_valid(_preview_tex):
-			_preview_tex.texture = tex
-		return
-	var ov := TextureRect.new()
-	ov.texture = tex
-	ov.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ov.stretch_mode = TextureRect.STRETCH_SCALE
-	ov.position = PREVIEW_RECT.position
-	ov.size = PREVIEW_RECT.size
-	ov.pivot_offset = PREVIEW_RECT.size * 0.5
-	ov.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ov.z_index = 2
-	ov.modulate = Color(1, 1, 1, 0.0)
-	ov.scale = Vector2(1.04, 1.04)
-	add_child(ov)
-	var old := _preview_tex
-	_preview_tex = ov
-	var tw := ov.create_tween()
-	tw.set_parallel(true)
-	tw.tween_property(ov, "modulate", Color(1, 1, 1, 1), 0.26)
-	tw.tween_property(ov, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if old != null and is_instance_valid(old):
-		old.queue_free()
+	var target := float(stage_idx) / float(maxi(1, _stages.size() - 1))
+	if _preview_tw != null and _preview_tw.is_valid():
+		_preview_tw.kill()
+	if animate:
+		_preview_tw = create_tween()
+		_preview_tw.tween_method(_set_restored, _restored, target, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		_set_restored(target)
+	_update_stage_tag()
+
+func _set_restored(v: float) -> void:
+	_restored = v
+	_preview_mat.set_shader_parameter("restored", v)
+
+func _update_stage_tag() -> void:
+	var last := _stages.size() - 1
+	if _preview_stage <= 0:
+		_stage_lbl.text = "Dusty and dark..."
+	elif _preview_stage >= last:
+		_stage_lbl.text = str(_stage_names[last]) if last < _stage_names.size() else "All done!"
+	else:
+		_stage_lbl.text = "Waking up  ·  %d of %d" % [_preview_stage, last]
 
 func _refresh_goals() -> void:
 	if _goals_row == null:
@@ -527,6 +560,7 @@ func _snapshot_state() -> Dictionary:
 
 func _restore_state(snap: Dictionary) -> void:
 	_selected = -1
+	_hide_ring()
 	var g: Array = snap["grid"]
 	grid.clear()
 	for item in g:

@@ -142,7 +142,7 @@ func _build_hud() -> void:
 	var sub := UI.label(sub_text, 25, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_CENTER, false)
 	sub.position = Vector2(title_x, 102)
 	sub.size = Vector2(title_w, 42)
-	sub.modulate = Color(1, 1, 1, 0.68)
+	sub.modulate = Color(1, 1, 1, 0.88)
 	sub.clip_text = true
 	add_child(sub)
 	UI.fade_in(_title_label, 0.05, 0.3)
@@ -186,12 +186,27 @@ func _draw_progress_bar() -> void:
 	else:
 		c.draw_style_box(UI.flat_style(Color.TRANSPARENT, 27, 3, UI.alpha(UI.CREAM, 0.35)), Rect2(1.5, 1.5, w - 3, h - 3))
 	# text over the bar
-	var txt := "%s  ·  %s" % [UI.fmt_time(remain), _progress_text]
-	var f := UI.font(29, 600, "Display")
-	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 29).x
-	var pos := Vector2((w - tw) * 0.5, h * 0.5 + 10.5)
-	c.draw_string_outline(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 29, 8, UI.INK)
-	c.draw_string(f, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#FFE3DA") if urgent else UI.VANILLA)
+	var f := UI.font(30, 600, "Display")
+	var base_y := h * 0.5 + 10.5
+	var tw := f.get_string_size(_progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+	var pos := Vector2((w - tw) * 0.5, base_y)
+	c.draw_string_outline(f, pos, _progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 9, UI.INK)
+	c.draw_string(f, pos, _progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.VANILLA)
+	# clock pill on the left: time and progress read as two separate things
+	var clock_col := UI.DEEP_CORAL if urgent else UI.CREAM
+	var clock_ink := UI.VANILLA if urgent else UI.INK
+	c.draw_style_box(UI.flat_style(clock_col, 21, 3, UI.INK), Rect2(6, 6, 144, h - 12))
+	var cc := Vector2(34, h * 0.5)
+	c.draw_arc(cc, 12.0, 0.0, TAU, 24, clock_ink, 3.5, true)
+	c.draw_line(cc, cc + Vector2(0, -8), clock_ink, 3.0, true)
+	c.draw_line(cc, cc + Vector2(6, 2), clock_ink, 3.0, true)
+	c.draw_string(f, Vector2(58, base_y), UI.fmt_time(remain), HORIZONTAL_ALIGNMENT_LEFT, -1, 30, clock_ink)
+	# star-pace light on the right: gold while 3 stars are still possible
+	if par_time > 0:
+		var on_pace := hints_used == 0 and elapsed <= float(par_time)
+		c.draw_style_box(UI.flat_style(UI.CREAM if on_pace else Color("#6B5A7E"), 21, 3, UI.INK), Rect2(w - 98, 6, 92, h - 12))
+		c.draw_string(f, Vector2(w - 82, base_y), "3", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.INK if on_pace else UI.FOG)
+		c.draw_texture_rect(Assets.tex("ui_star" if on_pace else "ui_star_empty"), Rect2(w - 56, h * 0.5 - 18, 36, 36), false)
 
 func _set_progress(text: String, ratio: float) -> void:
 	_progress_text = text
@@ -205,6 +220,31 @@ func _refresh_progress() -> void:
 func _refresh_undo() -> void:
 	if _undo_btn != null:
 		UI.set_btn_enabled(_undo_btn, _has_undo())
+
+## Mode-specific how-to chips are only useful while the mode is new.
+func show_tips() -> bool:
+	return int(level.get("index", 0)) <= 10
+
+# ---- selection ring (Shelf + Merge) ---
+var _ring: Panel = null
+
+func _show_ring(center: Vector2, side: float, z: int) -> void:
+	if _ring == null:
+		_ring = Panel.new()
+		_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ring.add_theme_stylebox_override("panel", UI.flat_style(UI.alpha(UI.VANILLA, 0.55), 30, 8, UI.GOLD, 14, UI.alpha(UI.GOLD, 0.55)))
+		add_child(_ring)
+	_ring.size = Vector2(side, side)
+	_ring.pivot_offset = _ring.size * 0.5
+	_ring.position = center - _ring.size * 0.5
+	_ring.z_index = z
+	_ring.visible = true
+	_ring.scale = Vector2(0.86, 0.86)
+	_ring.create_tween().tween_property(_ring, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _hide_ring() -> void:
+	if _ring != null:
+		_ring.visible = false
 
 # ---- lifecycle ------------------------------------------------------------
 func _can_run() -> bool:

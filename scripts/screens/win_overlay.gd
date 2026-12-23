@@ -120,7 +120,7 @@ func _ready() -> void:
 	add_child(slider)
 
 	# info + unlock line
-	_unlock_label = UI.label("", 31, UI.TEAL, 600, "Display")
+	_unlock_label = UI.label("", 31, UI.TEAL_TEXT, 600, "Display")
 	_unlock_label.position = Vector2(120, 1390)
 	_unlock_label.size = Vector2(840, 44)
 	add_child(_unlock_label)
@@ -178,7 +178,6 @@ func _compute_info(stars: int) -> void:
 			_info_line = "Daily done!  %d-day streak" % streak
 		else:
 			_info_line = "Daily replay  ·  %d-day streak" % streak
-		_unlock_label.modulate = Color(UI.TEAL.r, UI.TEAL.g, UI.TEAL.b, 1.0)
 	elif bool(result.get("unlocked_next", false)):
 		_info_line = "New room step unlocked!"
 	elif stars == 3:
@@ -193,7 +192,7 @@ func _compute_info(stars: int) -> void:
 		_info_line = "Debug skip · stars granted"
 	if _has_story:
 		_info_line = "New story page + collectible unlocked!"
-		_unlock_label.modulate = Color(UI.CORAL.r, UI.CORAL.g, UI.CORAL.b, 1.0)
+		_unlock_label.add_theme_color_override("font_color", Color("#A8324F"))
 	_unlock_label.text = _info_line
 
 func _on_primary() -> void:

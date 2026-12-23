@@ -24,16 +24,17 @@ func _ready() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 
+	var tools_h := 124.0 if Game.debug_tools else 0.0
 	var panel := UI.card(UI.CREAM)
 	panel.position = Vector2(64, 190)
-	panel.size = Vector2(952, 1450)
+	panel.size = Vector2(952, 1326.0 + tools_h)
 	add_child(panel)
 	var title := UI.label("Settings", 64, UI.INK, 600, "Display")
 	title.position = Vector2(104, 208)
 	title.size = Vector2(500, 84)
 	add_child(title)
-	var close_btn := UI.icon_button("ui_close", UI.CORAL, 88, 0.56)
-	close_btn.position = Vector2(896, 208)
+	var close_btn := UI.icon_button("ui_close", UI.CORAL, 104, 0.56)
+	close_btn.position = Vector2(884, 200)
 	close_btn.pressed.connect(func(): closed.emit())
 	add_child(close_btn)
 
@@ -84,6 +85,18 @@ func _ready() -> void:
 			sw.toggled.connect(_on_toggle.bind(key))
 			add_child(sw)
 			pop_nodes.append(sw)
+			# the whole row is the tap target, not just the small pill
+			var row_hit := Control.new()
+			row_hit.position = Vector2(104, ry)
+			row_hit.size = Vector2(872, 120)
+			row_hit.z_index = 2
+			row_hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			row_hit.gui_input.connect(func(ev: InputEvent):
+				if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
+					sw.flip()
+			)
+			add_child(row_hit)
+			move_child(row_hit, sw.get_index())
 
 	# progress summary + manual check
 	var stat_card := UI.card(Color("#D6F6E3"))
@@ -114,19 +127,22 @@ func _ready() -> void:
 	var debug_btn := UI.button("Debug menu", "ui_info", UI.FOG, Vector2(872, 104), 38, 62)
 	debug_btn.position = Vector2(104, 1348)
 	debug_btn.pressed.connect(_on_debug)
+	debug_btn.visible = Game.debug_tools
 	add_child(debug_btn)
 
 	var f1 := UI.label("Cat Chaos Cleanup  ·  v%s  ·  100 levels" % [Updater.current_version()], 25, UI.INK, 700, "Body")
-	f1.position = Vector2(104, 1480)
+	f1.position = Vector2(104, 1356.0 + tools_h)
 	f1.size = Vector2(872, 36)
 	f1.modulate = Color(1, 1, 1, 0.78)
+	f1.mouse_filter = Control.MOUSE_FILTER_STOP
+	f1.gui_input.connect(_on_version_tap)
 	add_child(f1)
 	var f2 := UI.label("No accounts, no ads, no analytics. Progress saves on this device only.", 24, UI.DUSTY, 700, "Body")
-	f2.position = Vector2(104, 1518)
+	f2.position = Vector2(104, 1394.0 + tools_h)
 	f2.size = Vector2(872, 36)
 	add_child(f2)
 	var f3 := UI.label("The only network use is the auto-update check and download.", 24, UI.DUSTY, 700, "Body")
-	f3.position = Vector2(104, 1554)
+	f3.position = Vector2(104, 1430.0 + tools_h)
 	f3.size = Vector2(872, 36)
 	add_child(f3)
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])
@@ -158,6 +174,16 @@ func _on_toggle(on: bool, key: String) -> void:
 			UI.toast("Auto-update checks are off.", "ui_info")
 	elif key == "haptics" and on:
 		UI.haptic(20)
+
+var _version_taps := 0
+func _on_version_tap(ev: InputEvent) -> void:
+	if not (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed):
+		return
+	_version_taps += 1
+	if _version_taps >= 7 and not Game.debug_tools:
+		Game.debug_tools = true
+		UI.toast("Playtest tools unlocked until the app closes.", "ui_info")
+		closed.emit()
 
 func _on_check_now() -> void:
 	UI.toast("Checking GitHub for updates...", "ui_restart")

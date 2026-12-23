@@ -19,6 +19,7 @@ func _ready() -> void:
 	var in_level: bool = UI.app != null and UI.app.get("current_mode") != null
 	var defs: Array = []
 	defs.append(["skip", "Skip current level", "Grant 3 stars and jump straight to the win screen", "ui_play", UI.MINT, in_level])
+	defs.append(["cosy", "Try the cosy prototype", "Level 53 with the new look, for feedback", "ui_paw", UI.LILAC, true])
 	defs.append(["unlock_all", "Unlock all levels", "Mark every level as unlocked with 1 star", "ui_lock", UI.SKY, true])
 	defs.append(["give_stars", "Give 3 stars to all", "Max every level's star rating", "ui_star", UI.BUTTER, true])
 	defs.append(["lock_all", "Lock all levels", "Clear every level's stars", "ui_close", UI.PEACH, true])

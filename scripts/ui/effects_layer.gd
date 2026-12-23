@@ -142,7 +142,10 @@ func _draw() -> void:
 			"dot":
 				draw_circle(pos, size * 0.34, col)
 				draw_circle(pos + Vector2(-size * 0.1, -size * 0.1), size * 0.11, Color(1, 1, 1, alpha * 0.5))
-			"foam", "circle", "ring":
+			"circle":
+				draw_circle(pos, size * (0.25 + 0.45 * alpha), col)
+				draw_circle(pos - Vector2(size * 0.16, size * 0.16), size * 0.14, Color(1, 1, 1, alpha * 0.7))
+			"foam", "ring":
 				draw_circle(pos, size * (0.4 + 0.6 * alpha), col)
 				draw_arc(pos, size * (0.4 + 0.6 * alpha), 0.0, TAU, 16, UI.INK, 3.0, true)
 				draw_circle(pos - Vector2(size * 0.25, size * 0.25), size * 0.18, Color(1, 1, 1, alpha * 0.8))
@@ -154,6 +157,7 @@ func _draw() -> void:
 		var txt: String = str(t["text"])
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, int(t["size"])).x
 		var pos_t: Vector2 = t["pos"]
+		pos_t.x = clampf(pos_t.x, w * 0.5 + 24.0, maxf(w * 0.5 + 24.0, UI.W - w * 0.5 - 24.0))
 		var col_t: Color = t["color"]
 		col_t.a = alpha_t
 		draw_string_outline(f, pos_t - Vector2(w * 0.5, 0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, int(t["size"]), 10, Color(UI.INK.r, UI.INK.g, UI.INK.b, alpha_t))

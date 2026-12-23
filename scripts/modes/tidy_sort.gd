@@ -32,6 +32,9 @@ var _item_size := 150.0
 var _total := 0
 var _placed_total := 0
 var _finishing := false
+## VISUAL-POLISH PROTOTYPE (Level 53 only, gated in CosyProto.wanted): 1.0 / null on every other level.
+var _chunk := 1.0
+var _proto: CosyProto = null
 
 func _mode_setup() -> void:
 	var c: Dictionary = level.get("config", {})
@@ -42,9 +45,11 @@ func _mode_setup() -> void:
 	bg_accent = Color(cols[2])
 	progress_color = Color(cols[3])
 	ba_fit = true
+	if CosyProto.wanted(level):
+		_chunk = CosyProto.CHUNK
 
 func _get_ba_rect() -> Rect2:
-	return Rect2(36, TRAY_TOP, 1008, TRAY_H)
+	return BOARD_RECT  # messy room -> tidy room is the payoff
 
 func build_mode() -> void:
 	var zones: Array = cfg.get("zones", [])
@@ -84,6 +89,15 @@ func build_mode() -> void:
 	_build_zone_cards(zones)
 	_build_items(items, zones)
 	_set_progress("Tidied 0 / %d" % _total, 0.0)
+	if _chunk != 1.0:
+		_proto = CosyProto.new()
+		_proto.mode = self
+		_proto.z_index = 1
+		add_child(_proto)
+		var sticker := ShaderMaterial.new()
+		sticker.shader = load("res://assets/sticker_outline.gdshader")
+		for node in _item_nodes:
+			node.material = sticker
 
 func _build_zone_cards(zones: Array) -> void:
 	var n := zones.size()
@@ -117,6 +131,7 @@ func _build_zone_cards(zones: Array) -> void:
 		card.zone_label = str(z["label"])
 		card.zone_color = Color(str(z["color"]))
 		card.expected = expected
+		card.proto = _chunk != 1.0
 		card.position = rect.position
 		card.size = rect.size
 		card.z_index = 2
@@ -126,7 +141,7 @@ func _build_zone_cards(zones: Array) -> void:
 		var avail_h := rect.size.y - header - 16.0
 		var cols := 1
 		if rect.size.y > 500.0:
-			cols = 1 if expected == 1 else 2
+			cols = 1 if expected <= 3 else 2
 		elif rect.size.x >= 420.0:
 			cols = clampi(expected, 1, 4)
 		else:
@@ -135,7 +150,7 @@ func _build_zone_cards(zones: Array) -> void:
 		var pitch_x := avail_w / float(cols)
 		var pitch_y := avail_h / float(rows)
 		var pitch: float = min(pitch_x, pitch_y)
-		var slot_size: float = min(124.0, pitch * 0.88)
+		var slot_size: float = min(176.0 if rect.size.y > 500.0 else 124.0, pitch * 0.88)
 		card.slot_size = slot_size
 		var grid_w := pitch_x * float(cols)
 		var grid_h := pitch_y * float(rows)
@@ -186,6 +201,7 @@ func _build_items(items: Array, _zones: Array) -> void:
 		node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		node.size = Vector2(_item_size, _item_size)
 		node.pivot_offset = node.size * 0.5
+		node.scale = Vector2(_chunk, _chunk)
 		node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		node.mouse_filter = Control.MOUSE_FILTER_STOP
 		node.mouse_default_cursor_shape = Control.CURSOR_DRAG
@@ -229,7 +245,7 @@ func _on_item_gui(event: InputEvent, node: TextureRect) -> void:
 		node.set_meta("pre_drag_z", 10)
 		var tw := node.create_tween()
 		tw.set_parallel(true)
-		tw.tween_property(node, "scale", Vector2(1.12, 1.12), 0.07)
+		tw.tween_property(node, "scale", Vector2(1.12 * _chunk, 1.12 * _chunk), 0.07)
 		tw.tween_property(node, "rotation_degrees", 0.0, 0.07)
 		Audio.play("tap", 1.15, -8.0)
 		UI.haptic(8)
@@ -239,17 +255,25 @@ func _input(event: InputEvent) -> void:
 		return
 	if not is_instance_valid(_drag_item):
 		_drag_item = null
+		_set_hover("")
 		return
 	if event is InputEventMouseMotion:
 		var mouse := get_local_mouse_position()
 		_drag_item.position = mouse + _drag_offset - _drag_item.size * 0.5
+		_set_hover(_zone_at(mouse))
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		var pos := get_local_mouse_position()
 		_end_drag(pos)
 		get_viewport().set_input_as_handled()
 
+## Light up whichever home is under the finger, right or wrong, so the drop target is never a guess.
+func _set_hover(zid: String) -> void:
+	for k in _zone_cards.keys():
+		_zone_cards[k].set_hover(str(k) == zid)
+
 func _end_drag(pointer: Vector2) -> void:
+	_set_hover("")
 	var node := _drag_item
 	_drag_item = null
 	if node == null or not is_instance_valid(node):
@@ -264,6 +288,8 @@ func _end_drag(pointer: Vector2) -> void:
 			Audio.play("wrong", 1.0, -6.0)
 			UI.haptic(18)
 			_wobble_zone(zid)
+			if _proto != null:
+				_proto.on_wrong()
 		_bounce_home(node)
 
 func _zone_at(pos: Vector2) -> String:
@@ -279,7 +305,7 @@ func _bounce_home(node: TextureRect) -> void:
 	tw.set_parallel(true)
 	tw.tween_property(node, "position", Vector2(h["center"]) - node.size * 0.5, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(node, "rotation_degrees", float(h["rot"]), 0.28)
-	tw.tween_property(node, "scale", Vector2.ONE, 0.22)
+	tw.tween_property(node, "scale", Vector2(_chunk, _chunk), 0.22)
 	tw.chain().tween_callback(func(): node.z_index = 10)
 
 func _wobble_zone(zid: String) -> void:
@@ -312,7 +338,7 @@ func _place(node: TextureRect, zid: String) -> void:
 	card.set_count(idx + 1)
 	_update_tidy_progress()
 	_refresh_undo()
-	var s: float = (card.slot_size * 0.9) / _item_size
+	var s: float = (card.slot_size * 0.9) / _item_size * _chunk
 	var target_pos: Vector2 = card.position + slot - node.size * 0.5
 	node.z_index = 15
 	if node.has_meta("place_tween"):
@@ -337,16 +363,23 @@ func _on_place_landed(node: TextureRect, zid: String, s: float) -> void:
 	UI.burst(fx_at, UI.VANILLA, 5, "circle", 0.6)
 	Audio.play("pop", 1.0 + min(float(_placed_total), 12.0) * 0.02, -4.0)
 	UI.haptic(12)
+	if _proto != null:
+		_proto.on_placed(node, zid, card, _placed_total, _total)
 	if _placed_total >= _total and not _finishing and not completed_flag:
 		_finishing = true
+		# The last item is home: stop the clock now, so the closing animation can never cost a star or time out.
+		running = false
 		call_deferred("_finish_tidy_soon")
 
 func _finish_tidy_soon() -> void:
-	await get_tree().create_timer(0.32, true, false, true).timeout
+	await get_tree().create_timer(0.32 if _proto == null else CosyProto.FINISH_HOLD, true, false, true).timeout
 	if _placed_total >= _total and not completed_flag:
+		if _proto != null:
+			_proto.end_celebration()  # keep the banner out of the "after" picture
 		finish_level()
 	else:
 		_finishing = false
+		running = true
 
 func _hint() -> void:
 	if _finishing:
@@ -363,6 +396,7 @@ func _hint() -> void:
 	elif _drag_item != null:
 		_bounce_home(_drag_item)
 		_drag_item = null
+	_set_hover("")
 	hints_used += 1
 	Audio.play("hint", 1.0, -5.0)
 	var data: Dictionary = target.get_meta("data")
@@ -373,6 +407,7 @@ func _undo() -> void:
 		var d := _drag_item
 		_drag_item = null
 		_bounce_home(d)
+		_set_hover("")
 	if _history.is_empty():
 		return
 	var e: Dictionary = _history.pop_back()
@@ -395,7 +430,7 @@ func _undo() -> void:
 	tw.set_parallel(true)
 	tw.tween_property(node, "position", Vector2(h["center"]) - node.size * 0.5, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(node, "rotation_degrees", float(h["rot"]), 0.24)
-	tw.tween_property(node, "scale", Vector2.ONE, 0.22)
+	tw.tween_property(node, "scale", Vector2(_chunk, _chunk), 0.22)
 	tw.chain().tween_callback(func(): node.z_index = 10)
 	_zone_cards[zid].set_count(int(_placed_count[zid]))
 	_update_tidy_progress()

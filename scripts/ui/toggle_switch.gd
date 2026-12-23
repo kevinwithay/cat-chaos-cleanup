@@ -23,19 +23,18 @@ func set_on(v: bool, emit: bool = false) -> void:
 		toggled.emit(on)
 
 func _gui_input(event: InputEvent) -> void:
-	var pressed := false
+	# Touches arrive as emulated mouse events (project setting). Also handling the raw ScreenTouch would flip twice.
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		pressed = true
-	elif event is InputEventScreenTouch and event.pressed:
-		pressed = true
-	if pressed:
-		on = not on
-		var tw := create_tween()
-		tw.tween_method(_set_knob, _knob, 1.0 if on else 0.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		Audio.play("tap", 1.1, -6.0)
-		UI.haptic(8)
-		toggled.emit(on)
+		flip()
 		accept_event()
+
+func flip() -> void:
+	on = not on
+	var tw := create_tween()
+	tw.tween_method(_set_knob, _knob, 1.0 if on else 0.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Audio.play("tap", 1.1, -6.0)
+	UI.haptic(8)
+	toggled.emit(on)
 
 func _set_knob(v: float) -> void:
 	_knob = v

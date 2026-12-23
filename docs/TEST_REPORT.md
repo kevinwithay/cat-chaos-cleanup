@@ -221,3 +221,10 @@ Kevyn's feedback: the game is fun and the art looks good, but the UI still feels
 - **Release APK:** `release/CatChaosCleanup-M0.apk` — **32,627,834 bytes (~32.6 MB)**, SHA-256 `4cb99554fe2ae30111aec6658879c46a455611dade079cf8df8d58d81a1e000c`, debug-signed arm64-v8a, `aapt2` reports `versionCode='6' versionName='0.3.1-m0'`. Bumped `project.godot`/`export_presets.cfg`; exported via `godot --headless --path . --import` + `--export-release Android`.
 - **Android emulator (Pixel 5 AVD, Android 16 / API 36, 1080×2340, host GPU):** installed `release/CatChaosCleanup-M0.apk` over the existing v0.3.0 save — `dumpsys package` reports `versionCode=6 versionName=0.3.1-m0`; old save kept (**2 / 300 ★ · Story 1 / 100 pages**); splash, live 3D menu (footer `v0.3.1-m0`) and safe-area map rendered (`docs/design/android/26_v0.3.1_menu_android.png`, `27_v0.3.1_map_android.png`); logcat showed no `SCRIPT ERROR` / `FATAL EXCEPTION`. Remaining: physical notched-phone pass (not connected).
 - **Release notes:** `docs/releases/v0.3.1-m0.md`.
+
+## 11. v0.3.2-m0 (24 Dec 2026) — PASS
+
+- **Self-test:** `tools/smoke.sh` → 1,395 passed, 0 failed. New checks: save type guards, one-touch toggles, shelf titles, clock stop on the last item, merge makeover, Sand remix, prototype gating. The Sand and Shelf alignment checks now wait for drop animations to settle.
+- **Release APK:** 32,673,556 bytes, SHA-256 `3bbf1f83aae5dbd9ca8af99b385d69c52186004d0d4f72e43d603cf1f65cd1c2`, versionCode 7, same certificate as v0.3.1-m0.
+- **Android 16 emulator:** updated over v0.3.1-m0, 2 / 300 stars and Story 1 / 100 kept; toggles flip once per tap; Level 53 prototype completed; no script errors.
+- **Not covered:** physical phone.

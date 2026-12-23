@@ -8,6 +8,9 @@ const SAVE_VERSION := 2
 var save_path := "user://cat_chaos_save.json"
 var backup_path := "user://cat_chaos_save.backup.json"
 
+## Playtest tools stay hidden from players: tap the version line in Settings 7 times, or launch with --debug-menu.
+var debug_tools := false
+
 var data: Dictionary = {}
 var settings: Dictionary = {}
 var daily: Dictionary = {}
@@ -29,10 +32,17 @@ func _ready() -> void:
 	if "--test-save" in args:
 		save_path = "user://cat_chaos_selftest_save.json"
 		backup_path = "user://cat_chaos_selftest_save.backup.json"
+	# Separate save per parallel test shard.
+	for a in args:
+		if a.begins_with("--save-tag="):
+			var tag := a.substr("--save-tag=".length()).validate_filename()
+			save_path = "user://cat_chaos_selftest_%s.json" % tag
+			backup_path = "user://cat_chaos_selftest_%s.backup.json" % tag
 	if "--fresh-save" in args:
 		_delete_save_files()
 	_load_levels()
 	_load_save()
+	debug_tools = "--debug-menu" in args
 	set_process(false)
 
 func _notification(what: int) -> void:
@@ -183,38 +193,67 @@ func _read_json(path: String):
 	var parsed = JSON.parse_string(f.get_as_text())
 	return parsed
 
+# Type guards for save values: wrong-typed entries must never crash normalization or lose the rest of the save.
+func _save_int(v: Variant, fallback: int = 0) -> int:
+	if v is int or v is float:
+		return int(v)
+	if v is String and (v as String).is_valid_int():
+		return int(v)
+	return fallback
+
+func _save_flag(v: Variant) -> bool:
+	if v is bool:
+		return v
+	if v is int or v is float:
+		return v != 0
+	return false
+
+## Unknown level ids are dropped, unless the level list itself failed to load (then keep everything).
+func _known_level(id: String) -> bool:
+	return level_index.is_empty() or level_index.has(id)
+
 func _normalize(raw: Dictionary) -> Dictionary:
 	var d := _default_data()
 	d["version"] = SAVE_VERSION
 	if raw.get("stars") is Dictionary:
 		for k in raw["stars"].keys():
-			var v := int(raw["stars"][k])
+			var v := _save_int(raw["stars"][k])
 			if v > 0:
 				d["stars"][str(k)] = clampi(v, 1, 3)
 	if raw.get("settings") is Dictionary:
+		var rs: Dictionary = raw["settings"]
 		for k in d["settings"].keys():
-			if raw["settings"].has(k):
-				d["settings"][k] = bool(raw["settings"][k])
+			if rs.has(k):
+				var sv = rs[k]
+				# Type guard: a wrong-typed value (e.g. a string) must never
+				# crash normalization; it falls back to the default instead.
+				if sv is bool:
+					d["settings"][k] = sv
+				elif sv is int or sv is float:
+					d["settings"][k] = sv != 0
+				# anything else keeps the default
 	if raw.get("daily") is Dictionary:
 		var rd: Dictionary = raw["daily"]
-		d["daily"]["last_completed"] = str(rd.get("last_completed", ""))
-		d["daily"]["streak"] = int(rd.get("streak", 0))
-		d["daily"]["best_streak"] = int(rd.get("best_streak", 0))
+		d["daily"]["last_completed"] = rd["last_completed"] if rd.get("last_completed") is String else ""
+		d["daily"]["streak"] = maxi(0, _save_int(rd.get("streak", 0)))
+		d["daily"]["best_streak"] = maxi(0, _save_int(rd.get("best_streak", 0)))
 		if rd.get("history") is Dictionary:
 			for k in rd["history"].keys():
-				d["daily"]["history"][str(k)] = clampi(int(rd["history"][k]), 1, 3)
+				var hv := _save_int(rd["history"][k])
+				if hv > 0:
+					d["daily"]["history"][str(k)] = clampi(hv, 1, 3)
 	if raw.get("story_pages") is Dictionary:
 		for k in raw["story_pages"].keys():
-			if bool(raw["story_pages"][k]): d["story_pages"][str(k)] = true
+			if _known_level(str(k)) and _save_flag(raw["story_pages"][k]): d["story_pages"][str(k)] = true
 	if raw.get("collectibles") is Dictionary:
 		for k in raw["collectibles"].keys():
-			if bool(raw["collectibles"][k]): d["collectibles"][str(k)] = true
+			if _known_level(str(k)) and _save_flag(raw["collectibles"][k]): d["collectibles"][str(k)] = true
 	# Migration: anyone with saved stars from an older build already earned that story page + collectible.
 	for k in d["stars"].keys():
 		if level_index.has(str(k)):
 			d["story_pages"][str(k)] = true
 			d["collectibles"][str(k)] = true
-	d["intro_seen"] = bool(raw.get("intro_seen", false))
+	d["intro_seen"] = _save_flag(raw.get("intro_seen", false))
 	return d
 
 func _apply_data_refs() -> void:
@@ -223,7 +262,7 @@ func _apply_data_refs() -> void:
 	stars = data["stars"]
 	# If the levels file changed, keep only known ids for progress math (unknown ids stay harmless).
 	for k in stars.keys():
-		if not level_index.has(str(k)):
+		if not _known_level(str(k)):
 			stars.erase(k)
 
 func _apply_loaded(loaded: Dictionary) -> void:
@@ -235,7 +274,9 @@ func save_game() -> void:
 		return
 	if FileAccess.file_exists(save_path):
 		var old_text := FileAccess.get_file_as_string(save_path)
-		if old_text != "":
+		# Rotation guard: only move a parseable save into the backup slot.
+		# A corrupt/truncated main save must never overwrite a good backup.
+		if old_text != "" and JSON.parse_string(old_text) is Dictionary:
 			var b := FileAccess.open(backup_path, FileAccess.WRITE)
 			if b != null:
 				b.store_string(old_text)

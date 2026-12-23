@@ -1,5 +1,5 @@
 extends Control
-## Pause overlay. The level timer is paused while this is open.
+## Pause overlay. The countdown keeps running while this is open (see BaseMode._process).
 
 signal resume_requested
 signal restart_requested
@@ -21,7 +21,7 @@ func _ready() -> void:
 
 	var panel := UI.card(UI.CREAM)
 	panel.position = Vector2(100, 368)
-	panel.size = Vector2(880, 1096)
+	panel.size = Vector2(880, 1096.0 if Game.debug_tools else 990.0)
 	add_child(panel)
 	var title := UI.label("Paused", 66, UI.INK, 600, "Display")
 	title.position = Vector2(240, 400)
@@ -31,8 +31,8 @@ func _ready() -> void:
 	sub.position = Vector2(160, 482)
 	sub.size = Vector2(760, 44)
 	add_child(sub)
-	var close_btn := UI.icon_button("ui_close", UI.CORAL, 88, 0.56)
-	close_btn.position = Vector2(858, 404)
+	var close_btn := UI.icon_button("ui_close", UI.CORAL, 108, 0.56)
+	close_btn.position = Vector2(844, 396)
 	close_btn.pressed.connect(func(): resume_requested.emit())
 	add_child(close_btn)
 
@@ -70,6 +70,7 @@ func _ready() -> void:
 		y += 138.0
 	var dbg := UI.button("Debug menu", "ui_info", UI.FOG, Vector2(520, 86), 30, 50)
 	dbg.position = Vector2(280, 1282)
+	dbg.visible = Game.debug_tools
 	add_child(dbg)
 	dbg.pressed.connect(func(): debug_requested.emit())
 	UI.shift_content(self, UI.v_extra() * 0.5, [dim])

@@ -18,10 +18,18 @@ func _start() -> void:
 		"screens": await _run_screens()
 		"smoke": await _run_smoke()
 		"tall": await _run_tall()
+		"review": await _run_review()
 		"storys": await _run_storys()
+		"proto": await _run_proto()
 		_: print("Unknown autoplay scenario: ", scenario)
 	await get_tree().process_frame
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+# Prototype capture/perf driver lives in its own file (Level 53 visual-polish slice, --proto-cosy gated).
+func _run_proto() -> void:
+	var drv = load("res://scripts/proto_driver.gd").new()
+	add_child(drv)
+	await drv.run(self)
 
 # ---------------------------------------------------------------- helpers
 func _wait(sec: float) -> void:
@@ -59,7 +67,7 @@ func shot(name: String) -> void:
 		return
 	if img.get_width() != 1080 or img.get_height() != 1920:
 		img.resize(1080, 1920, Image.INTERPOLATE_BILINEAR)
-	var dir := ProjectSettings.globalize_path("res://screenshots")
+	var dir := _arg("--shots-out=", ProjectSettings.globalize_path("res://screenshots"))
 	DirAccess.make_dir_recursive_absolute(dir)
 	var path := dir.path_join(name + ".png")
 	img.save_png(path)
@@ -412,7 +420,7 @@ func shot_full(name: String) -> void:
 	if img.get_width() != 1080:
 		var nh := int(round(float(img.get_height()) * 1080.0 / float(img.get_width())))
 		img.resize(1080, nh, Image.INTERPOLATE_BILINEAR)
-	var dir := ProjectSettings.globalize_path("res://screenshots")
+	var dir := _arg("--shots-out=", ProjectSettings.globalize_path("res://screenshots"))
 	DirAccess.make_dir_recursive_absolute(dir)
 	img.save_png(dir.path_join(name + ".png"))
 	print("  SHOT  ", name, ".png ", img.get_size())
@@ -446,8 +454,49 @@ func _run_tall() -> void:
 	await _wait(0.4)
 	await shot_full("tall_howto")
 
+func _arg(prefix: String, fallback: String) -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with(prefix):
+			return a.substr(prefix.length())
+	return fallback
+
+## Smoke parts, so the suite can run in parallel (tools/smoke.sh). No --smoke-part = everything in one pass.
+##   pre | camp:<from>-<to> | post | new     Every shard needs its own --save-tag.
 func _run_smoke() -> void:
-	print("SMOKE start")
+	var part := _arg("--smoke-part=", "all")
+	print("SMOKE start ", part)
+	if part == "all" or part == "pre":
+		await _smoke_pre()
+	else:
+		await _wait_menu(8.0)
+	if part == "all":
+		await _smoke_campaign(0, Game.levels.size())
+	elif part.begins_with("camp:"):
+		var span := part.trim_prefix("camp:").split("-")
+		_seed_levels(int(span[0]))
+		await _smoke_campaign(int(span[0]), int(span[1]))
+	if part == "post" or part == "new":
+		_seed_levels(Game.levels.size())
+	if part == "all" or part == "post":
+		await _smoke_post()
+	if part == "all" or part == "new":
+		await _smoke_v032()
+	print("SMOKE_RESULT passed=%d failed=%d" % [passed, failures.size()])
+	if failures.is_empty():
+		print("SMOKE_OK")
+	else:
+		print("SMOKE_FAIL: ", "; ".join(failures))
+
+## Put the save in the state a finished run of levels 1..n leaves behind.
+func _seed_levels(n: int) -> void:
+	for i in n:
+		var id := str(Game.levels[i]["id"])
+		Game.stars[id] = 3
+		Game.data["story_pages"][id] = true
+		Game.data["collectibles"][id] = true
+	Game.save_game()
+
+func _smoke_pre() -> void:
 	# wait for the menu (splash auto-finishes)
 	_check(await _wait_menu(8.0), "Splash finishes and main menu opens")
 	# key Gemini artwork active
@@ -496,13 +545,7 @@ func _run_smoke() -> void:
 		safe_sand._push_undo()
 		safe_sand._clear_group(sgrp)
 		await _wait_until(func(): return not safe_sand._busy or safe_sand.completed_flag, 3.0)
-	var sand_safe_ok := safe_sand != null
-	if safe_sand != null:
-		for r in safe_sand.rows:
-			for c in safe_sand.cols:
-				var sn = safe_sand._nodes[r][c]
-				if sn != null and is_instance_valid(sn) and sn.position.distance_to(safe_sand._block_pos(r, c)) > 0.6:
-					sand_safe_ok = false
+	var sand_safe_ok: bool = safe_sand != null and await _wait_until(func(): return _sand_aligned(safe_sand), 2.0)
 	_check(sand_safe_ok, "safe area: sand blocks stay aligned after clears + gravity")
 	app.start_level_by_id("shelf_05")
 	await _wait(0.35)
@@ -518,13 +561,8 @@ func _run_smoke() -> void:
 			break
 		safe_shelf._attempt_swap(smv[0], smv[1], false)
 		await _wait_until(func(): return not safe_shelf._busy or safe_shelf.completed_flag, 3.0)
-	var shelf_safe_ok := safe_shelf != null
-	if safe_shelf != null:
-		for r in safe_shelf.rows:
-			for c in safe_shelf.cols:
-				var sn2 = safe_shelf._nodes[r][c]
-				if sn2 != null and is_instance_valid(sn2) and sn2.position.distance_to(safe_shelf._cell_center(c, r) - sn2.size * 0.5) > 0.6:
-					shelf_safe_ok = false
+	# wait for the drop tweens to settle; an item with the wrong offset never does
+	var shelf_safe_ok: bool = safe_shelf != null and await _wait_until(func(): return _shelf_aligned(safe_shelf), 2.0)
 	_check(shelf_safe_ok, "safe area: shelf items stay aligned after swaps + gravity")
 	app.start_level_by_id("merge_studio_1")
 	await _wait(0.35)
@@ -602,6 +640,7 @@ func _run_smoke() -> void:
 	_check(app._story_overlay == null and app.current_screen_name == "menu", "Back closes the Story Book cleanly")
 	Game.reload_save_from_disk()
 
+	# ---- story + level data
 	# ---- full 100-level story progression loop: every first clear -> Story Page reward -> next level
 	var count := Game.levels.size()
 	_check(count == 100, "100 test levels loaded")
@@ -626,8 +665,11 @@ func _run_smoke() -> void:
 		if re_male.search(str(spg.get("text", ""))) != null:
 			male_hits += 1
 	_check(male_hits == 0, "story copy uses she/her for Kairi, Flash and Yoongi (0 male pronouns in 100 pages)")
+
+func _smoke_campaign(from: int, to: int) -> void:
+	var count := Game.levels.size()
 	var chapter_titles := {}
-	for i in count:
+	for i in range(from, to):
 		var lv: Dictionary = Game.levels[i]
 		var lid := str(lv["id"])
 		_check(Game.is_unlocked(lid), "unlocked: %s" % lid)
@@ -639,6 +681,9 @@ func _run_smoke() -> void:
 			continue
 		var ok: bool = await _solve_current(mode, true)
 		_check(ok, "win overlay: %s" % lid)
+		if mode is SandBlock:
+			_check(mode.swept <= int(mode._total * 0.2), "sand: player digs at least 80%% of the board: %s" % lid)
+			print("  SAND ", lid, " swept ", mode.swept, "/", mode._total, " remixes ", mode.remixes)
 		if app.win_overlay != null and is_instance_valid(app.win_overlay):
 			_check(int(app.win_overlay.result.get("stars", 0)) == 3, "3 stars (no hints): %s" % lid)
 			_check(app.win_overlay._has_story and app.win_overlay._primary_btn.text == "Story Page", "first clear shows Story Page button: %s" % lid)
@@ -682,8 +727,18 @@ func _run_smoke() -> void:
 				app._story_overlay.next_requested.emit()
 				await _wait(0.3)
 				_check(app.current_screen_name == "map" and app.current_mode == null and app._story_overlay == null, "final Story Page returns to the map")
-	_check(Game.total_stars() == Game.max_stars(), "all 300 stars collected")
-	_check(chapter_titles.size() == 10 and chapter_titles[1] == "The Back-Alley Trio" and chapter_titles[10] == "Forever Home", "all 10 story beats reached across 100 levels")
+	_check(chapter_titles.size() == int(ceil(to / 10.0)) - int(ceil(from / 10.0)), "every story beat in levels %d-%d reached" % [from + 1, to])
+	if from == 0:
+		_check(chapter_titles.get(1, "") == "The Back-Alley Trio", "first story beat is The Back-Alley Trio")
+	if to == count:
+		_check(chapter_titles.get(10, "") == "Forever Home", "last story beat is Forever Home")
+		_check(Game.total_stars() == Game.max_stars(), "all 300 stars collected")
+
+func _smoke_post() -> void:
+	var count := Game.levels.size()
+	if app.current_screen_name != "map":
+		app.show_map()
+		await _wait(0.3)
 
 	# reload save from disk and verify stars + story pages persist
 	Game.reload_save_from_disk()
@@ -902,8 +957,294 @@ func _run_smoke() -> void:
 	_check(raw is Dictionary and raw.has("stars") and raw.has("settings") and raw.has("daily"), "save file is valid JSON with stars/settings/daily")
 	_check(Game.settings.get("sound") == true and Game.settings.get("left_hand") == false, "settings restored to defaults in test save")
 
-	print("SMOKE_RESULT passed=%d failed=%d" % [passed, failures.size()])
-	if failures.is_empty():
-		print("SMOKE_OK")
-	else:
-		print("SMOKE_FAIL: ", "; ".join(failures))
+	# ---- regression: corrupt main save + good backup must never destroy the backup (QA 2026-12-23 defect 1)
+	var good_text := FileAccess.get_file_as_string(Game.save_path)
+	_check(JSON.parse_string(good_text) is Dictionary, "regression setup: main save is valid JSON before corruption")
+	var cf := FileAccess.open(Game.save_path, FileAccess.WRITE)
+	if cf != null:
+		cf.store_string('{"version": 2, "stars": {"tidy_kitc')
+		cf.close()
+	var bf := FileAccess.open(Game.backup_path, FileAccess.WRITE)
+	if bf != null:
+		bf.store_string(good_text)
+		bf.close()
+	Game._load_save()
+	_check(Game.total_stars() == 300, "regression: corrupt main falls back to the good backup (stars recovered)")
+	var backup_text := FileAccess.get_file_as_string(Game.backup_path)
+	_check(JSON.parse_string(backup_text) is Dictionary, "regression: corrupt main never overwrites the good backup")
+	_check(backup_text == good_text, "regression: good backup preserved byte-identical through recovery")
+	_check(JSON.parse_string(FileAccess.get_file_as_string(Game.save_path)) is Dictionary, "regression: main save rewritten with recovered data")
+
+	# ---- regression: wrong-typed settings values must not crash normalization (QA 2026-12-23 defect 2)
+	var bad_doc: Dictionary = (JSON.parse_string(good_text) as Dictionary).duplicate(true)
+	bad_doc["settings"] = {"sound": "abc", "music": 0, "haptics": 2.5, "left_hand": "no", "update_check": true}
+	Game._apply_loaded(bad_doc)
+	_check(Game.settings.get("sound") == true and Game.settings.get("update_check") == true, "regression: string-typed settings fall back to defaults without a script error")
+	_check(Game.settings.get("music") == false and Game.settings.get("haptics") == true, "regression: numeric settings coerce to bool")
+	_check(Game.total_stars() == 300, "regression: normalization runs to completion after wrong-typed settings (stars kept)")
+
+
+# ---------------------------------------------------------------- v0.3.2 regressions
+func _smoke_v032() -> void:
+	# ---- save guards: story_pages / collectibles / stars / daily with wrong types + unknown ids
+	var keep: Dictionary = Game.data.duplicate(true)
+	var a := str(Game.levels[0]["id"])
+	var b := str(Game.levels[1]["id"])
+	var c := str(Game.levels[2]["id"])
+	var d := str(Game.levels[3]["id"])
+	Game._apply_loaded({
+		"stars": {a: 2, b: "abc", c: [1], d: 9, "ghost_level": 3},
+		"story_pages": {b: true, c: "yes", d: {"x": 1}, "ghost_level": true},
+		"collectibles": {b: 1, c: ["x"], "ghost_level": true},
+		"daily": {"last_completed": 5, "streak": "lots", "best_streak": [2], "history": {"2026-12-01": "abc", "2026-12-02": 2}},
+		"settings": {"sound": {}}, "intro_seen": "maybe"})
+	_check(Game.data.has("intro_seen") and Game.data["intro_seen"] == false, "guards: normalization reaches the end with wrong types everywhere")
+	_check(Game.stars_for(a) == 2 and Game.stars_for(b) == 0 and Game.stars_for(c) == 0 and Game.stars_for(d) == 3, "guards: bad star values dropped, good ones kept and clamped")
+	_check(Game.has_story_page(a) and Game.has_story_page(b) and not Game.has_story_page(c), "guards: story_pages accepts flags only")
+	_check(Game.total_story_pages() == 3 and Game.total_collectibles() == 3, "guards: unknown ids never inflate the page / collectible counters")
+	_check(Game.daily["streak"] == 0 and Game.daily["best_streak"] == 0 and Game.daily["last_completed"] == "" and Game.daily["history"] == {"2026-12-02": 2}, "guards: daily block survives wrong types")
+	for bad in ["text", 7, [1, 2], null]:
+		Game._apply_loaded({"stars": bad, "story_pages": bad, "collectibles": bad, "daily": bad, "settings": bad})
+		_check(Game.total_stars() == 0 and Game.total_story_pages() == 0 and Game.settings.get("sound") == true, "guards: whole blocks of type %s fall back to defaults" % type_string(typeof(bad)))
+	var li: Dictionary = Game.level_index
+	Game.level_index = {}
+	Game._apply_loaded({"stars": {a: 3}, "story_pages": {a: true}, "collectibles": {}})
+	_check(Game.stars_for(a) == 3 and Game.total_story_pages() == 1, "guards: progress is never pruned when the level list failed to load")
+	Game.level_index = li
+	Game._apply_loaded(keep)
+	Game.save_game()
+
+	# ---- one finger tap flips a toggle exactly once (real touch event through the input pipeline)
+	app.show_menu()
+	await _wait(0.4)
+	app.open_settings_overlay()
+	await _wait(0.5)
+	var ov = app.overlays.back()
+	_check(not Game.debug_tools and not _has_button(ov, "Debug menu"), "playtest tools are hidden from players in Settings")
+	var sw: ToggleSwitch = null
+	for ch in ov.get_children():
+		if ch is ToggleSwitch:
+			sw = ch
+			break
+	var before := sw.on
+	await _touch(sw.global_position + sw.size * 0.5)
+	_check(sw.on != before and Game.settings["sound"] == sw.on, "one tap on a toggle flips it once")
+	await _touch(sw.global_position + Vector2(-420, 36))
+	_check(sw.on == before, "tapping anywhere on the settings row flips the toggle")
+	app._close_overlay(ov)
+
+	# ---- shelf titles match the goods on the shelf
+	var need := {"Cupcake": "food", "Sweet": "food", "Snack": "food", "Pantry": "food", "Book": "books", "Novel": "books", "Page": "books", "Paperback": "books", "Story": "books", "Lipstick": "cosmetics", "Perfume": "cosmetics", "Makeup": "cosmetics", "Glow": "cosmetics", "Glamour": "cosmetics", "Vanity": "cosmetics"}
+	var mism: Array = []
+	for lv in Game.levels:
+		if str(lv["mode"]) == "shelf":
+			for k in need.keys():
+				if str(lv["title"]).contains(k) and str(lv["config"]["theme"]) != str(need[k]):
+					mism.append(lv["title"])
+	_check(mism.is_empty(), "shelf titles match their goods %s" % str(mism))
+
+	# ---- last item home stops the clock (closing animation cannot cost a star or time out)
+	app.start_level_by_id("tidy_kitchen_1")
+	await _wait(0.4)
+	var m = app.current_mode
+	for node in m._item_nodes:
+		m._place(node, str(node.get_meta("data")["zone"]))
+	await _wait_until(func(): return m._finishing, 3.0)
+	m.elapsed = float(m.time_limit) - 0.01
+	await _wait(0.15)
+	_check(not m.timed_out, "finishing on the last tick is a win, not a time-out")
+	await _wait_overlay(4.0)
+
+	# ---- sand remix: stuck boards are shuffled, not cleared for the player
+	app.start_level_by_id("sand_20")
+	await _wait(0.4)
+	m = app.current_mode
+	var stuck: Array = []
+	for r in m.rows:
+		var row: Array = []
+		for c2 in m.cols:
+			row.append((r * 2 + c2) % 5)
+		stuck.append(row)
+	m._restore_snapshot({"grid": stuck, "cleared": 0, "remaining": m._total})
+	var tally := _sand_tally(m)
+	_check(m._largest_group().is_empty(), "sand remix: test board really is stuck")
+	var mixed: bool = await m._remix()
+	m._busy = false
+	_check(mixed and not m._largest_group().is_empty() and not m.completed_flag, "sand remix: a stuck board gets something to dig")
+	_check(_sand_tally(m) == tally and m._remaining == m._total, "sand remix: no block is added, lost or recoloured")
+	_check(await _wait_until(func(): return _sand_aligned(m), 2.0) and _sand_faces_match(m), "sand remix: every block lands on its cell with its own colour")
+	# fallback: a 3-cell board with one possible answer, and leftovers that can never match
+	var tiny: Array = []
+	for r in m.rows:
+		var row2: Array = []
+		for c2 in m.cols:
+			row2.append(-1)
+		tiny.append(row2)
+	var bottom: int = m.rows - 1
+	for c2 in m.cols:
+		tiny[bottom][c2] = [0, 1, 0, 2, 0, 3, 1, 2, 3][c2 % 9]
+	m._restore_snapshot({"grid": tiny, "cleared": m._total - m.cols, "remaining": m.cols})
+	for k in 20:
+		mixed = await m._remix() and not m._largest_group().is_empty()
+		if not mixed:
+			break
+	_check(mixed, "sand remix: a sparse row always ends up with a match (20 tries)")
+	for c2 in m.cols:
+		tiny[bottom][c2] = [0, 1, 0, 1, 2, 2, 3, 3, -1][c2 % 9]
+	m._restore_snapshot({"grid": tiny, "cleared": m._total - 8, "remaining": 8})
+	_check(not await m._remix(), "sand remix: pairs that can never match go to the final sweep")
+	m._auto_sweep()
+	_check(await _wait_overlay(4.0) and m.swept == 8, "sand remix: the final sweep finishes the level")
+
+	# ---- merge makeover: finished painting, restored per wish, undo goes back
+	app.start_level_by_id("merge_studio_1")
+	await _wait(0.4)
+	m = app.current_mode
+	_check(m._preview_tex.texture == Assets.tex("merge_studio_3") and m._restored == 0.0, "merge makeover starts as the dusty finished room")
+	m._update_preview_stage(2, true)
+	await _wait(0.7)
+	_check(is_equal_approx(m._restored, 2.0 / 3.0), "merge makeover restores a third per wish")
+	m._update_preview_stage(0, false)
+	_check(m._restored == 0.0 and m._stage_lbl.text == "Dusty and dark...", "merge makeover can go back on undo")
+
+	# ---- cosy prototype: gated to Level 53, undo restores size, clean finish
+	var flagged := "--proto-cosy" in OS.get_cmdline_user_args()
+	_check(CosyProto.wanted(Game.get_level(CosyProto.TARGET_LEVEL)) == flagged, "cosy prototype is off without its flag")
+	CosyProto.forced = true
+	var on_count := 0
+	for lv in Game.levels:
+		if CosyProto.wanted(lv):
+			on_count += 1
+	_check(on_count == 1, "cosy prototype only ever applies to one level")
+	app.start_level_by_id(CosyProto.TARGET_LEVEL)
+	await _wait(0.5)
+	m = app.current_mode
+	var it = m._item_nodes[0]
+	m._place(it, str(it.get_meta("data")["zone"]))
+	await _wait(0.26)  # landed, pop still running
+	m.undo()
+	await _wait(0.6)
+	_check(is_equal_approx(it.scale.x, CosyProto.CHUNK) and m._placed_total == 0, "cosy prototype: undo right after landing gives the item its full size back")
+	m._set_hover(str(m._zone_cards.keys()[1]))
+	_check(m._zone_cards.values()[1].hover and not m._zone_cards.values()[0].hover, "basket under the finger lights up")
+	m._set_hover("")
+	for node in m._item_nodes:
+		m._place(node, str(node.get_meta("data")["zone"]))
+	await _wait_until(func(): return m._finishing, 3.0)
+	await _wait(0.05)
+	_check(m.find_children("*", "CosyCelebration", true, false).size() == 1 and app.win_overlay == null, "cosy prototype: celebration plays before the win screen")
+	m.undo()
+	_check(m._placed_total == m._total, "cosy prototype: undo cannot break a finished level mid-celebration")
+	var ok := await _wait_overlay(4.0)
+	await _wait(0.4)
+	_check(ok and m.find_children("*", "CosyCelebration", true, false).is_empty(), "cosy prototype: celebration has cleared once the win screen is up")
+	CosyProto.forced = false
+	app.show_menu()
+	await _wait(0.2)
+
+func _sand_tally(sand) -> Dictionary:
+	var t := {}
+	for r in sand.rows:
+		for c in sand.cols:
+			var v := int(sand.grid[r][c])
+			t[v] = int(t.get(v, 0)) + 1
+	return t
+
+func _sand_faces_match(sand) -> bool:
+	for r in sand.rows:
+		for c in sand.cols:
+			var v := int(sand.grid[r][c])
+			var n = sand._nodes[r][c]
+			if (v >= 0) != (n != null) or (n != null and (n.texture != Assets.tex("sand_%d" % v) or n.get_meta("cell") != Vector2i(c, r))):
+				return false
+	return true
+
+func _sand_aligned(sand) -> bool:
+	for r in sand.rows:
+		for c in sand.cols:
+			var n = sand._nodes[r][c]
+			if n != null and is_instance_valid(n) and n.position.distance_to(sand._block_pos(r, c)) > 0.6:
+				return false
+	return true
+
+func _shelf_aligned(shelf) -> bool:
+	for r in shelf.rows:
+		for c in shelf.cols:
+			var n = shelf._nodes[r][c]
+			if n != null and is_instance_valid(n) and n.position.distance_to(shelf._cell_center(c, r) - n.size * 0.5) > 0.6:
+				return false
+	return true
+
+func _has_button(root: Node, text: String) -> bool:
+	for n in root.find_children("*", "Button", true, false):
+		if n.text == text and n.is_visible_in_tree():
+			return true
+	return false
+
+func _touch(pos: Vector2) -> void:
+	var screen: Vector2 = get_viewport().get_final_transform() * pos
+	for down in [true, false]:
+		var ev := InputEventScreenTouch.new()
+		ev.position = screen
+		ev.pressed = down
+		Input.parse_input_event(ev)
+		await _wait(0.12)
+
+# ---------------------------------------------------------------- layout review captures
+## --autoplay=review --shots-out=<dir> [--review-set=a|b|c]: later levels, merge stages, left-hand HUD, prototype.
+func _run_review() -> void:
+	await _wait_menu(8.0)
+	var sets := {
+		"a": ["shelf_05", "shelf_10", "shelf_16", "sand_04", "sand_20"],
+		"b": ["tidy_kitchen_1", "tidy_c10_04", "clean_08", "tidy_c06_03"],
+		"d": [],
+		"c": ["merge_studio_1", "merge_kitchen_1", "merge_home_1"]}
+	var which := _arg("--review-set=", "a")
+	_seed_levels(Game.levels.size())
+	for want in sets[which]:
+		var id := ""
+		for lv in Game.levels:
+			if str(lv["id"]) == want:
+				id = want
+		if id == "":
+			print("  (no level) ", want)
+			continue
+		app.start_level_by_id(id)
+		await _wait(0.9)
+		await shot("rv_%s" % id)
+		var m = app.current_mode
+		if m is MergeRoom:
+			m._select(int(m._nodes.keys()[0]))
+			await _wait(0.4)
+			await shot("rv_%s_sel" % id)
+			for st in [1, 2, 3]:
+				m._update_preview_stage(st, false)
+				await _wait(0.1)
+				await shot("rv_%s_stage%d" % [id, st])
+	if which == "c":
+		Game.set_setting("left_hand", true)
+		app.start_level_by_id("tidy_kitchen_1")
+		await _wait(0.8)
+		await shot("rv_lefthand")
+		app.show_map()
+		await _wait(0.8)
+		await shot("rv_map_full")
+	if which == "d":
+		app.start_level_by_id("sand_20")
+		await _wait(0.6)
+		var sm = app.current_mode
+		var g2 := 0
+		while sm.remixes == 0 and g2 < 400:
+			g2 += 1
+			if sm._busy:
+				await _wait(0.03)
+				if sm.remixes > 0:
+					break
+				continue
+			sm._push_undo()
+			sm._clear_group(sm._largest_group())
+		await _wait(0.12)
+		await shot("rv_remix_mid")
+		await _wait(0.9)
+		await shot("rv_remix_done")
+	print("REVIEW_DONE")

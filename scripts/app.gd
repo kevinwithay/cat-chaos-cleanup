@@ -339,7 +339,7 @@ func _do_restart_current() -> void:
 			show_menu()
 
 func confirm_reset_progress() -> void:
-	_open_confirm("Reset all progress?\nStars and daily streak will be cleared.", "Reset", UI.CORAL, _do_reset_progress)
+	_open_confirm("Reset all progress?\nStars, story pages, collectibles\nand your daily streak will be cleared.", "Reset", UI.CORAL, _do_reset_progress)
 
 func _do_reset_progress() -> void:
 	Game.debug_reset_progress()
@@ -381,6 +381,10 @@ func _on_debug_action(action: String) -> void:
 				_close_all_overlays()
 				current_mode.set_overlay_paused(false)
 				current_mode.debug_skip()
+		"cosy":
+			# lets the gated Level 53 look be tried on a phone, where launch flags are not available
+			CosyProto.forced = true
+			start_level_by_id(CosyProto.TARGET_LEVEL)
 		"unlock_all":
 			Game.debug_unlock_all()
 			_refresh_after_debug("All levels unlocked!")

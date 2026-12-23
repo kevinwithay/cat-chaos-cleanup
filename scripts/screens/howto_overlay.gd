@@ -30,8 +30,8 @@ func _ready() -> void:
 	title.position = Vector2(110, 272)
 	title.size = Vector2(600, 82)
 	add_child(title)
-	var close_btn := UI.icon_button("ui_close", UI.CORAL, 88, 0.56)
-	close_btn.position = Vector2(892, 272)
+	var close_btn := UI.icon_button("ui_close", UI.CORAL, 104, 0.56)
+	close_btn.position = Vector2(880, 264)
 	close_btn.pressed.connect(func(): closed.emit())
 	add_child(close_btn)
 

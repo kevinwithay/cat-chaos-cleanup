@@ -47,7 +47,7 @@ func _ready() -> void:
 	title.position = Vector2(270, 432)
 	title.size = Vector2(660, 72)
 	add_child(title)
-	var ver := UI.label("Version v%s is ready to install" % version, 30, UI.TEAL, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
+	var ver := UI.label("Version v%s is ready to install" % version, 30, UI.TEAL_TEXT, 700, "Body", HORIZONTAL_ALIGNMENT_LEFT, false)
 	ver.position = Vector2(272, 500)
 	ver.size = Vector2(660, 46)
 	add_child(ver)

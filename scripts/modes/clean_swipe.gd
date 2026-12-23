@@ -3,7 +3,7 @@ extends BaseMode
 ## Clean Swipe: rub procedural mud/soap/dust blobs off a pixel object with one finger.
 ## Percent clean is weighted by blob size; foam particles and bubbles confirm the scrub.
 
-const STAGE_POS := Vector2(90, 318)
+var stage_pos := Vector2(90, 318)
 const STAGE_SIZE := 900.0
 const TARGET_DEFAULT := 0.95
 
@@ -27,15 +27,17 @@ func _mode_setup() -> void:
 		bg_bottom = Color("#7FD8C4")
 		bg_accent = UI.SKY
 	progress_color = UI.MINT
+	if not show_tips():
+		stage_pos.y = 420.0
 	ba_fit = true
 	_target = float(c.get("target", TARGET_DEFAULT))
 	_rng.seed = hash(str(level.get("id", "clean"))) + 5
 
 func _get_ba_rect() -> Rect2:
-	return Rect2(STAGE_POS.x, STAGE_POS.y, STAGE_SIZE, STAGE_SIZE)
+	return Rect2(stage_pos.x, stage_pos.y, STAGE_SIZE, STAGE_SIZE)
 
 func build_mode() -> void:
-	var stage_rect := Rect2(STAGE_POS.x, STAGE_POS.y, STAGE_SIZE, STAGE_SIZE)
+	var stage_rect := Rect2(stage_pos.x, stage_pos.y, STAGE_SIZE, STAGE_SIZE)
 	# pixel shadow + stage background
 	var sh := ColorRect.new()
 	sh.color = Color(UI.INK.r, UI.INK.g, UI.INK.b, 0.24)
@@ -84,7 +86,7 @@ func build_mode() -> void:
 	_update_progress_from_canvas()
 
 func _build_below_stage() -> void:
-	var top := int(STAGE_POS.y + STAGE_SIZE + 36.0)
+	var top := int(stage_pos.y + STAGE_SIZE + 36.0)
 	# coach card
 	var card := UI.card(UI.CREAM)
 	card.position = Vector2(56, top)
@@ -101,6 +103,8 @@ func _build_below_stage() -> void:
 	coach.size = Vector2(786, 136)
 	coach.z_index = 5
 	add_child(coach)
+	if not show_tips():
+		return
 	# how-to chips
 	var tips := [["ui_hand", "Rub the dirt"], ["ui_mode_clean", "Foam = clean"], ["ui_star", "Shine it up!"]]
 	var cw := (960.0 - 28.0) / 3.0
@@ -203,7 +207,7 @@ func _finish_cleaning() -> void:
 	Audio.play("sparkle", 1.0, -3.0)
 	# final rinse: pop the last few specks with bubbles
 	canvas.magic_clean(Vector2(STAGE_SIZE * 0.5, STAGE_SIZE * 0.5), 2000.0)
-	var sparkle_at := fx_pos(STAGE_POS + Vector2(450, 450))
+	var sparkle_at := fx_pos(stage_pos + Vector2(450, 450))
 	UI.burst(sparkle_at, UI.GOLD, 28, "sparkle", 1.15)
 	UI.burst(sparkle_at, UI.VANILLA, 18, "foam", 1.0)
 	UI.haptic(30)

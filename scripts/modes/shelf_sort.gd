@@ -38,10 +38,13 @@ func _mode_setup() -> void:
 	bg_bottom = Color(th[1])
 	bg_accent = Color(th[2])
 	progress_color = Color(th[3])
-	cell = int(floor(min(960.0 / float(cols), 760.0 / float(rows))))
+	var tips := show_tips()
+	cell = int(floor(min(960.0 / float(cols), (760.0 if tips else 1000.0) / float(rows), 220.0)))
 	_node_size = int(round(float(cell) * 0.86))
 	board_size = Vector2(cols * cell, rows * cell)
-	origin = Vector2(int((UI.W - board_size.x) * 0.5), 360)
+	# without the how-to chips the shelf grows and sits in the middle of the screen
+	var top_y := 360.0 if tips else clampf(294.0 + (1330.0 - board_size.y) * 0.4, 330.0, 520.0)
+	origin = Vector2(int((UI.W - board_size.x) * 0.5), int(top_y))
 	shelf_rect = Rect2(origin.x - 34, origin.y - 32, board_size.x + 68, board_size.y + 74)
 	_rng.seed = hash(str(level.get("id", "shelf"))) + 77
 
@@ -129,8 +132,10 @@ func _build_tips() -> void:
 	coach.size = Vector2(786, 132)
 	coach.z_index = 4
 	add_child(coach)
+	if not show_tips():
+		return
 	# three little how-to chips
-	var tips := [["ui_paw", "Tap a treat"], ["ui_hand", "Tap its swap"], ["ui_star", "Match 3!"]]
+	var tips := [["ui_paw", "Tap one"], ["ui_hand", "Tap its swap"], ["ui_star", "Match 3!"]]
 	var cw := (960.0 - 28.0) / 3.0
 	var ty := top + 190.0
 	if ty + 176.0 > 1846.0:
@@ -232,8 +237,10 @@ func _on_item_pressed(cell_pos: Vector2i) -> void:
 func _select(cell_pos: Vector2i) -> void:
 	_selected = cell_pos
 	_scale_node(cell_pos, 1.09, 3.0)
+	_show_ring(_cell_center(cell_pos.x, cell_pos.y), float(cell) * 0.98, 5)
 
 func _deselect(animate: bool) -> void:
+	_hide_ring()
 	if _selected == null:
 		return
 	var node: TextureRect = _nodes[_selected.y][_selected.x]
@@ -544,6 +551,7 @@ func _undo() -> void:
 	grid = snap["grid"]
 	cleared = int(snap["cleared"])
 	_selected = null
+	_hide_ring()
 	_rebuild_nodes_from_grid(true)
 	_update_shelf_progress()
 	_refresh_undo()

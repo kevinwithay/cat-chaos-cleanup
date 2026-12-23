@@ -232,11 +232,12 @@ def gen_shelf_board(seed, R, C, types, target):
 SHELF_TITLES = ["Snack Stack", "Sweet Shop Sort", "Cupcake Row", "Story Time Sort", "Novel Ideas", "Page Turner", "Bookworm Bounce",
                 "Glow-Up Row", "Lipstick Lineup", "Perfume Parade", "Makeup Match", "Shelf Showdown", "Cosy Collection",
                 "Sweet & Neat", "Paperback Parade", "Glamour Grid", "Shelf Sparkle"]
+# theme must match the title above it (checked by the smoke suite)
 SHELF_SPECS = [
-    (4, 4, 3, 9, "food"), (4, 4, 3, 9, "books"), (4, 4, 3, 9, "cosmetics"),
-    (4, 5, 4, 12, "food"), (4, 5, 4, 12, "books"), (4, 5, 4, 12, "cosmetics"), (4, 5, 4, 12, "food"), (4, 5, 4, 12, "books"),
-    (5, 4, 4, 12, "cosmetics"), (5, 4, 4, 12, "food"), (5, 4, 4, 12, "books"), (5, 4, 4, 12, "cosmetics"),
-    (5, 5, 4, 15, "food"), (5, 5, 4, 15, "books"), (5, 5, 4, 15, "cosmetics"), (5, 5, 4, 15, "food"), (5, 5, 4, 15, "books"),
+    (4, 4, 3, 9, "food"), (4, 4, 3, 9, "food"), (4, 4, 3, 9, "food"),
+    (4, 5, 4, 12, "books"), (4, 5, 4, 12, "books"), (4, 5, 4, 12, "books"), (4, 5, 4, 12, "books"), (4, 5, 4, 12, "cosmetics"),
+    (5, 4, 4, 12, "cosmetics"), (5, 4, 4, 12, "cosmetics"), (5, 4, 4, 12, "cosmetics"), (5, 4, 4, 12, "cosmetics"),
+    (5, 5, 4, 15, "food"), (5, 5, 4, 15, "food"), (5, 5, 4, 15, "books"), (5, 5, 4, 15, "cosmetics"), (5, 5, 4, 15, "books"),
 ]
 shelf_new = []
 for i, (R, C, types, target, theme) in enumerate(SHELF_SPECS):

@@ -277,14 +277,23 @@ func _build_chapter_card(ch: Dictionary, ids: Array) -> Control:
 		node.z_index = 3
 		card.add_child(node)
 		node.node_pressed.connect(_on_node_pressed)
-		var t_lbl := UI.label(str(lv.get("title", "")), 18, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_CENTER, false)
-		t_lbl.position = Vector2(pts[i].x - 106.0, pts[i].y + 82.0)
-		t_lbl.size = Vector2(212, 34)
+		var t_lbl := UI.label(_node_title(str(lv.get("title", ""))), 21, UI.INK, 700, "Body", HORIZONTAL_ALIGNMENT_CENTER, true)
+		t_lbl.add_theme_constant_override("line_spacing", -4)
+		t_lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		t_lbl.position = Vector2(pts[i].x - 86.0, pts[i].y + 80.0)
+		t_lbl.size = Vector2(172, 60)
 		t_lbl.z_index = 4
 		if str(lv.get("title", "")) == "":
 			t_lbl.text = ""
 		card.add_child(t_lbl)
 	return card
+
+## Two-line titles break at a space, never at a hyphen ("Kitchen / Warm-up").
+func _node_title(t: String) -> String:
+	if not t.contains("-") or UI.font(21, 700, "Body").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x <= 166.0:
+		return t
+	var cut := t.rfind(" ")
+	return t if cut < 0 else t.substr(0, cut) + "\n" + t.substr(cut + 1)
 
 func _mode_icon(mode: String) -> String:
 	match mode:

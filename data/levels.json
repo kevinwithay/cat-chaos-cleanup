@@ -2114,41 +2114,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Sweet Shop Sort",
-   "room": "Study & Entry",
+   "room": "Kitchen",
    "par_time": 37,
    "time_limit": 51,
-   "coach": "Swap any two books. Three in a row tidy away!",
+   "coach": "Tap two goodies to swap them. Line up 3!",
    "config": {
     "rows": 4,
     "cols": 4,
-    "theme": "books",
+    "theme": "food",
     "shelf_name": "Sweet Shop Sort",
     "target_clear": 9,
     "seed": 247,
     "types": [
      {
-      "art": "shelf_book_story",
-      "name": "Story",
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
       "color": "#FFB7C5",
-      "symbol": "book"
+      "symbol": "cupcake"
      },
      {
-      "art": "shelf_book_mystery",
-      "name": "Mystery",
-      "color": "#B9DFFF",
-      "symbol": "book"
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
      },
      {
-      "art": "shelf_book_art",
-      "name": "Art",
-      "color": "#A9E5D1",
-      "symbol": "book"
-     },
-     {
-      "art": "shelf_book_travel",
-      "name": "Travel",
+      "art": "shelf_cookie",
+      "name": "Cookie",
       "color": "#FFE39A",
-      "symbol": "book"
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
      }
     ],
     "grid": [
@@ -2170,41 +2170,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Cupcake Row",
-   "room": "Vanity",
+   "room": "Kitchen",
    "par_time": 37,
    "time_limit": 52,
-   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "coach": "Tap two goodies to swap them. Line up 3!",
    "config": {
     "rows": 4,
     "cols": 4,
-    "theme": "cosmetics",
+    "theme": "food",
     "shelf_name": "Cupcake Row",
     "target_clear": 9,
     "seed": 264,
     "types": [
      {
-      "art": "shelf_lipstick",
-      "name": "Lipstick",
-      "color": "#FF8FA3",
-      "symbol": "lipstick"
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
      },
      {
-      "art": "shelf_perfume",
-      "name": "Perfume",
-      "color": "#B9DFFF",
-      "symbol": "bottle"
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
      },
      {
-      "art": "shelf_compact",
-      "name": "Powder",
-      "color": "#A9E5D1",
-      "symbol": "compact"
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
      },
      {
-      "art": "shelf_nailpolish",
-      "name": "Polish",
+      "art": "shelf_macaron",
+      "name": "Macaron",
       "color": "#D9C4F5",
-      "symbol": "polish"
+      "symbol": "macaron"
      }
     ],
     "grid": [
@@ -2723,41 +2723,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Story Time Sort",
-   "room": "Kitchen",
+   "room": "Study & Entry",
    "par_time": 38,
    "time_limit": 53,
-   "coach": "Tap two goodies to swap them. Line up 3!",
+   "coach": "Swap any two books. Three in a row tidy away!",
    "config": {
     "rows": 4,
     "cols": 5,
-    "theme": "food",
+    "theme": "books",
     "shelf_name": "Story Time Sort",
     "target_clear": 12,
     "seed": 281,
     "types": [
      {
-      "art": "shelf_cupcake",
-      "name": "Cupcake",
+      "art": "shelf_book_story",
+      "name": "Story",
       "color": "#FFB7C5",
-      "symbol": "cupcake"
+      "symbol": "book"
      },
      {
-      "art": "shelf_donut",
-      "name": "Donut",
-      "color": "#FFD0B3",
-      "symbol": "donut"
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
      },
      {
-      "art": "shelf_cookie",
-      "name": "Cookie",
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
       "color": "#FFE39A",
-      "symbol": "cookie"
-     },
-     {
-      "art": "shelf_macaron",
-      "name": "Macaron",
-      "color": "#D9C4F5",
-      "symbol": "macaron"
+      "symbol": "book"
      }
     ],
     "grid": [
@@ -3487,41 +3487,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Page Turner",
-   "room": "Vanity",
+   "room": "Study & Entry",
    "par_time": 39,
    "time_limit": 54,
-   "coach": "Lipsticks, perfume, powder, polish — match 3!",
+   "coach": "Swap any two books. Three in a row tidy away!",
    "config": {
     "rows": 4,
     "cols": 5,
-    "theme": "cosmetics",
+    "theme": "books",
     "shelf_name": "Page Turner",
     "target_clear": 12,
     "seed": 315,
     "types": [
      {
-      "art": "shelf_lipstick",
-      "name": "Lipstick",
-      "color": "#FF8FA3",
-      "symbol": "lipstick"
+      "art": "shelf_book_story",
+      "name": "Story",
+      "color": "#FFB7C5",
+      "symbol": "book"
      },
      {
-      "art": "shelf_perfume",
-      "name": "Perfume",
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
       "color": "#B9DFFF",
-      "symbol": "bottle"
+      "symbol": "book"
      },
      {
-      "art": "shelf_compact",
-      "name": "Powder",
+      "art": "shelf_book_art",
+      "name": "Art",
       "color": "#A9E5D1",
-      "symbol": "compact"
+      "symbol": "book"
      },
      {
-      "art": "shelf_nailpolish",
-      "name": "Polish",
-      "color": "#D9C4F5",
-      "symbol": "polish"
+      "art": "shelf_book_travel",
+      "name": "Travel",
+      "color": "#FFE39A",
+      "symbol": "book"
      }
     ],
     "grid": [
@@ -3543,41 +3543,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Bookworm Bounce",
-   "room": "Kitchen",
+   "room": "Study & Entry",
    "par_time": 40,
    "time_limit": 55,
-   "coach": "Tap two goodies to swap them. Line up 3!",
+   "coach": "Swap any two books. Three in a row tidy away!",
    "config": {
     "rows": 4,
     "cols": 5,
-    "theme": "food",
+    "theme": "books",
     "shelf_name": "Bookworm Bounce",
     "target_clear": 12,
     "seed": 332,
     "types": [
      {
-      "art": "shelf_cupcake",
-      "name": "Cupcake",
+      "art": "shelf_book_story",
+      "name": "Story",
       "color": "#FFB7C5",
-      "symbol": "cupcake"
+      "symbol": "book"
      },
      {
-      "art": "shelf_donut",
-      "name": "Donut",
-      "color": "#FFD0B3",
-      "symbol": "donut"
+      "art": "shelf_book_mystery",
+      "name": "Mystery",
+      "color": "#B9DFFF",
+      "symbol": "book"
      },
      {
-      "art": "shelf_cookie",
-      "name": "Cookie",
+      "art": "shelf_book_art",
+      "name": "Art",
+      "color": "#A9E5D1",
+      "symbol": "book"
+     },
+     {
+      "art": "shelf_book_travel",
+      "name": "Travel",
       "color": "#FFE39A",
-      "symbol": "cookie"
-     },
-     {
-      "art": "shelf_macaron",
-      "name": "Macaron",
-      "color": "#D9C4F5",
-      "symbol": "macaron"
+      "symbol": "book"
      }
     ],
     "grid": [
@@ -4220,41 +4220,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Glow-Up Row",
-   "room": "Study & Entry",
+   "room": "Vanity",
    "par_time": 41,
    "time_limit": 56,
-   "coach": "Swap any two books. Three in a row tidy away!",
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
    "config": {
     "rows": 4,
     "cols": 5,
-    "theme": "books",
+    "theme": "cosmetics",
     "shelf_name": "Glow-Up Row",
     "target_clear": 12,
     "seed": 349,
     "types": [
      {
-      "art": "shelf_book_story",
-      "name": "Story",
-      "color": "#FFB7C5",
-      "symbol": "book"
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
      },
      {
-      "art": "shelf_book_mystery",
-      "name": "Mystery",
+      "art": "shelf_perfume",
+      "name": "Perfume",
       "color": "#B9DFFF",
-      "symbol": "book"
+      "symbol": "bottle"
      },
      {
-      "art": "shelf_book_art",
-      "name": "Art",
+      "art": "shelf_compact",
+      "name": "Powder",
       "color": "#A9E5D1",
-      "symbol": "book"
+      "symbol": "compact"
      },
      {
-      "art": "shelf_book_travel",
-      "name": "Travel",
-      "color": "#FFE39A",
-      "symbol": "book"
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
      }
     ],
     "grid": [
@@ -5100,41 +5100,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Perfume Parade",
-   "room": "Kitchen",
+   "room": "Vanity",
    "par_time": 42,
    "time_limit": 58,
-   "coach": "Tap two goodies to swap them. Line up 3!",
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
    "config": {
     "rows": 5,
     "cols": 4,
-    "theme": "food",
+    "theme": "cosmetics",
     "shelf_name": "Perfume Parade",
     "target_clear": 12,
     "seed": 383,
     "types": [
      {
-      "art": "shelf_cupcake",
-      "name": "Cupcake",
-      "color": "#FFB7C5",
-      "symbol": "cupcake"
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
      },
      {
-      "art": "shelf_donut",
-      "name": "Donut",
-      "color": "#FFD0B3",
-      "symbol": "donut"
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
      },
      {
-      "art": "shelf_cookie",
-      "name": "Cookie",
-      "color": "#FFE39A",
-      "symbol": "cookie"
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
      },
      {
-      "art": "shelf_macaron",
-      "name": "Macaron",
+      "art": "shelf_nailpolish",
+      "name": "Polish",
       "color": "#D9C4F5",
-      "symbol": "macaron"
+      "symbol": "polish"
      }
     ],
     "grid": [
@@ -5157,41 +5157,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Makeup Match",
-   "room": "Study & Entry",
+   "room": "Vanity",
    "par_time": 42,
    "time_limit": 59,
-   "coach": "Swap any two books. Three in a row tidy away!",
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
    "config": {
     "rows": 5,
     "cols": 4,
-    "theme": "books",
+    "theme": "cosmetics",
     "shelf_name": "Makeup Match",
     "target_clear": 12,
     "seed": 400,
     "types": [
      {
-      "art": "shelf_book_story",
-      "name": "Story",
-      "color": "#FFB7C5",
-      "symbol": "book"
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
      },
      {
-      "art": "shelf_book_mystery",
-      "name": "Mystery",
+      "art": "shelf_perfume",
+      "name": "Perfume",
       "color": "#B9DFFF",
-      "symbol": "book"
+      "symbol": "bottle"
      },
      {
-      "art": "shelf_book_art",
-      "name": "Art",
+      "art": "shelf_compact",
+      "name": "Powder",
       "color": "#A9E5D1",
-      "symbol": "book"
+      "symbol": "compact"
      },
      {
-      "art": "shelf_book_travel",
-      "name": "Travel",
-      "color": "#FFE39A",
-      "symbol": "book"
+      "art": "shelf_nailpolish",
+      "name": "Polish",
+      "color": "#D9C4F5",
+      "symbol": "polish"
      }
     ],
     "grid": [
@@ -7025,17 +7025,74 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Sweet & Neat",
-   "room": "Study & Entry",
+   "room": "Kitchen",
    "par_time": 44,
    "time_limit": 62,
+   "coach": "Tap two goodies to swap them. Line up 3!",
+   "config": {
+    "rows": 5,
+    "cols": 5,
+    "theme": "food",
+    "shelf_name": "Sweet & Neat",
+    "target_clear": 15,
+    "seed": 451,
+    "types": [
+     {
+      "art": "shelf_cupcake",
+      "name": "Cupcake",
+      "color": "#FFB7C5",
+      "symbol": "cupcake"
+     },
+     {
+      "art": "shelf_donut",
+      "name": "Donut",
+      "color": "#FFD0B3",
+      "symbol": "donut"
+     },
+     {
+      "art": "shelf_cookie",
+      "name": "Cookie",
+      "color": "#FFE39A",
+      "symbol": "cookie"
+     },
+     {
+      "art": "shelf_macaron",
+      "name": "Macaron",
+      "color": "#D9C4F5",
+      "symbol": "macaron"
+     }
+    ],
+    "grid": [
+     "22131",
+     "30022",
+     "23113",
+     "03320",
+     "21231"
+    ],
+    "verified_solution_nodes": 0
+   },
+   "chapter": "ch09",
+   "index": 85,
+   "story_page": 85,
+   "next": "shelf_15",
+   "unlock_prev": "tidy_c09_04"
+  },
+  {
+   "id": "shelf_15",
+   "mode": "shelf",
+   "mode_name": "Shelf Sort",
+   "title": "Paperback Parade",
+   "room": "Study & Entry",
+   "par_time": 45,
+   "time_limit": 63,
    "coach": "Swap any two books. Three in a row tidy away!",
    "config": {
     "rows": 5,
     "cols": 5,
     "theme": "books",
-    "shelf_name": "Sweet & Neat",
+    "shelf_name": "Paperback Parade",
     "target_clear": 15,
-    "seed": 451,
+    "seed": 468,
     "types": [
      {
       "art": "shelf_book_story",
@@ -7060,63 +7117,6 @@
       "name": "Travel",
       "color": "#FFE39A",
       "symbol": "book"
-     }
-    ],
-    "grid": [
-     "22131",
-     "30022",
-     "23113",
-     "03320",
-     "21231"
-    ],
-    "verified_solution_nodes": 0
-   },
-   "chapter": "ch09",
-   "index": 85,
-   "story_page": 85,
-   "next": "shelf_15",
-   "unlock_prev": "tidy_c09_04"
-  },
-  {
-   "id": "shelf_15",
-   "mode": "shelf",
-   "mode_name": "Shelf Sort",
-   "title": "Paperback Parade",
-   "room": "Vanity",
-   "par_time": 45,
-   "time_limit": 63,
-   "coach": "Lipsticks, perfume, powder, polish — match 3!",
-   "config": {
-    "rows": 5,
-    "cols": 5,
-    "theme": "cosmetics",
-    "shelf_name": "Paperback Parade",
-    "target_clear": 15,
-    "seed": 468,
-    "types": [
-     {
-      "art": "shelf_lipstick",
-      "name": "Lipstick",
-      "color": "#FF8FA3",
-      "symbol": "lipstick"
-     },
-     {
-      "art": "shelf_perfume",
-      "name": "Perfume",
-      "color": "#B9DFFF",
-      "symbol": "bottle"
-     },
-     {
-      "art": "shelf_compact",
-      "name": "Powder",
-      "color": "#A9E5D1",
-      "symbol": "compact"
-     },
-     {
-      "art": "shelf_nailpolish",
-      "name": "Polish",
-      "color": "#D9C4F5",
-      "symbol": "polish"
      }
     ],
     "grid": [
@@ -7983,41 +7983,41 @@
    "mode": "shelf",
    "mode_name": "Shelf Sort",
    "title": "Glamour Grid",
-   "room": "Kitchen",
+   "room": "Vanity",
    "par_time": 46,
    "time_limit": 64,
-   "coach": "Tap two goodies to swap them. Line up 3!",
+   "coach": "Lipsticks, perfume, powder, polish — match 3!",
    "config": {
     "rows": 5,
     "cols": 5,
-    "theme": "food",
+    "theme": "cosmetics",
     "shelf_name": "Glamour Grid",
     "target_clear": 15,
     "seed": 485,
     "types": [
      {
-      "art": "shelf_cupcake",
-      "name": "Cupcake",
-      "color": "#FFB7C5",
-      "symbol": "cupcake"
+      "art": "shelf_lipstick",
+      "name": "Lipstick",
+      "color": "#FF8FA3",
+      "symbol": "lipstick"
      },
      {
-      "art": "shelf_donut",
-      "name": "Donut",
-      "color": "#FFD0B3",
-      "symbol": "donut"
+      "art": "shelf_perfume",
+      "name": "Perfume",
+      "color": "#B9DFFF",
+      "symbol": "bottle"
      },
      {
-      "art": "shelf_cookie",
-      "name": "Cookie",
-      "color": "#FFE39A",
-      "symbol": "cookie"
+      "art": "shelf_compact",
+      "name": "Powder",
+      "color": "#A9E5D1",
+      "symbol": "compact"
      },
      {
-      "art": "shelf_macaron",
-      "name": "Macaron",
+      "art": "shelf_nailpolish",
+      "name": "Polish",
       "color": "#D9C4F5",
-      "symbol": "macaron"
+      "symbol": "polish"
      }
     ],
     "grid": [
